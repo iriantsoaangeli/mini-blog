@@ -4,3 +4,4 @@ app/config/config.php
 composer.lock
 .vagrant/
 runwayapp/database.sqlite
+node_modules/
