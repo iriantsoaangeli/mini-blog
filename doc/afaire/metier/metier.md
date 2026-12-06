@@ -18,7 +18,8 @@ ReferentielModel            (tables role, activite, statut)
 UserModel                   (table user)
   + trouverParId(id : int) : ?User
   + trouverParEmail(email : String) : ?User
-  + creer(username : String, hash : String, email : String, activiteId : int, roleId : int) : User
+  + creer(username : String, hash : String, email : String, roleId : int) : User
+  + checkUser(mail : string , password : string ): ?User 
   + modifierActivite(userId : int, activiteId : int) : void
 
 UserActiviteModel           (table user_activite)
@@ -54,6 +55,16 @@ UserService
   + changerActivite(userId : int, nouvelleActiviteId : int) : void
       -> enregistre l'ancienne activité dans l'historique, puis modifie
   + historiqueActivite(userId : int) : array
+  + creerUser(username : String, hash : String, email : String,roleId : int) : User 
+  + creerUser(username : String String, email : String,  roleId : int) : User 
+    
+
+AuthService 
+    utilise : UserModel
+  + login(mail : string , password : string ): ?User -> Hash le mot de passe et appel UserModel.checkUser(mail,password)
+  + logout(): void -> efface toute la session
+
+
 
 PublicationService
   utilise : PublicationModel, StatutPublicationModel
