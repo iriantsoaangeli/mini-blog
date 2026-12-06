@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Page espace utilisateur (maquette userspace.png)
+   Pas de nom d'auteur sur les posts : le texte remonte en haut du bloc
+   ========================================================================== */
+
+.espace .post__texte {
+    margin-top: 0;
+}

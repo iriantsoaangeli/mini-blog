@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Page accueil (maquette index.png) : formulaire « Share your thoughts »
+   Le reste (filtres, posts) est dans global.css
+   ========================================================================== */
+
+.partage {
+    margin-bottom: var(--espace-l);
+}
+
+.partage__pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-s);
+    margin-top: var(--espace-s);
+}
+
+/* « Joindre un fichier » : affiché comme sur la maquette, non fonctionnel */
+.partage__joindre {
+    cursor: default;
+}
+
+.partage__joindre:hover {
+    color: var(--couleur-secondaire);
+}
+
+.partage__erreur {
+    margin-top: var(--espace-xs);
+    color: var(--couleur-danger);
+    font-size: .8125rem;
+}

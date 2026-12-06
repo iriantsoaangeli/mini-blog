@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Page détail d'une publication (maquette detailPost.png)
+   ========================================================================== */
+
+/* Le post seul n'est pas cliquable : pas d'effet de survol */
+.post--seul,
+.post--seul:hover {
+    margin: 0;
+    padding: 0 0 var(--espace-l);
+    border-top: 0;
+    transform: none;
+    box-shadow: none;
+    background: none;
+}
+
+.post--seul .post__texte {
+    font-size: 1.5rem;
+}
+
+/* Titre « Commentaires » en petites capitales */
+.commentaires__titre {
+    margin: var(--espace-l) 0 var(--espace-m);
+    font-family: var(--police-texte);
+    color: var(--couleur-secondaire);
+}
+
+.commentaires__liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Commentaire décalé à droite avec un filet vertical doré à gauche */
+.commentaire {
+    margin: 0 0 var(--espace-m) var(--espace-l);
+    padding: var(--espace-xs) 0 var(--espace-xs) var(--espace-m);
+    border-left: 1px solid var(--couleur-accent);
+    animation: apparition var(--duree-apparition) var(--courbe) both;
+}
+
+.commentaire__auteur {
+    display: block;
+    margin-bottom: .25rem;
+}
+
+.commentaire__texte {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    .commentaire {
+        margin-left: var(--espace-s);
+    }
+}
