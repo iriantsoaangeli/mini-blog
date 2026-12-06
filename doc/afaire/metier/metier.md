@@ -57,6 +57,7 @@ UserService
   + historiqueActivite(userId : int) : array
   + creerUser(username : String, hash : String, email : String,roleId : int) : User 
   + creerUser(username : String String, email : String,  roleId : int) : User 
+  + getUsers(page : number ): ?User[]
     
 
 AuthService 
@@ -72,6 +73,7 @@ PublicationService
   + changerStatut(publicationId : int, nouveauStatutId : int, adminId : ?int) : void
       -> enregistre l'ancien statut dans l'historique, puis modifie
   + historiqueStatut(publicationId : int) : array
+  + getPublications(page : number) : ?Publication[sss]
 
 CommentService
   utilise : CommentModel, CommentStatutModel
