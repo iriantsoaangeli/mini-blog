@@ -30,19 +30,19 @@ DROP TABLE IF EXISTS role;
 
 CREATE TABLE role (
     id    INTEGER PRIMARY KEY AUTOINCREMENT,
-    label TEXT NOT NULL UNIQUE CHECK (length(label) <= 50)
+    label TEXT NOT NULL UNIQUE
 );
 
 -- Statut du compte : actif, supprimé
 CREATE TABLE activite (
     id      INTEGER PRIMARY KEY AUTOINCREMENT,
-    libelle TEXT NOT NULL UNIQUE CHECK (length(libelle) <= 50)
+    libelle TEXT NOT NULL UNIQUE
 );
 
 -- Statut d'une publication ou d'un commentaire : publié, supprimé
 CREATE TABLE statut (
     id      INTEGER PRIMARY KEY AUTOINCREMENT,
-    libelle TEXT NOT NULL UNIQUE CHECK (length(libelle) <= 50)
+    libelle TEXT NOT NULL UNIQUE
 );
 
 -- ---------------------------------------------------------------------------
@@ -51,9 +51,9 @@ CREATE TABLE statut (
 
 CREATE TABLE user (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
-    username      TEXT NOT NULL UNIQUE CHECK (length(username) BETWEEN 3 AND 50),
+    username      TEXT NOT NULL UNIQUE,
     password      TEXT NOT NULL,                       -- hash password_hash()
-    email         TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK (length(email) <= 255),
+    email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
     activite_id   INTEGER NOT NULL DEFAULT 1 REFERENCES activite(id),
     role_id       INTEGER NOT NULL DEFAULT 2 REFERENCES role(id),
     date_creation TEXT NOT NULL DEFAULT (datetime('now'))
@@ -85,7 +85,7 @@ CREATE INDEX idx_login_tentative ON login_tentative(email, date_tentative);
 CREATE TABLE publication (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id          INTEGER NOT NULL REFERENCES user(id),   -- compte supprimé = logique, pas de cascade
-    texte            TEXT NOT NULL CHECK (length(trim(texte)) BETWEEN 1 AND 1000),
+    texte            TEXT NOT NULL,
     date_publication TEXT NOT NULL DEFAULT (datetime('now')),
     status_id        INTEGER NOT NULL DEFAULT 1 REFERENCES statut(id)
 );
@@ -110,7 +110,7 @@ CREATE TABLE comment (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     publication_id   INTEGER NOT NULL REFERENCES publication(id) ON DELETE CASCADE,
     user_id          INTEGER NOT NULL REFERENCES user(id),
-    content          TEXT NOT NULL CHECK (length(trim(content)) BETWEEN 1 AND 500),
+    content          TEXT NOT NULL,
     date_commentaire TEXT NOT NULL DEFAULT (datetime('now')),
     status_id        INTEGER NOT NULL DEFAULT 1 REFERENCES statut(id)
 );
