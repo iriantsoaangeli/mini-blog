@@ -28,12 +28,12 @@ class CommentModel
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function creer(int $publicationId, int $userId, string $contenu, int $statutId): array
+    public function creer(int $publicationId, int $userId, string $contenu): array
     {
         $this->db->runQuery(
-            'INSERT INTO comment (publication_id, user_id, content, status_id)
-            VALUES (?, ?, ?, ?)',
-            [$publicationId, $userId, $contenu, $statutId]
+            'INSERT INTO comment (publication_id, user_id, content)
+            VALUES (?, ?, ?)',
+            [$publicationId, $userId, $contenu]
         );
         return $this->trouverParId($this->db->lastInsertId());
     }
@@ -41,5 +41,11 @@ class CommentModel
     public function modifierStatut(int $id, int $statutid): void
     {
         $this->db->runQuery('UPDATE comment SET status_id = ? WHERE id = ?', [$statutid, $id]);
+        $args =            [$id, $statutid, new \DateTime()];
+        $this->db->runQuery(
+            'INSERT INTO statut_publication (publication_id, ancien_status, date_changement)
+            VALUES (?, ?, ?)',
+            $args
+        );
     }
 }
