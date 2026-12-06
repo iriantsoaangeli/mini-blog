@@ -14,6 +14,9 @@ if(file_exists(__DIR__. $ds . 'config.php') === false) {
 // It is better practice to not use static methods for everything. It makes your
 // app much more difficult to unit test easily.
 // This is important as it connects any static calls to the same $app object
+// Session PHP : nécessaire pour l'utilisateur connecté et le jeton CSRF
+session_start();
+
 $app = Flight::app();
 
 /*
@@ -33,7 +36,7 @@ $router = $app->router();
  * When someone hits that URL, you point them to a function or method 
  * that will handle the request.
  */
-require('routes.php');
+// routes.php est chargé plus bas, après services.php (les contrôleurs utilisent $app->db())
 /*
  * You additionally could just define the routes in this file. It's up to you.
  * Example:
@@ -58,6 +61,7 @@ require('routes.php');
  * of a services container by registering classes to the Engine class.
  */ 
 require('services.php');
+require('routes.php');
 
 // At this point, your app should have all the instructions it needs and it'll
 // "start" processing everything. This is where the magic happens.
