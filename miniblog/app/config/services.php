@@ -26,3 +26,11 @@ $app->register('db', $pdoClass, [ $dsn, $config['database']['user'] ?? null, $co
 
 // Redis? This is where you'd set that up
 // $app->register('redis', Redis::class, [ $config['redis']['host'], $config['redis']['port'] ]);
+
+/*
+ * Services metier de l'application (classes dans app/services/, namespace app\services)
+ * Exemple :
+ *   use app\services\PostService;
+ *   $app->register('postService', PostService::class, [ $app->db() ]);
+ * Puis dans un controleur : $this->app->postService()->...
+ */
