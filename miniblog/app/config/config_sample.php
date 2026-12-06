@@ -78,8 +78,8 @@ return [
 		// 'user' => 'user',
 		// 'password' => 'password'
 
-		// uncomment the following line for sqlite
-		'file_path' => __DIR__ . $ds . '..' . $ds . 'database.sqlite'
+		// SQLite : base dans miniblog/db/
+		'file_path' => __DIR__ . $ds . '..' . $ds . '..' . $ds . 'db' . $ds . 'miniblog.sqlite'
 	],
 
 	// this is just here for an example
