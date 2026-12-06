@@ -7,9 +7,11 @@
 --   user.password   varchar(50) -> TEXT (un hash bcrypt fait 60 caractères)
 --   user.email / user.username : UNIQUE
 --   user.date_creation          : ajouté (tableau de bord)
+--   user.date_derniere_connexion : ajouté (KPI « connectés dans les dernières 24 h »)
 --   comment.user_id, comment.date_commentaire : ajoutés (auteur affiché sur la maquette)
---   user_activite.admin_id      : ajouté (journal : quel admin a supprimé le compte)
---   login_tentative             : nouvelle table (limite des tentatives de connexion)
+--   user_activite.admin_id      : ajouté (journal : quel admin a suspendu / réactivé le compte)
+--   login_tentative             : nouvelle table, une ligne par couple (email, IP)
+--                                 plus de 5 échecs en 1 minute -> bloqué 15 minutes
 
 PRAGMA foreign_keys = ON;
 
@@ -33,7 +35,7 @@ CREATE TABLE role (
     label TEXT NOT NULL UNIQUE
 );
 
--- Statut du compte : actif, supprimé
+-- Statut du compte : actif, suspendu
 CREATE TABLE activite (
     id      INTEGER PRIMARY KEY AUTOINCREMENT,
     libelle TEXT NOT NULL UNIQUE
@@ -56,7 +58,8 @@ CREATE TABLE user (
     email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
     activite_id   INTEGER NOT NULL DEFAULT 1 REFERENCES activite(id),
     role_id       INTEGER NOT NULL DEFAULT 2 REFERENCES role(id),
-    date_creation TEXT NOT NULL DEFAULT (datetime('now'))
+    date_creation TEXT NOT NULL DEFAULT (datetime('now')),
+    date_derniere_connexion TEXT                       -- NULL = jamais connecté
 );
 
 -- Historique des changements de statut du compte
@@ -69,14 +72,18 @@ CREATE TABLE user_activite (
 );
 CREATE INDEX idx_user_activite_user ON user_activite(user_id);
 
--- Limite des tentatives de connexion (par email saisi et par IP)
+-- Limite des tentatives de connexion : une ligne par couple (email saisi, IP)
+--   échec : si date_premiere_tentative a plus d'1 minute -> nb_tentatives = 1, sinon +1
+--           si nb_tentatives > 5 -> bloque_jusqua = maintenant + 15 minutes
+--   succès : la ligne est supprimée
 CREATE TABLE login_tentative (
-    id             INTEGER PRIMARY KEY AUTOINCREMENT,
-    email          TEXT NOT NULL COLLATE NOCASE,
-    ip             TEXT NOT NULL,
-    date_tentative TEXT NOT NULL DEFAULT (datetime('now'))
+    email                   TEXT NOT NULL COLLATE NOCASE,
+    ip                      TEXT NOT NULL,
+    nb_tentatives           INTEGER NOT NULL DEFAULT 1,
+    date_premiere_tentative TEXT NOT NULL DEFAULT (datetime('now')),
+    bloque_jusqua           TEXT,                      -- NULL = pas bloqué
+    PRIMARY KEY (email, ip)
 );
-CREATE INDEX idx_login_tentative ON login_tentative(email, date_tentative);
 
 -- ---------------------------------------------------------------------------
 -- Publications
@@ -84,7 +91,7 @@ CREATE INDEX idx_login_tentative ON login_tentative(email, date_tentative);
 
 CREATE TABLE publication (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id          INTEGER NOT NULL REFERENCES user(id),   -- compte supprimé = logique, pas de cascade
+    user_id          INTEGER NOT NULL REFERENCES user(id),   -- compte suspendu = logique, pas de cascade
     texte            TEXT NOT NULL,
     date_publication TEXT NOT NULL DEFAULT (datetime('now')),
     status_id        INTEGER NOT NULL DEFAULT 1 REFERENCES statut(id)

@@ -12,7 +12,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 | Pièce jointe | Non : « Joindre un fichier » n'est pas codé (la maquette reste telle quelle) |
 | Maquettes | Figées : on ne les modifie plus, les écrans manquants sont codés directement |
 | Statuts publication / commentaire | `publié`, `supprimé` (pas de modération a priori) |
-| Activité utilisateur | = statut du compte (`actif`, `supprimé`) |
+| Activité utilisateur | = statut du compte (`actif`, `suspendu`) ; « supprimer un user » = le suspendre |
 | Filtre des listes | Par date ou par utilisateur, tri asc/desc |
 | Admin | Supprime n'importe quel user (et publication), accède aux espaces perso de tous |
 | E-mails | Aucun envoi (site local) |
@@ -21,12 +21,15 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 | Modification d'une publication | Pas pour l'instant |
 | Mot de passe oublié | Bouton présent, mène à une page « To be continued » |
 | Vérification d'e-mail | Non (impossible en local) → justifiée dans le rapport |
-| Limite de tentatives | Couple (email, IP) en clé primaire ; plus de 5 tentatives en 1 minute → bloqué |
+| Limite de tentatives | Couple (email, IP) en clé primaire ; plus de 5 tentatives en 1 minute → bloqué 15 minutes |
 | Recherche | Zone de recherche sur les publications, au choix par utilisateur ou par contenu |
-| Comptes supprimés | L'admin les voit dans sa liste et peut les réactiver (aussi depuis l'espace du user) |
+| Comptes suspendus | L'admin les voit dans sa liste et peut les réactiver (aussi depuis l'espace du user) |
 | KPI tableau de bord | Nb users · nb users connectés dans les dernières 24 h · nb users suspendus |
 | Alerte tableau de bord | Tous les users sont suspendus |
 | Préférences / notifications | Non → justifiées dans le rapport |
+| Publication supprimée | 404 pour tous, sauf l'admin qui la voit encore |
+| User suspendu | Ses publications et commentaires sont masqués (sauf pour l'admin) ; réapparaissent à la réactivation |
+| Rendu | Rien à rendre : pas de MCD Merise obligatoire, pas de date |
 
 ---
 
@@ -34,7 +37,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 - [x] `file_path` SQLite dans `config.php` (et `config_sample.php`) → `db/miniblog.sqlite`
 - [x] Script `database/schema.sql` : `role`, `activite`, `statut`, `user`, `user_activite`, `publication`, `statut_publication`, `comment`, `comment_statut`
-- [x] Script `database/seed.sql` : rôles (`admin`, `user`), statuts (`publié`, `supprimé`), activités (`actif`, `supprimé`), un admin de test
+- [x] Script `database/seed.sql` : rôles (`admin`, `user`), statuts (`publié`, `supprimé`), activités (`actif`, `suspendu`), un admin de test
 - [x] `PRAGMA foreign_keys = ON` à la connexion (`services.php`)
 - [x] Charger `schema.sql` + `seed.sql` dans `db/miniblog.sqlite`
 - [ ] Config session (cookie `httponly`, durée de vie, `session_regenerate_id` au login) ; secrets hors du code (`config.php` non versionné)
@@ -54,9 +57,8 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] `user.email` et `user.username` : `UNIQUE`
 - [x] `comment` : ajouter `user_id` (auteur affiché sur la maquette) et `date_commentaire`
 - [x] `user` : ajouter `date_creation` (utile pour le tableau de bord)
-- [x] Table `login_tentative` : les tentatives de connexion sont gardées en base
-- [ ] `login_tentative` : clé primaire (`email`, `ip`) + `nb_tentatives` + `date_premiere_tentative` (au lieu d'une ligne par essai)
-- [ ] `user` : ajouter `date_derniere_connexion` (KPI « connectés dans les dernières 24 h »)
+- [x] `login_tentative` : clé primaire (`email`, `ip`) + `nb_tentatives` + `date_premiere_tentative` + `bloque_jusqua`
+- [x] `user` : ajouter `date_derniere_connexion` (KPI « connectés dans les dernières 24 h »)
 
 ---
 
@@ -64,7 +66,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ### `index` — `/` (fil d'actualité)
 - [ ] Formulaire « Share your thoughts » (connecté seulement) : textarea + send
-- [ ] Liste des publications `publié` en cartes : auteur, texte, date
+- [ ] Liste des publications `publié` d'auteurs `actif` en cartes : auteur, texte, date
 - [ ] « IT'S YOU !!! » à la place du nom sur ses propres publications
 - [ ] « delete? » visible pour l'auteur ou l'admin
 - [ ] Filtre : par date (période) ou par utilisateur + tri asc/desc
@@ -83,11 +85,11 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ### `detailPost` — `/publication/@id`
 - [ ] Auteur, texte, date
-- [ ] Commentaires `publié` (auteur + contenu + date)
+- [ ] Commentaires `publié` d'auteurs `actif` (auteur + contenu + date)
 - [ ] Formulaire d'ajout de commentaire (connecté seulement)
 - [ ] « delete? » sur un commentaire pour son auteur ou l'admin
 - [ ] Retour vers la liste (en gardant les filtres)
-- [ ] 404 si id inexistant ou publication supprimée (sauf admin ?) (?)
+- [ ] 404 si id inexistant, publication supprimée ou auteur suspendu ; l'admin la voit quand même (avec la mention « supprimée » ou « auteur suspendu »)
 - [ ] Une seule requête avec jointures (pas de N+1)
 
 ### `userspace` — `/user/@id` (ou `/mon-espace` pour soi)
@@ -106,11 +108,11 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [ ] Champs : email (`type="email"`), mot de passe (`type="password"`)
 - [ ] Bouton « Se connecter » + lien vers l'inscription + lien « Mot de passe oublié ? »
 - [ ] Vérification serveur : `trouverParEmail` + `password_verify`
-- [ ] Refus si le compte est `supprimé`
+- [ ] Refus si le compte est `suspendu`
 - [ ] Message générique « Email ou mot de passe incorrect » (jamais « email inconnu »)
 - [ ] Email conservé dans le champ après une erreur (pas le mot de passe)
 - [ ] Tentative ratée : incrémenter `nb_tentatives` du couple (email, IP) ; remise à zéro si la première tentative date de plus d'1 minute
-- [ ] Plus de 5 tentatives en 1 minute → connexion refusée avec un message « Trop de tentatives, réessayez plus tard » ; durée du blocage (?)
+- [ ] Plus de 5 tentatives en 1 minute → `bloque_jusqua` = maintenant + 15 minutes ; tant que bloqué, connexion refusée avec « Trop de tentatives, réessayez dans 15 minutes »
 - [ ] Succès : supprimer la ligne du couple (email, IP) et mettre à jour `date_derniere_connexion`
 - [ ] Succès : `session_regenerate_id`, user en session, redirection vers `/` + message « Connecté »
 - [ ] Déjà connecté → redirection vers `/`
@@ -145,7 +147,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 - [ ] `ReferentielModel` : listerRoles, listerActivites, listerStatuts
 - [ ] `UserModel` : trouverParId, trouverParEmail, creer, lister (paginé, suspendus compris), modifierActivite, majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite
-- [ ] `LoginTentativeModel` : trouver(email, ip), incrementer, reinitialiser, supprimer
+- [ ] `LoginTentativeModel` : trouver(email, ip), enregistrerEchec, bloquer, supprimer
 - [ ] `UserActiviteModel` : ajouter, listerParUser
 - [ ] `PublicationModel` : trouverParId, lister (filtre date/user, recherche user ou contenu, tri, pagination), compter, listerParUser, creer, modifierStatut, supprimerDefinitivement
 - [ ] `StatutPublicationModel` : ajouter, listerParPublication
@@ -168,7 +170,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [ ] `DashboardService` : kpi(), alerteTousSuspendus()
 - [ ] `PublicationService` : publier, changerStatut (+ historique), historiqueStatut, supprimer, restaurer, supprimerDefinitivement
 - [ ] `CommentService` : commenter, changerStatut (+ historique), historiqueStatut
-- [ ] Que deviennent les publications d'un user supprimé ? masquées avec lui (?)
+- [ ] Publications et commentaires d'un user suspendu : masqués par filtre SQL sur `user.activite_id` (aucune donnée modifiée, tout revient à la réactivation)
 
 ---
 
@@ -194,17 +196,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Maquettes (3 écrans, figées)
 - [ ] Cette todo, rattachée aux écrans
 - [ ] Dictionnaire des données
-- [ ] MCD (le schéma actuel ressemble à un MPD) (?)
+- [ ] MCD (facultatif)
 - [ ] Diagramme de classes + découpage en modules
 - [ ] Code source
 - [ ] Rapport : 10 questions de réflexion + conclusion + cases cochées + justification des éléments hors périmètre
-
----
-
-## Questions encore ouvertes
-
-- [ ] Que deviennent les publications et commentaires d'un user supprimé : masqués, ou toujours visibles ?
-- [ ] Une publication supprimée : 404 pour tout le monde, ou toujours visible pour l'admin ?
-- [ ] « Suspendu » = l'activité `supprimé` actuelle (renommer en `suspendu`), ou un 3ᵉ état distinct ?
-- [ ] Combien de temps dure le blocage après 5 tentatives ratées (ex. 1 minute, 15 minutes) ?
-- [ ] Faut-il un vrai MCD Merise ? Date de rendu et format du rapport ?
