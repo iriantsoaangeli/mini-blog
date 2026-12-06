@@ -38,12 +38,12 @@ class PublicationModel
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function creer(int $userId, string $texte, int $statutId): array
+    public function creer(int $userId, string $texte,): array
     {
         $this->db->runQuery(
-            "INSERT INTO publication (user_id, texte, date_publication, status_id)
+            "INSERT INTO publication (user_id, texte, date_publication)
             VALUES (?, ?, datetime('now'), ?)",
-            [$userId, $texte, $statutId]
+            [$userId, $texte]
         );
         return $this->trouverParId(($this->db->lastInsertId()));
     }
