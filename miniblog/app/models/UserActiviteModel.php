@@ -2,12 +2,12 @@
 
 namespace app\models;
 
-use flight\database\PdoWrapper;
+use flight\database\SimplePdo;
 
 class UserActiviteModel{
-    protected PdoWrapper $db;
+    protected SimplePdo $db;
 
-    public function __construct(PdoWrapper $db)
+    public function __construct(SimplePdo $db)
     {
         $this->db = $db;
     }
