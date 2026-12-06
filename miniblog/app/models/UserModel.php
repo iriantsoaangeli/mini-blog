@@ -56,4 +56,9 @@ class UserModel
     {
         return (int)$this->db->runQuery('SELECT activite_id FROM user WHERE id = ?', [$userId]);
     }
+
+    function getAllUsers(): array
+    {
+        return $this->db->runQuery('SELECT * FROM user')->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }
