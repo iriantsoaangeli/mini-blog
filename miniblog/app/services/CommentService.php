@@ -3,16 +3,16 @@
 namespace app\services;
 
 use app\models\CommentModel;
-use app\models\StatutPublicationModel;
+use app\models\StatutCommentModel;
 
 class CommentService
 {
-    private StatutPublicationModel $statutPublicationModel;
+    private StatutCommentModel $statutCommentModel;
     private CommentModel $commentModel;
 
-    public function __construct(StatutPublicationModel $statutPublicationModel, CommentModel $commentModel)
+    public function __construct(StatutCommentModel $statutCommentModel, CommentModel $commentModel)
     {
-        $this->statutPublicationModel = $statutPublicationModel;
+        $this->statutCommentModel = $statutCommentModel;
         $this->commentModel = $commentModel;
     }
 
@@ -21,13 +21,23 @@ class CommentService
         return $this->commentModel->creer($publicationId, $userId, $contenu);
     }
 
-    public function changerStatut(int $commentId, int $statutId)
+    /**
+     * Change le statut d'un commentaire et garde l'ancien dans l'historique.
+     * $adminId : id de l'admin qui agit, null si c'est l'auteur.
+     */
+    public function changerStatut(int $commentId, int $statutId, ?int $adminId = null): void
     {
+        $commentaire = $this->commentModel->trouverParId($commentId);
+        if ($commentaire === null) {
+            return;
+        }
+
+        $this->statutCommentModel->ajouter($commentId, (int) $commentaire['status_id'], $adminId);
         $this->commentModel->modifierStatut($commentId, $statutId);
     }
 
-    public function historiqueStatut(int $commentId)
+    public function historiqueStatut(int $commentId): array
     {
-        return $this->statutPublicationModel->listerParPublication($commentId);
+        return $this->statutCommentModel->listerParComment($commentId);
     }
 }

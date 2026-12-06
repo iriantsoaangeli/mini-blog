@@ -1,6 +1,6 @@
 <?php
 
-namespace app\models;
+namespace app\services;
 
 use flight\database\SimplePdo;
 use app\models\UserActiviteModel;

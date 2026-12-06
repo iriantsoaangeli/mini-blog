@@ -16,18 +16,29 @@ class PublicationService
         $this->statutPublicationModel = $statutPublicationModel;
     }
 
-    public function publier(int $userId, string $texte)
+    public function publier(int $userId, string $texte): array
     {
-        $this->publicationModel->creer($userId, $texte);
+        return $this->publicationModel->creer($userId, $texte);
     }
 
-    public function changerStatut(int $userId)
+    /**
+     * Change le statut d'une publication et garde l'ancien dans l'historique.
+     * $adminId : id de l'admin qui agit, null si c'est l'auteur.
+     */
+    public function changerStatut(int $publicationId, int $nouveauStatutId, ?int $adminId): void
     {
-        $this->publicationModel->modiferStatut($userId, 2);
+        $publication = $this->publicationModel->trouverParId($publicationId);
+        if ($publication === null) {
+            return;
+        }
+
+        $this->statutPublicationModel->ajouter($publicationId, (int) $publication['status_id'], $adminId);
+        $this->publicationModel->modifierStatut($publicationId, $nouveauStatutId);
     }
-    public function historiqueStatut(int $userId)
+
+    public function historiqueStatut(int $publicationId): array
     {
-        $this->publicationModel->listerParUser($userId);
+        return $this->statutPublicationModel->listerParPublication($publicationId);
     }
 
     public function getPublications()

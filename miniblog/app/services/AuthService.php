@@ -6,7 +6,7 @@ use flight\database\PdoWrapper;
 use app\models\UserModel;
 use app\services\exceptions\CredentialsException;
 use app\services\exceptions\SessionException;
-use app\services\utils\ToucheurDeSession;
+use app\utils\ToucheurDeSession;
 use Exception;
 use PDOException;
 
