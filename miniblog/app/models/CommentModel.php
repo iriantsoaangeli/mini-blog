@@ -22,8 +22,11 @@ class CommentModel
     public function listerParPublication(int $publicationId): array
     {
         return $this->db->runQuery(
-            'SELECT * FROM comment WHERE publication_id = ?
-            ORDER BY id',
+            'SELECT c.*, u.username
+            FROM comment c
+            JOIN user u ON u.id = c.user_id
+            WHERE c.publication_id = ? AND c.status_id = 1 AND u.activite_id = 1
+            ORDER BY c.date_commentaire, c.id',
             [$publicationId]
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -40,12 +43,7 @@ class CommentModel
 
     public function modifierStatut(int $id, int $statutid): void
     {
+        // L'historique (comment_statut) est écrit par CommentService avec StatutCommentModel
         $this->db->runQuery('UPDATE comment SET status_id = ? WHERE id = ?', [$statutid, $id]);
-        $args =            [$id, $statutid, new \DateTime()];
-        $this->db->runQuery(
-            'INSERT INTO statut_publication (publication_id, ancien_status, date_changement)
-            VALUES (?, ?, ?)',
-            $args
-        );
     }
 }

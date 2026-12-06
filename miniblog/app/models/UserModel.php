@@ -2,7 +2,6 @@
 
 namespace app\models;
 
-use DateTime;
 use flight\database\SimplePdo;
 
 class UserModel
@@ -46,15 +45,19 @@ class UserModel
 
     public function modifierActivite(int $userId, int $activiteId, $adminId): void
     {
+        // On lit l'ancienne activité AVANT de la modifier, pour l'historique
+        $ancienne = $this->getActiviteId($userId);
         $this->db->runQuery('UPDATE user SET activite_id = ? WHERE id = ?', [$activiteId, $userId]);
-        $current = $this->getActiviteId($userId);
-        $args =  [new DateTime(), $userId, $current, $adminId];
-        $this->db->runQuery('INSERT INTO user_activite(date_changement,user_id,ancien_activite,admin_id ) VALUES( ? ,? ,? ,?)', $args);
+        // date_changement : valeur par défaut du schéma (datetime('now'))
+        $this->db->runQuery(
+            'INSERT INTO user_activite (user_id, ancien_activite, admin_id) VALUES (?, ?, ?)',
+            [$userId, $ancienne, $adminId]
+        );
     }
 
     function getActiviteId(int $userId): int
     {
-        return (int)$this->db->runQuery('SELECT activite_id FROM user WHERE id = ?', [$userId]);
+        return (int) $this->db->runQuery('SELECT activite_id FROM user WHERE id = ?', [$userId])->fetchColumn();
     }
 
     function getAllUsers(): array
