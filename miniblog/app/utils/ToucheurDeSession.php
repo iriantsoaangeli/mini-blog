@@ -1,6 +1,6 @@
 <?php
 
-namespace app\services\utils;
+namespace app\utils;
 
 use app\services\exceptions\SessionException;
 use Exception;
@@ -10,7 +10,9 @@ class ToucheurDeSession
     public static function start()
     {
         try {
-            session_start();
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
         } catch (Exception $e) {
             throw new SessionException("La session n'a pas peu etre demaree");
         }
