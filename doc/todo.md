@@ -40,6 +40,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Script `database/seed.sql` : rôles (`admin`, `user`), statuts (`publié`, `supprimé`), activités (`actif`, `suspendu`), un admin de test
 - [x] `PRAGMA foreign_keys = ON` à la connexion (`services.php`)
 - [x] Charger `schema.sql` + `seed.sql` dans `db/miniblog.sqlite`
+- [x] `PdoWrapper` (déprécié depuis Flight 3.18) → `SimplePdo` dans `services.php` et les modèles
 - [ ] Config session (cookie `httponly`, durée de vie, `session_regenerate_id` au login) ; secrets hors du code (`config.php` non versionné)
 - [ ] Supprimer `ApiExampleController`, la route `/hello-world` et `welcome.php`
 - [ ] Layout commun : header « miniblog » + menu selon le rôle (invité : Login, Sign up · user : Accueil, Mon espace, Profil, Logout · admin : + Tableau de bord, Corbeille) + fil d'Ariane
@@ -143,27 +144,39 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ---
 
-## 3. Couche Model (`app/Model/`) — d'après metier.md
+## 3. Couche Model (`app/models/`) — d'après metier.md
 
-- [ ] `ReferentielModel` : listerRoles, listerActivites, listerStatuts
-- [ ] `UserModel` : trouverParId, trouverParEmail, creer, lister (paginé, suspendus compris), modifierActivite, majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite
+Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes existantes testées sur une base de test.
+
+- [x] `ReferentielModel` : listerRoles, listerActivites, listerStatuts
+- [ ] `UserModel`
+  - [x] trouverParId, trouverParEmail, creer (`roleId` = 2 par défaut), modifierActivite
+  - [ ] lister (paginé, suspendus compris), majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite
 - [ ] `LoginTentativeModel` : trouver(email, ip), enregistrerEchec, bloquer, supprimer
-- [ ] `UserActiviteModel` : ajouter, listerParUser
-- [ ] `PublicationModel` : trouverParId, lister (filtre date/user, recherche user ou contenu, tri, pagination), compter, listerParUser, creer, modifierStatut, supprimerDefinitivement
-- [ ] `StatutPublicationModel` : ajouter, listerParPublication
-- [ ] `CommentModel` : trouverParId, listerParPublication, creer, modifierStatut
-- [ ] `CommentStatutModel` : ajouter, listerParComment
-- [ ] Requêtes préparées partout
+- [ ] `UserActiviteModel`
+  - [x] ajouter, listerParUser
+  - [ ] `ajouter` : remplir `admin_id` (quel admin a suspendu / réactivé)
+- [ ] `PublicationModel`
+  - [x] trouverParId, lister (sans filtre), listerParUser, creer, modifierStatut
+  - [ ] Renommer `modiferStatut` → `modifierStatut` (faute de frappe)
+  - [ ] lister : filtre date/user, recherche user ou contenu, tri, pagination, masquer `supprimé` et auteurs `suspendu`
+  - [ ] compter, supprimerDefinitivement
+- [x] `StatutPublicationModel` : ajouter, listerParPublication
+- [x] `CommentModel` : trouverParId, listerParPublication, creer (avec `userId`), modifierStatut
+  - [ ] listerParPublication : jointure auteur + masquer `supprimé` et auteurs `suspendu`
+- [x] `StatutCommentModel` (nommé `CommentStatutModel` dans metier.md) : ajouter, listerParComment
+- [x] Requêtes préparées partout
 
 ### Corrections de metier.md
-- [ ] Retirer `UserModel.checkUser` : bcrypt est salé, on ne peut pas comparer deux hash. `AuthService.login` fait `trouverParEmail` + `password_verify`
+- [ ] `UserModel.checkUser` : corrigé dans le code (`trouverParEmail` + `password_verify`, bcrypt est salé). Le garder ou le déplacer dans `AuthService.login` (?)
 - [ ] `UserService.creerUser` : une seule signature (PHP ne surcharge pas), reçoit le mot de passe en clair et le hashe
-- [ ] `CommentModel.creer` / `CommentService.commenter` : ajouter le paramètre `userId`
+- [x] `CommentModel.creer` : paramètre `userId` ajouté
+- [ ] `CommentService.commenter` : ajouter le paramètre `userId`
 - [ ] Transactions dans les services (changement de statut + historique = atomique)
 
 ---
 
-## 4. Couche Service (`app/Service/`)
+## 4. Couche Service (`app/services/`)
 
 - [ ] `AuthService` : register, login (refusé si compte suspendu), logout, limite de tentatives (5 / minute par couple email-IP)
 - [ ] `UserService` : creerUser, changerActivite (+ historique), historiqueActivite, suspendreUser / reactiverUser (réservé admin, + historique), changerMotDePasse (ancien exigé)
