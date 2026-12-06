@@ -50,7 +50,7 @@ $app->set('flight.content_length', true); // if flight should send a content len
 Debugger::enable(); // auto tries to figure out your environment
 // Debugger::enable(Debugger::DEVELOPMENT) // sometimes you have to be explicit (also Debugger::PRODUCTION)
 // Debugger::enable('23.75.345.200'); // you can also provide an array of IP addresses
-Debugger::$logDirectory = __DIR__ . $ds . 'log';
+Debugger::$logDirectory = __DIR__ . $ds . '..' . $ds . 'log';
 Debugger::$strictMode = true; // display all errors
 // Debugger::$strictMode = E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED; // all errors except deprecated notices
 if (Debugger::$showBar && php_sapi_name() !== 'cli') {
@@ -79,7 +79,7 @@ return [
 		// 'password' => 'password'
 
 		// uncomment the following line for sqlite
-		// 'file_path' => __DIR__ . $ds . '..' . $ds . 'database.sqlite'
+		'file_path' => __DIR__ . $ds . '..' . $ds . 'database.sqlite'
 	],
 
 	// this is just here for an example
