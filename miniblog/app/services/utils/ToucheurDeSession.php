@@ -12,7 +12,7 @@ class ToucheurDeSession
         try {
             session_start();
         } catch (Exception $e) {
-            throw new SessionException("");
+            throw new SessionException("La session n'a pas peu etre demaree");
         }
     }
 
@@ -22,7 +22,10 @@ class ToucheurDeSession
             self::start();
             session_destroy();
         } catch (Exception $e) {
-            throw new SessionException("");
+            throw new SessionException("La session n'a pas pu etre detruite");
+        }
+        catch(SessionException $s){
+            throw $s ;
         }
     }
 }
