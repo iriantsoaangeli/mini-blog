@@ -1,6 +1,8 @@
 <?php
+
 namespace app\models;
 
+use DateTime;
 use flight\database\SimplePdo;
 
 class UserModel
@@ -26,12 +28,15 @@ class UserModel
 
     public function creer(string $username, string $email, string $hash, int $roleId = 2): array
     {
-        $this->db->runQuery('INSERT INTO user (username, email, password, role_id) VALUES (?, ?, ?, ?)',
-        [$username, $email, $hash, $roleId]);
+        $this->db->runQuery(
+            'INSERT INTO user (username, email, password, role_id) VALUES (?, ?, ?, ?)',
+            [$username, $email, $hash, $roleId]
+        );
         return $this->trouverParId($this->db->lastInsertId());
     }
 
-    public function checkUser(string $email, string $password): ?array {
+    public function checkUser(string $email, string $password): ?array
+    {
         $user = $this->trouverParEmail($email);
         if ($user === null || !password_verify($password, $user['password'])) {
             return null;
@@ -39,7 +44,16 @@ class UserModel
         return $user;
     }
 
-    public function modifierActivite(int $userId, int $activiteId): void {
+    public function modifierActivite(int $userId, int $activiteId, $adminId): void
+    {
         $this->db->runQuery('UPDATE user SET activite_id = ? WHERE id = ?', [$activiteId, $userId]);
+        $current = $this->getActiviteId($userId);
+        $args =  [new DateTime(), $userId, $current, $adminId];
+        $this->db->runQuery('INSERT INTO user_activite(date_changement,user_id,ancien_activite,admin_id ) VALUES( ? ,? ,? ,?)', $args);
+    }
+
+    function getActiviteId(int $userId): int
+    {
+        return (int)$this->db->runQuery('SELECT activite_id FROM user WHERE id = ?', [$userId]);
     }
 }
