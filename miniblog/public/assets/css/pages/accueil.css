@@ -15,23 +15,20 @@
     margin-top: var(--espace-s);
 }
 
-/* « Joindre un fichier » : affiché comme sur la maquette, non fonctionnel */
-.partage__joindre {
-    cursor: default;
-}
-
-.partage__joindre:hover {
-    color: var(--couleur-secondaire);
-}
-
 .partage__erreur {
     margin-top: var(--espace-xs);
     color: var(--couleur-danger);
     font-size: .8125rem;
 }
 
-/* « Joindre un fichier » fonctionnel (optionnel, voir doc/guide-landing.md §7.5) :
-   <label class="lien-discret partage__joindre partage__joindre--actif"> + <input class="partage__fichier"> */
+/* « Joindre une image » (§9.5) : bouton + nom du fichier choisi, à gauche de « send » */
+.partage__joindre-groupe {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-s);
+    min-width: 0;
+}
+
 .partage__joindre--actif {
     cursor: pointer;
     padding: .35rem .9rem;
@@ -55,16 +52,11 @@
 }
 
 .partage__fichier-nom {
+    overflow: hidden;
     font-size: .8125rem;
     color: var(--couleur-secondaire);
-}
-
-/* Image jointe affichée dans une carte ou sur le détail */
-.post__image {
-    display: block;
-    max-width: 100%;
-    margin-top: var(--espace-s);
-    border-radius: var(--rayon);
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 /* Page « Modifier » : boutons Annuler / Enregistrer */
