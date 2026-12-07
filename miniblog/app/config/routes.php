@@ -1,6 +1,7 @@
 <?php
 
 use app\controllers\AuthController;
+use app\controllers\CommentController;
 use app\controllers\PublicationController;
 use app\controllers\UserController;
 use app\models\UserModel;
@@ -13,14 +14,20 @@ use flight\net\Router;
  * @var Engine $app
  */
 $publication = new PublicationController($app);
-$user        = new UserController($app);
-$users       = new UserModel($app->db());
-$auth        = new AuthController($app, $users, new AuthService($users));
+$comment = new CommentController($app);
+$user = new UserController($app);
+$users = new UserModel($app->db());
+$auth = new AuthController($app, $users, new AuthService($users));
 
 $router->get('/', [$publication, 'accueil']);
 $router->post('/publication', [$publication, 'publier']);
 $router->get('/publication/@id:[0-9]+', [$publication, 'detail']);
 $router->post('/publication/@id:[0-9]+/supprimer', [$publication, 'supprimer']);
+$router->get('/publication/@id:[0-9]+/modifier', [$publication, 'formModifier']);
+$router->post('/publication/@id:[0-9]+/modifier', [$publication, 'modifier']);
+
+$router->post('/publication/@id:[0-9]+/commentaire', [$comment, 'commenter']);
+$router->post('/commentaire/@id:[0-9]+/supprimer', [$comment, 'supprimer']);
 
 $router->get('/user/@id:[0-9]+', [$user, 'espace']);
 
