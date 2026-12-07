@@ -8,12 +8,19 @@ use app\models\StatutPublicationModel;
 use app\models\UserModel;
 use app\services\PublicationService;
 
-class PublicationController extends BaseController {
-    public function accueil(): void {
+class PublicationController extends BaseController
+{
+    public function accueil(): void
+    {
+        if ($this->userConnecte() === null) {
+            $this->afficherLanding('login');
+            return;
+        }
         $this->afficherAccueil();
     }
 
-    public function publier(): void {
+    public function publier(): void
+    {
         $user = $this->userConnecte();
         if ($user === null) {
             $this->app->redirect('/login');
@@ -24,7 +31,7 @@ class PublicationController extends BaseController {
             return;
         }
         // recup le texte du formulaire
-        $texte = trim ((string) ($this->app->request()->data['texte'] ?? ''));
+        $texte = trim((string) ($this->app->request()->data['texte'] ?? ''));
         // Vérification de la longueur du texte
         $longueur = mb_strlen($texte);
         if ($longueur === 0 || $longueur > 1000) {
@@ -37,7 +44,13 @@ class PublicationController extends BaseController {
         $this->app->redirect('/');
     }
 
-    public function detail(string $id): void {
+    public function detail(string $id): void
+    {
+        // si par hasard pas connecte
+        if ($this->userConnecte() === null) {
+            $this->afficherLanding('login');
+            return;
+        }
         $post = (new PublicationModel($this->app->db()))->trouverParId((int) $id);
         // regarde si c'est admin
         $masquee = $post !== null && ((int) $post['status_id'] === 2 || (int) $post['activite_id'] === 2);
@@ -53,7 +66,8 @@ class PublicationController extends BaseController {
         ], $post['username'] ?? 'Publication', ['detail']);
     }
 
-    public function supprimer(string $id): void {
+    public function supprimer(string $id): void
+    {
         $user = $this->userConnecte();
         if ($user === null) {
             $this->app->redirect('/login');
@@ -87,7 +101,8 @@ class PublicationController extends BaseController {
         $this->app->redirect('/');
     }
 
-        private function afficherAccueil(?string $erreur = null, string $ancienTexte = ''): void {
+    private function afficherAccueil(?string $erreur = null, string $ancienTexte = ''): void
+    {
         $f = $this->lireFiltres();
         $options = ['Période' => self::PERIODES];
         if ($f['userId'] !== null) {
@@ -104,11 +119,11 @@ class PublicationController extends BaseController {
         $posts = (new PublicationModel($this->app->db()))->lister($f['jours'], $f['userId'], $f['tri']);
 
         $this->afficher('accueil', [
-            'posts'       => $posts,
-            'options'     => $options,
-            'filtre'      => $f['filtre'],
-            'tri'         => $f['tri'],
-            'erreur'      => $erreur,
+            'posts' => $posts,
+            'options' => $options,
+            'filtre' => $f['filtre'],
+            'tri' => $f['tri'],
+            'erreur' => $erreur,
             'ancienTexte' => $ancienTexte,
         ], 'Accueil', ['accueil'], ['accueil']);
     }
