@@ -15,7 +15,24 @@ if(file_exists(__DIR__. $ds . 'config.php') === false) {
 // app much more difficult to unit test easily.
 // This is important as it connects any static calls to the same $app object
 // Session PHP : nécessaire pour l'utilisateur connecté et le jeton CSRF
+ini_set('session.use_strict_mode', '1');   // refuse un id de session inventé par le visiteur
+ini_set('session.gc_maxlifetime', '7200');
+session_set_cookie_params([
+    'lifetime' => 0,                        // cookie supprimé à la fermeture du navigateur
+    'path'     => '/',
+    'httponly' => true,                     // illisible en JS (vol par XSS impossible)
+    'samesite' => 'Lax',                    // pas envoyé par un formulaire posté depuis un autre site
+    'secure'   => isset($_SERVER['HTTPS']),
+]);
 session_start();
+
+// 2 h sans activité → session vidée (déconnecté)
+if (isset($_SESSION['derniere_activite']) && time() - $_SESSION['derniere_activite'] > 7200) {
+    session_unset();
+    session_destroy();
+    session_start();
+}
+$_SESSION['derniere_activite'] = time();
 
 $app = Flight::app();
 
