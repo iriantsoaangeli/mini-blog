@@ -31,7 +31,7 @@ $router->post('/signup', [$auth, 'inscrire']);
 $router->post('/logout', [$auth, 'logout']);
 $router->get('/password/forgot', [$auth, 'motDePasseOublie']);
 
-// Page 404 pour toute adresse inconnue
+// Page 404 -> adresse inconnue
 $app->map('notFound', function () use ($app) {
     $app->response()->status(404);
     $app->view()->set('userConnecte', $_SESSION['user'] ?? null);
