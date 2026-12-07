@@ -21,6 +21,9 @@ $peutSupprimer = $estMoi || ($userConnecte && (int) $userConnecte['role_id'] ===
 
     <a class="post__lien" href="/publication/<?= (int) $post['id'] ?>">
         <p class="post__texte"><?php $this->e($post['texte']) ?></p>
+        <?php if (!empty($post['fichier'])): ?>
+            <img class="post__image" src="/uploads/<?php $this->e($post['fichier']) ?>" alt="Image jointe" loading="lazy">
+        <?php endif ?>
     </a>
 
     <div class="post__pied">
