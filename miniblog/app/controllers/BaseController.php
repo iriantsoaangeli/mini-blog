@@ -96,7 +96,7 @@ abstract class BaseController
 
     public function afficherLanding(string $cote, array $donnees = []): void
     {
-        $this->afficher('landing/', array_merge([
+        $this->afficher('landing', array_merge([
             'cote' => $cote,
             'erreur' => null,
             'email' => '',
