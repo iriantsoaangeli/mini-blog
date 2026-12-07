@@ -7,6 +7,25 @@
 ?>
 <h1 class="page__titre"><?php $this->e($proprietaire['username']) ?>'s space</h1>
 
+<?php if ($estAdmin && (int) $proprietaire['id'] !== (int) $userConnecte['id']): ?>
+    <div class="espace__admin">
+        <?php if ((int) $proprietaire['activite_id'] === 2): ?>
+            <span class="etat etat--danger">suspendu</span>
+            <form method="post" action="/user/<?= (int) $proprietaire['id'] ?>/reactiver">
+                <?php $this->render('partials/csrf') ?>
+                <button class="bouton bouton--contour" type="submit">Réactiver</button>
+            </form>
+        <?php else: ?>
+            <span class="etat">actif</span>
+            <form method="post" action="/user/<?= (int) $proprietaire['id'] ?>/suspendre"
+                  data-confirm="Suspendre ce compte ? Ses publications seront masquées.">
+                <?php $this->render('partials/csrf') ?>
+                <button class="bouton bouton--danger" type="submit">Suspendre</button>
+            </form>
+        <?php endif ?>
+    </div>
+<?php endif ?>
+
 <?php $this->render('partials/filtres', [
     'options'  => $options,
     'filtre'   => $filtre,
