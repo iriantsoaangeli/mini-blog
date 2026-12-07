@@ -62,13 +62,19 @@ class PublicationModel
         return $this->db->runQuery($sql, $params)->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function creer(int $userId, string $texte): array
+    /** $fichier : nom de l'image dans public/uploads/, ou null */
+    public function creer(int $userId, string $texte, ?string $fichier = null): array
     {
         $this->db->runQuery(
-            'INSERT INTO publication (user_id, texte) VALUES (?, ?)',
-            [$userId, $texte]
+            'INSERT INTO publication (user_id, texte, fichier) VALUES (?, ?, ?)',
+            [$userId, $texte, $fichier]
         );
         return $this->trouverParId(($this->db->lastInsertId()));
+    }
+
+    public function modifierTexte(int $id, string $texte): void
+    {
+        $this->db->runQuery('UPDATE publication SET texte = ? WHERE id = ?', [$texte, $id]);
     }
 
     public function modifierStatut(int $id, int $statutId): void
