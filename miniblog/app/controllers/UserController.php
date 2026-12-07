@@ -38,6 +38,7 @@ class UserController extends BaseController {
             ],
             'filtre' => $f['filtre'],
             'tri'    => $f['tri'],
+            'estAdmin' => $this->estAdmin(),   // boutons Suspendre / Réactiver (§9.4)
         ], "Espace de {$proprietaire['username']}", ['espace']); // pas de script propre
     }
 }
