@@ -1,9 +1,9 @@
 <?php
 /**
- * @var array  $options   ['Période' => ['periode-1' => 'Dernières 24 h', ...], 'Utilisateur' => [...]]
- * @var string $filtre    valeur choisie ('' = aucune)
- * @var string $tri       'asc' ou 'desc'
- * @var array  $ordreTri  ['desc', 'asc'] (accueil) ou ['asc', 'desc'] (espace)
+ * @var array  $options
+ * @var string $filtre
+ * @var string $tri       
+ * @var array  $ordreTri
  */
 ?>
 <form class="filtres" method="get" data-auto-submit>

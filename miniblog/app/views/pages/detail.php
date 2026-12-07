@@ -2,8 +2,8 @@
 use app\utils\Format;
 
 /**
- * @var array $post          id, username, texte, date_publication
- * @var array $commentaires  username, content
+ * @var array $post
+ * @var array $commentaires
  */
 ?>
 <h1 class="page__titre"><?php $this->e($post['username']) ?></h1>

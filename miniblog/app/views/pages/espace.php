@@ -1,8 +1,8 @@
 <?php
 /**
- * @var array $proprietaire  le user dont c'est l'espace
+ * @var array $proprietaire
  * @var array $posts
- * @var array $options, $filtre, $tri
+ * @var array $options
  */
 ?>
 <h1 class="page__titre"><?php $this->e($proprietaire['username']) ?>'s space</h1>

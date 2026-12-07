@@ -1,10 +1,10 @@
 <?php
 /**
  * @var string $titre
- * @var array  $css         fichiers de public/assets/css/pages/
- * @var array  $ts          fichiers de public/assets/ts/pages/ (on charge leur .js compilé)
+ * @var array  $css
+ * @var array  $ts
  * @var string $classePage
- * @var string $contenu      HTML de la page (rendu avant)
+ * @var string $contenu
  */
 ?>
 <!DOCTYPE html>

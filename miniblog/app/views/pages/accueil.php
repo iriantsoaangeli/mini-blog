@@ -2,9 +2,9 @@
 /**
  * @var ?array  $userConnecte
  * @var array   $posts
- * @var array   $options, $filtre, $tri   (voir partials/filtres.php)
- * @var ?string $erreur       erreur de validation du texte
- * @var string  $ancienTexte  saisie conservée après une erreur
+ * @var array   $options
+ * @var ?string $erreur
+ * @var string  $ancienTexte
  */
 ?>
 <h1 class="page__titre">Share your thoughts</h1>

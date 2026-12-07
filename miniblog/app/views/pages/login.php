@@ -1,7 +1,7 @@
 <?php
 /**
- * @var ?string $erreur  « Email ou mot de passe incorrect » ou « Trop de tentatives… »
- * @var string  $email   conservé après une erreur (jamais le mot de passe)
+ * @var ?string $erreur
+ * @var string  $email
  */
 ?>
 <h1 class="page__titre">Login</h1>

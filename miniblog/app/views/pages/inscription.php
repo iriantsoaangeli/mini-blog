@@ -1,7 +1,7 @@
 <?php
 /**
- * @var array $erreurs  ['username' => '...', 'email' => '...', 'password' => '...', 'confirmation' => '...']
- * @var array $valeurs  ['username' => '...', 'email' => '...']
+ * @var array $erreurs
+ * @var array $valeurs
  */
 $champ = function (string $nom, string $libelle, string $type, string $autocomplete) use ($erreurs, $valeurs) { ?>
     <div class="formulaire__groupe">
