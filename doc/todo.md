@@ -18,7 +18,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 | E-mails | Aucun envoi (site local) |
 | Tableau de bord | Liste des users + liste des publications |
 | Authentification | Session PHP |
-| Modification d'une publication | Pas pour l'instant |
+| Modification d'une publication | Oui : texte seulement, par l'auteur seulement (pas l'admin), voir guide §9.6 |
 | Mot de passe oublié | Bouton présent, mène à une page « To be continued » |
 | Vérification d'e-mail | Non (impossible en local) → justifiée dans le rapport |
 | Limite de tentatives | Couple (email, IP) en clé primaire ; plus de 5 tentatives en 1 minute → bloqué 15 minutes |
