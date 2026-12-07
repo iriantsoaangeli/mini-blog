@@ -587,6 +587,16 @@ a.post__auteur--moi:focus-visible {
     white-space: pre-line;   /* garde les retours à la ligne saisis */
 }
 
+/* Image jointe (§9.5) : fil, espace et détail */
+.post__image {
+    display: block;
+    max-width: 100%;
+    max-height: 28rem;
+    margin-top: var(--espace-s);
+    border-radius: var(--rayon);
+    object-fit: cover;
+}
+
 /* Le lien vers le détail couvre tout le bloc, sans gêner « delete? » */
 .post__lien {
     color: inherit;
