@@ -9,7 +9,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 | Sujet | Décision |
 |---|---|
 | Commentaires | Gardés |
-| Pièce jointe | Non : « Joindre un fichier » n'est pas codé (la maquette reste telle quelle) |
+| Pièce jointe | Oui : une image par publication (JPEG, PNG, WebP, 2 Mo max), voir guide §9.5 |
 | Maquettes | Figées : on ne les modifie plus, les écrans manquants sont codés directement |
 | Statuts publication / commentaire | `publié`, `supprimé` (pas de modération a priori) |
 | Activité utilisateur | = statut du compte (`actif`, `suspendu`) ; « supprimer un user » = le suspendre |

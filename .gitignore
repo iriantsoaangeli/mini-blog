@@ -10,3 +10,6 @@ miniblog/composer.lock
 miniblog/.vagrant/
 miniblog/runwayapp/database.sqlite
 miniblog/node_modules/
+# Images envoyées par les users (le dossier reste, pas son contenu)
+miniblog/public/uploads/*
+!miniblog/public/uploads/.gitkeep
