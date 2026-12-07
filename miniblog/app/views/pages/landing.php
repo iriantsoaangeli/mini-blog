@@ -60,6 +60,7 @@
 
         <form class="formulaire" method="post" action="/signup">
             <?php $this->render('partials/csrf') ?>
+            <!-- Champ username -->
             <div class="formulaire__groupe">
                 <label class="formulaire__libelle capitales" for="signup-username">Username</label>
                 <input class="champ<?= isset($erreurs['username']) ? ' champ--erreur' : '' ?>" id="signup-username"
@@ -69,6 +70,37 @@
                     <p class="formulaire__erreur"><?php $this->e($erreurs['username']) ?></p>
                 <?php endif ?>
             </div>
+            <!-- Champ email -->
+            <div class="formulaire__groupe">
+                <label class="formulaire__libelle capitales" for="signup-email">Email</label>
+                <input class="champ<?= isset($erreurs['email']) ? ' champ--erreur' : '' ?>" type="email"
+                    id="signup-email" name="email" value="<?php $this->e($valeurs['email']) ?>" required
+                    autocomplete="email">
+                <?php if (isset($erreurs['email'])): ?>
+                    <p class="formulaire__erreur"><?php $this->e($erreurs['email']) ?></p>
+                <?php endif ?>
+            </div>
+            <!-- Champ mot de passe et confirmation -->
+            <div class="formulaire__groupe duel__mdp">
+                <label class="formulaire__libelle capitales" for="signup-password">Mot de passe</label>
+                <input class="champ<?= isset($erreurs['password']) ? ' champ--erreur' : '' ?>" type="password"
+                    id="signup-password" name="password" required minlength="8" autocomplete="new-password">
+                <button class="duel__voir" type="button" data-voir-mdp aria-controls="signup-password"
+                    aria-pressed="false">Afficher</button>
+                <?php if (isset($erreurs['password'])): ?>
+                    <p class="formulaire__erreur"><?php $this->e($erreurs['password']) ?></p>
+                <?php endif ?>
+            </div>
+            <!-- Champ confirmation -->
+            <div class="formulaire__groupe">
+                <label class="formulaire__libelle capitales" for="signup-confirmation">Confirmation</label>
+                <input class="champ<?= isset($erreurs['confirmation']) ? ' champ--erreur' : '' ?>" type="password"
+                    id="signup-confirmation" name="confirmation" required minlength="8" autocomplete="new-password">
+                <?php if (isset($erreurs['confirmation'])): ?>
+                    <p class="formulaire__erreur"><?php $this->e($erreurs['confirmation']) ?></p>
+                <?php endif ?>
+            </div>
+
             <button class="ds-btn ds-btn--primary" type="submit">Créer mon compte <ds-icon
                     name="arrow"></ds-icon></button>
         </form>
@@ -93,15 +125,15 @@
 <?php if ($comptesTest):
     $espacesTest = [
         'Espace user' => [
-            ['nom' => 'rakoto',  'email' => 'rakoto@miniblog.local', 'mdp' => 'user123'],
-            ['nom' => 'Jared67', 'email' => 'jared@miniblog.local',  'mdp' => 'user123'],
-            ['nom' => 'Juuan69', 'email' => 'juan@miniblog.local',   'mdp' => 'user123', 'note' => 'suspendu'],
+            ['nom' => 'rakoto', 'email' => 'rakoto@miniblog.local', 'mdp' => 'user123'],
+            ['nom' => 'Jared67', 'email' => 'jared@miniblog.local', 'mdp' => 'user123'],
+            ['nom' => 'Juuan69', 'email' => 'juan@miniblog.local', 'mdp' => 'user123', 'note' => 'suspendu'],
         ],
         'Espace manager' => [
             ['nom' => 'admin', 'email' => 'admin@miniblog.local', 'mdp' => 'admin123'],
         ],
     ];
-?>
+    ?>
     <details class="comptes-test" id="comptes-test">
         <summary class="comptes-test__declencheur capitales">Entrer avec un compte de test</summary>
         <div class="comptes-test__contenu">
@@ -111,8 +143,7 @@
                     <ul class="comptes-test__liste">
                         <?php foreach ($comptes as $c): ?>
                             <li>
-                                <button class="compte-test" type="button" data-remplir
-                                    data-email="<?php $this->e($c['email']) ?>"
+                                <button class="compte-test" type="button" data-remplir data-email="<?php $this->e($c['email']) ?>"
                                     data-password="<?php $this->e($c['mdp']) ?>">
                                     <strong><?php $this->e($c['nom']) ?></strong>
                                     <span><?php $this->e($c['note'] ?? $c['email']) ?></span>
