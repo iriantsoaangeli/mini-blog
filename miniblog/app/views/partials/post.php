@@ -9,6 +9,7 @@ use app\utils\Format;
 $afficherAuteur = $afficherAuteur ?? true;
 $estMoi = $userConnecte && (int) $userConnecte['id'] === (int) $post['user_id'];
 $peutSupprimer = $estMoi || ($userConnecte && (int) $userConnecte['role_id'] === 1);
+$peutModifier = $estMoi;   // l'admin ne modifie pas le texte des autres
 ?>
 <li class="post">
     <?php if ($afficherAuteur): ?>
@@ -31,12 +32,19 @@ $peutSupprimer = $estMoi || ($userConnecte && (int) $userConnecte['role_id'] ===
             <?= Format::date($post['date_publication']) ?>
         </time>
 
-        <?php if ($peutSupprimer): ?>
-            <form class="form-supprimer" method="post" action="/publication/<?= (int) $post['id'] ?>/supprimer"
-                data-confirm="Supprimer cette publication ?">
-                <?php $this->render('partials/csrf') ?>
-                <button class="lien-supprimer" type="submit">delete?</button>
-            </form>
+        <?php if ($peutModifier || $peutSupprimer): ?>
+            <span class="actions">
+                <?php if ($peutModifier): ?>
+                    <a class="lien-modifier" href="/publication/<?= (int) $post['id'] ?>/modifier">edit</a>
+                <?php endif ?>
+                <?php if ($peutSupprimer): ?>
+                    <form class="form-supprimer" method="post" action="/publication/<?= (int) $post['id'] ?>/supprimer"
+                        data-confirm="Supprimer cette publication ?">
+                        <?php $this->render('partials/csrf') ?>
+                        <button class="lien-supprimer" type="submit">delete?</button>
+                    </form>
+                <?php endif ?>
+            </span>
         <?php endif ?>
     </div>
 </li>
