@@ -1,2 +1,12 @@
 # Guide de travail personnel (étapes et code à coller), gardé en local et jamais envoyé sur le dépôt
 doc/guide-landing.md
+doc/etu004101/
+
+# miniblog
+miniblog/vendor/
+miniblog/.vscode/
+miniblog/app/config/config.php
+miniblog/composer.lock
+miniblog/.vagrant/
+miniblog/runwayapp/database.sqlite
+miniblog/node_modules/
