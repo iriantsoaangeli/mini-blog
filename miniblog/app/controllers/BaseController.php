@@ -91,4 +91,15 @@ abstract class BaseController
             'classePage' => $classePage,
         ]);
     }
+
+    public function afficherLanding(string $cote, array $donnees = []): void {
+        $this->afficher('landing/', array_merge([
+            'cote' => $cote,
+            'erreur' => null,
+            'email' => '',
+            'erreurs' => [],
+            'valeurs' => ['username' => '', 'email' => ''],
+            'comptesTest' => (bool) $this->app->get('miniblog.comptes_test'),
+        ], $donnees), 'miniblog', ['landing'], ['landing']);
+    }
 }
