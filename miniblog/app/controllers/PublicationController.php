@@ -58,11 +58,15 @@ class PublicationController extends BaseController
             $this->app->notFound();
             return;
         }
+        $this->afficherDetail($post);
+    }
 
-        $commentaires = (new CommentModel($this->app->db()))->listerParPublication((int) $id);
+    public function afficherDetail(array $post, ?string $erreurCom = null, string $ancienCom = ''): void {
         $this->afficher('detail', [
             'post' => $post,
-            'commentaires' => $commentaires,
+            'commentaires' => (new CommentModel($this->app->db()))->listerParPublication((int) $post['id']),
+            'erreurCom' => $erreurCom,
+            'ancienCom' => $ancienCom,
         ], $post['username'] ?? 'Publication', ['detail']);
     }
 
@@ -86,7 +90,7 @@ class PublicationController extends BaseController
 
         // verification server du role
         $estAuteur = (int) $post['user_id'] === (int) $user['id'];
-        if (!$estAuteur && !$this->estAdmin()) {
+        if (!$this->estAuteurOuAdmin((int) $post['user_id'])) {
             $this->afficherErreur(403, 'Vous ne pouvez pas supprimer cette publication.');
             return;
         }
