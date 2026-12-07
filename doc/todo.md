@@ -43,13 +43,14 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] `PdoWrapper` (déprécié depuis Flight 3.18) → `SimplePdo` dans `services.php` et les modèles
 - [ ] Config session (cookie `httponly`, durée de vie, `session_regenerate_id` au login) ; secrets hors du code (`config.php` non versionné)
 - [ ] Supprimer `ApiExampleController`, la route `/hello-world` et `welcome.php`
-- [ ] Layout commun : header « miniblog » + menu selon le rôle (invité : Login, Sign up · user : Accueil, Mon espace, Profil, Logout · admin : + Tableau de bord, Corbeille) + fil d'Ariane
+- [ ] Layout commun : header « miniblog » + menu selon le rôle (invité : Login, Sign up · user : Accueil, Mon espace, Profil, Logout · admin : + Tableau de bord, Corbeille)
+- [x] Fil d'Ariane (`modules/fil-ariane.ts`, chargé par `global.ts`) : « Accueil › page », lien Accueil qui garde les filtres du fil ; une page en plus = une ligne dans `PAGES`
 
 ### Transversal (toutes les pages)
 - [ ] `AuthMiddleware` (connecté) et `AdminMiddleware` (admin) ; droits vérifiés côté serveur, rôle lu en session/base
-- [ ] Jeton CSRF sur tous les formulaires POST + bouton désactivé à l'envoi
-- [ ] Validation serveur, erreur précise sous chaque champ, saisie conservée après erreur
-- [ ] Confirmation avant toute suppression
+- [x] Jeton CSRF sur tous les formulaires POST + bouton désactivé à l'envoi
+- [x] Validation serveur, erreur précise sous chaque champ, saisie conservée après erreur
+- [x] Confirmation avant toute suppression
 - [ ] Messages flash succès / erreur (affichés une fois, fermables), icône + texte
 - [ ] Tracy désactivé hors dev : jamais d'erreur technique brute
 
@@ -66,11 +67,11 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 ## 1. Écrans (maquettes existantes)
 
 ### `index` — `/` (fil d'actualité)
-- [ ] Formulaire « Share your thoughts » (connecté seulement) : textarea + send
-- [ ] Liste des publications `publié` d'auteurs `actif` en cartes : auteur, texte, date
-- [ ] « IT'S YOU !!! » à la place du nom sur ses propres publications
-- [ ] « delete? » visible pour l'auteur ou l'admin
-- [ ] Filtre : par date (période) ou par utilisateur + tri asc/desc
+- [x] Formulaire « Share your thoughts » (connecté seulement) : textarea + send
+- [x] Liste des publications `publié` d'auteurs `actif` en cartes : auteur, texte, date
+- [x] « IT'S YOU !!! » à la place du nom sur ses propres publications
+- [x] « delete? » visible pour l'auteur ou l'admin
+- [x] Filtre : par date (période) ou par utilisateur + tri asc/desc
 - [ ] Zone de recherche : champ texte + choix « utilisateur » ou « contenu » ; lancée au clic (pas à chaque frappe) ; dans l'URL (`?q=...&dans=contenu`) ; combinable avec filtre, tri et pagination
 - [ ] Pagination :
   - [ ] 10 publications par page (?) — `LIMIT/OFFSET` en SQL, jamais tout charger
@@ -80,24 +81,24 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
   - [ ] Nombre total compté avec les mêmes filtres que la liste (`PublicationModel.compter`)
   - [ ] Page invalide (`?page=0`, `?page=abc`, page trop grande) → ramenée à une page valide
   - [ ] Changer de filtre, de recherche ou de tri revient à la page 1
-- [ ] Message « Aucune publication » si liste vide
+- [x] Message « Aucune publication » si liste vide
 - [ ] Filtre/recherche/tri/page dans l'URL (`?q=...&dans=user&du=...&au=...&tri=desc&page=2`)
 - [ ] Clic sur une carte → détail ; clic sur un auteur → son espace (admin) (?)
 
 ### `detailPost` — `/publication/@id`
-- [ ] Auteur, texte, date
+- [x] Auteur, texte, date
 - [ ] Commentaires `publié` d'auteurs `actif` (auteur + contenu + date)
 - [ ] Formulaire d'ajout de commentaire (connecté seulement)
 - [ ] « delete? » sur un commentaire pour son auteur ou l'admin
-- [ ] Retour vers la liste (en gardant les filtres)
+- [x] Retour vers la liste (en gardant les filtres) → lien « Accueil » du fil d'Ariane
 - [ ] 404 si id inexistant, publication supprimée ou auteur suspendu ; l'admin la voit quand même (avec la mention « supprimée » ou « auteur suspendu »)
-- [ ] Une seule requête avec jointures (pas de N+1)
+- [x] Une seule requête avec jointures (pas de N+1)
 
 ### `userspace` — `/user/@id` (ou `/mon-espace` pour soi)
-- [ ] Titre « {username}'s space »
+- [x] Titre « {username}'s space »
 - [ ] Ses publications + filtre par date + tri asc/desc + pagination
-- [ ] « delete? » avec confirmation
-- [ ] Accès : le propriétaire **ou l'admin** ; sinon 403
+- [x] « delete? » avec confirmation
+- [x] Accès : le propriétaire **ou l'admin** ; sinon 403
 - [ ] Historique d'activité du compte (visible admin) (?)
 - [ ] Admin : bouton « Suspendre » / « Réactiver » le compte selon son état
 
@@ -106,29 +107,29 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 ## 2. Écrans sans maquette (codés directement)
 
 ### `login` — `/login` (GET affiche, POST envoie)
-- [ ] Champs : email (`type="email"`), mot de passe (`type="password"`)
-- [ ] Bouton « Se connecter » + lien vers l'inscription + lien « Mot de passe oublié ? »
-- [ ] Vérification serveur : `trouverParEmail` + `password_verify`
+- [x] Champs : email (`type="email"`), mot de passe (`type="password"`)
+- [x] Bouton « Se connecter » + lien vers l'inscription + lien « Mot de passe oublié ? »
+- [x] Vérification serveur : `trouverParEmail` + `password_verify`
 - [ ] Refus si le compte est `suspendu`
-- [ ] Message générique « Email ou mot de passe incorrect » (jamais « email inconnu »)
-- [ ] Email conservé dans le champ après une erreur (pas le mot de passe)
+- [x] Message générique « Email ou mot de passe incorrect » (jamais « email inconnu »)
+- [x] Email conservé dans le champ après une erreur (pas le mot de passe)
 - [ ] Tentative ratée : incrémenter `nb_tentatives` du couple (email, IP) ; remise à zéro si la première tentative date de plus d'1 minute
 - [ ] Plus de 5 tentatives en 1 minute → `bloque_jusqua` = maintenant + 15 minutes ; tant que bloqué, connexion refusée avec « Trop de tentatives, réessayez dans 15 minutes »
 - [ ] Succès : supprimer la ligne du couple (email, IP) et mettre à jour `date_derniere_connexion`
 - [ ] Succès : `session_regenerate_id`, user en session, redirection vers `/` + message « Connecté »
-- [ ] Déjà connecté → redirection vers `/`
-- [ ] Jeton CSRF + bouton désactivé à l'envoi
+- [x] Déjà connecté → redirection vers `/`
+- [x] Jeton CSRF + bouton désactivé à l'envoi
 
 ### `inscription` — `/signup` (GET affiche, POST envoie)
-- [ ] Champs : username, email, mot de passe, confirmation du mot de passe
-- [ ] Bouton « S'inscrire » + lien vers la connexion
-- [ ] Validation serveur : champs obligatoires, email valide, username et email non déjà pris, mot de passe ≥ 8 caractères (?), confirmation identique
-- [ ] Erreur précise sous chaque champ ; username et email conservés après une erreur
-- [ ] Rôle forcé à `user` et activité à `actif` côté serveur (jamais lus depuis le formulaire)
-- [ ] Mot de passe hashé avec `password_hash`
-- [ ] Succès : connexion automatique (?) ou redirection vers `/login` + message « Compte créé »
-- [ ] Déjà connecté → redirection vers `/`
-- [ ] Jeton CSRF + bouton désactivé à l'envoi
+- [x] Champs : username, email, mot de passe, confirmation du mot de passe
+- [x] Bouton « S'inscrire » + lien vers la connexion
+- [x] Validation serveur : champs obligatoires, email valide, username et email non déjà pris, mot de passe ≥ 8 caractères (?), confirmation identique
+- [x] Erreur précise sous chaque champ ; username et email conservés après une erreur
+- [x] Rôle forcé à `user` et activité à `actif` côté serveur (jamais lus depuis le formulaire)
+- [x] Mot de passe hashé avec `password_hash`
+- [x] Succès : connexion automatique (?) ou redirection vers `/login` + message « Compte créé »
+- [x] Déjà connecté → redirection vers `/`
+- [x] Jeton CSRF + bouton désactivé à l'envoi
 
 ### Autres écrans
 - [ ] Profil et paramètres `/profil` : username, email, changement de mot de passe (ancien exigé), changement d'e-mail (mot de passe exigé), rôle non modifiable
@@ -138,9 +139,9 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
   - [ ] Liste des users, suspendus compris (username, email, date, statut, nb publications, lien vers son espace) + bouton « Suspendre » ou « Réactiver »
   - [ ] Liste des publications (auteur, extrait, date, statut, supprimer)
   - [ ] Filtre par période
-- [ ] Mot de passe oublié `/password/forgot` : page « To be continued » + lien retour vers la connexion
+- [x] Mot de passe oublié `/password/forgot` : page « To be continued » + lien retour vers la connexion
 - [ ] Corbeille `/admin/corbeille` : publications supprimées, restaurer ou supprimer définitivement
-- [ ] Page 404 (et 403)
+- [x] Page 404 (et 403)
 
 ---
 
@@ -158,20 +159,20 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
   - [ ] `ajouter` : remplir `admin_id` (quel admin a suspendu / réactivé)
 - [ ] `PublicationModel`
   - [x] trouverParId, lister (sans filtre), listerParUser, creer, modifierStatut
-  - [ ] Renommer `modiferStatut` → `modifierStatut` (faute de frappe)
+  - [x] Renommer `modiferStatut` → `modifierStatut` (faute de frappe)
   - [ ] lister : filtre date/user, recherche user ou contenu, tri, pagination, masquer `supprimé` et auteurs `suspendu`
   - [ ] compter, supprimerDefinitivement
 - [x] `StatutPublicationModel` : ajouter, listerParPublication
 - [x] `CommentModel` : trouverParId, listerParPublication, creer (avec `userId`), modifierStatut
-  - [ ] listerParPublication : jointure auteur + masquer `supprimé` et auteurs `suspendu`
+  - [x] listerParPublication : jointure auteur + masquer `supprimé` et auteurs `suspendu`
 - [x] `StatutCommentModel` (nommé `CommentStatutModel` dans metier.md) : ajouter, listerParComment
 - [x] Requêtes préparées partout
 
 ### Corrections de metier.md
 - [ ] `UserModel.checkUser` : corrigé dans le code (`trouverParEmail` + `password_verify`, bcrypt est salé). Le garder ou le déplacer dans `AuthService.login` (?)
-- [ ] `UserService.creerUser` : une seule signature (PHP ne surcharge pas), reçoit le mot de passe en clair et le hashe
+- [x] `UserService.creerUser` : une seule signature (PHP ne surcharge pas), reçoit le mot de passe en clair et le hashe
 - [x] `CommentModel.creer` : paramètre `userId` ajouté
-- [ ] `CommentService.commenter` : ajouter le paramètre `userId`
+- [x] `CommentService.commenter` : ajouter le paramètre `userId`
 - [ ] Transactions dans les services (changement de statut + historique = atomique)
 
 ---
@@ -182,8 +183,8 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [ ] `UserService` : creerUser, changerActivite (+ historique), historiqueActivite, suspendreUser / reactiverUser (réservé admin, + historique), changerMotDePasse (ancien exigé)
 - [ ] `DashboardService` : kpi(), alerteTousSuspendus()
 - [ ] `PublicationService` : publier, changerStatut (+ historique), historiqueStatut, supprimer, restaurer, supprimerDefinitivement
-- [ ] `CommentService` : commenter, changerStatut (+ historique), historiqueStatut
-- [ ] Publications et commentaires d'un user suspendu : masqués par filtre SQL sur `user.activite_id` (aucune donnée modifiée, tout revient à la réactivation)
+- [x] `CommentService` : commenter, changerStatut (+ historique), historiqueStatut
+- [x] Publications et commentaires d'un user suspendu : masqués par filtre SQL sur `user.activite_id` (aucune donnée modifiée, tout revient à la réactivation)
 
 ---
 
