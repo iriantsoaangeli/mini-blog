@@ -2,9 +2,9 @@
 use app\utils\Format;
 
 /**
- * @var array  $post            id, user_id, username, texte, date_publication
+ * @var array  $post
  * @var ?array $userConnecte
- * @var bool   $afficherAuteur  false sur l'espace utilisateur
+ * @var bool   $afficherAuteur
  */
 $afficherAuteur = $afficherAuteur ?? true;
 $estMoi = $userConnecte && (int) $userConnecte['id'] === (int) $post['user_id'];
