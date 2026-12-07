@@ -96,6 +96,13 @@
     font-size: .8125rem;
 }
 
+/* Mentions « supprimée » / « auteur suspendu » (vues par l'admin seulement) */
+.detail__mentions {
+    display: flex;
+    gap: var(--espace-s);
+    margin: 0 0 var(--espace-m);
+}
+
 @media (max-width: 600px) {
     .commentaire-form {
         margin-left: var(--espace-s);

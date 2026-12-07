@@ -14,6 +14,17 @@ use app\utils\Format;
 
 <h1 class="page__titre"><?php $this->e($post['username']) ?></h1>
 
+<?php if ((int) $post['status_id'] === 2 || (int) $post['activite_id'] === 2): ?>
+    <p class="detail__mentions">
+        <?php if ((int) $post['status_id'] === 2): ?>
+            <span class="etat etat--danger">supprimée</span>
+        <?php endif ?>
+        <?php if ((int) $post['activite_id'] === 2): ?>
+            <span class="etat etat--danger">auteur suspendu</span>
+        <?php endif ?>
+    </p>
+<?php endif ?>
+
 <article class="post post--seul">
     <p class="post__texte"><?php $this->e($post['texte']) ?></p>
     <?php if (!empty($post['fichier'])): ?>
