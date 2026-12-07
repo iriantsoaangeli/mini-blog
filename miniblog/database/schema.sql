@@ -10,6 +10,7 @@
 --   user.date_derniere_connexion : ajouté (KPI « connectés dans les dernières 24 h »)
 --   comment.user_id, comment.date_commentaire : ajoutés (auteur affiché sur la maquette)
 --   user_activite.admin_id      : ajouté (journal : quel admin a suspendu / réactivé le compte)
+--   publication.fichier         : ajouté (image jointe, optionnelle)
 --   login_tentative             : nouvelle table, une ligne par couple (email, IP)
 --                                 plus de 5 échecs en 1 minute -> bloqué 15 minutes
 
@@ -94,7 +95,8 @@ CREATE TABLE publication (
     user_id          INTEGER NOT NULL REFERENCES user(id),   -- compte suspendu = logique, pas de cascade
     texte            TEXT NOT NULL,
     date_publication TEXT NOT NULL DEFAULT (datetime('now')),
-    status_id        INTEGER NOT NULL DEFAULT 1 REFERENCES statut(id)
+    status_id        INTEGER NOT NULL DEFAULT 1 REFERENCES statut(id),
+    fichier          TEXT NULL   -- nom de l'image dans public/uploads/ (généré par le serveur)
 );
 CREATE INDEX idx_publication_date ON publication(status_id, date_publication);
 CREATE INDEX idx_publication_user ON publication(user_id, date_publication);
