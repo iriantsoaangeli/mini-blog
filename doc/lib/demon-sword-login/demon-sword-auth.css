@@ -1,0 +1,307 @@
+/* =========================================================
+   Demon Sword UI — Auth : <ds-auth> (connexion / inscription)
+   À charger APRÈS demon-sword.css
+   ========================================================= */
+
+:root, [data-theme="demon"] {
+  --ds-veil: linear-gradient(160deg, #ff3b3b 0%, #9b0a14 48%, #2a0105 100%);
+  --ds-veil-glass: linear-gradient(160deg, rgba(255, 59, 59, .55), rgba(155, 10, 20, .55) 48%, rgba(42, 1, 5, .6));
+  --ds-veil-curve: 48px;
+  --ds-field-radius: 8px;
+  --ds-error: #ff7070;
+}
+[data-theme="sword"] {
+  --ds-veil: linear-gradient(160deg, #7aaaf0 0%, #2f66bd 50%, #142f5e 100%);
+  --ds-veil-glass: linear-gradient(160deg, rgba(122, 170, 240, .55), rgba(47, 102, 189, .55) 50%, rgba(20, 47, 94, .6));
+  --ds-veil-curve: 160px;
+  --ds-field-radius: 14px;
+  --ds-error: #c0392b;
+}
+
+ds-auth { display: block; container-type: inline-size; }
+.ds-auth, .ds-auth *, .ds-auth *::before, .ds-auth *::after { box-sizing: border-box; }
+
+.ds-auth {
+  --_dur: .95s;
+  --_ease: cubic-bezier(.7, 0, .2, 1);
+  position: relative;
+  max-width: 900px;
+  min-height: 580px;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ds-bg-2);
+  border: 1px solid var(--ds-border);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5);
+  font-family: var(--ds-font);
+  color: var(--ds-text);
+  transition: background .9s ease, border-color .9s ease, box-shadow .9s ease;
+}
+
+/* ---------- Panneaux de formulaire ---------- */
+.ds-auth__pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 2.75rem 2.75rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity calc(var(--_dur) * .6) ease, transform var(--_dur) var(--_ease), visibility 0s linear var(--_dur);
+}
+.ds-auth__pane--login { left: 0; }
+.ds-auth__pane--register { left: 50%; }
+
+.ds-auth[data-mode="login"] .ds-auth__pane--register,
+.ds-auth[data-mode="register"] .ds-auth__pane--login {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ds-auth[data-mode="login"] .ds-auth__pane--register { transform: translateX(-40px); }
+.ds-auth[data-mode="register"] .ds-auth__pane--login { transform: translateX(40px); }
+.ds-auth[data-mode="login"] .ds-auth__pane--login,
+.ds-auth[data-mode="register"] .ds-auth__pane--register {
+  transition-delay: calc(var(--_dur) * .35), 0s, 0s;
+}
+
+.ds-auth__title { margin: 0 0 .35rem; font-size: 1.75rem; letter-spacing: .02em; }
+.ds-auth__sub { margin: 0 0 1.6rem; color: var(--ds-muted); font-size: .95rem; }
+
+/* ---------- Champs ---------- */
+.ds-field { position: relative; display: flex; align-items: center; margin-bottom: .9rem; }
+.ds-field > ds-icon {
+  position: absolute;
+  left: 1rem;
+  z-index: 1;
+  color: var(--ds-icon);
+  pointer-events: none;
+}
+.ds-field > ds-icon svg { width: 1.15rem; height: 1.15rem; }
+.ds-field input {
+  width: 100%;
+  height: 3.2rem;
+  padding: 1.15rem 3rem .35rem 2.95rem;
+  border-radius: var(--ds-field-radius);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  font: 500 .95rem/1 var(--ds-font);
+  outline: none;
+  transition: border-color .3s ease, box-shadow .3s ease, background .9s ease, border-radius .9s ease;
+}
+.ds-field input:focus {
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-accent) 22%, transparent);
+}
+.ds-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ds-text);
+  transition: background-color 9999s ease 0s;
+}
+.ds-field__label {
+  position: absolute;
+  left: 2.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ds-muted);
+  font-size: .95rem;
+  pointer-events: none;
+  transition: top .25s ease, font-size .25s ease, color .25s ease, letter-spacing .25s ease;
+}
+.ds-field input:focus ~ .ds-field__label,
+.ds-field input:not(:placeholder-shown) ~ .ds-field__label {
+  top: .9rem;
+  font-size: .66rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ds-icon);
+}
+.ds-field__eye {
+  position: absolute;
+  right: .45rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ds-muted);
+  cursor: pointer;
+}
+.ds-field__eye:hover { color: var(--ds-icon); }
+.ds-field__eye:focus-visible { outline: 2px solid var(--ds-accent); }
+.ds-field__eye svg { width: 1.1rem; height: 1.1rem; }
+
+/* Force du mot de passe */
+.ds-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: -.35rem 0 .9rem; }
+.ds-meter i { height: 4px; border-radius: 4px; background: var(--ds-border); transition: background .4s ease; }
+.ds-meter[data-score="1"] i:nth-child(-n+1) { background: #e0141f; }
+.ds-meter[data-score="2"] i:nth-child(-n+2) { background: #ff8a3d; }
+.ds-meter[data-score="3"] i:nth-child(-n+3) { background: #f5c400; }
+.ds-meter[data-score="4"] i { background: #23b26d; }
+
+.ds-auth__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: .15rem 0 .4rem;
+  font-size: .85rem;
+  color: var(--ds-muted);
+}
+.ds-auth__row label { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; }
+.ds-auth__row input[type="checkbox"] { accent-color: var(--ds-accent); width: 1rem; height: 1rem; }
+.ds-link {
+  color: var(--ds-icon);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ds-link:hover { text-decoration: underline; }
+
+.ds-auth__error { min-height: 1.3em; margin: .35rem 0 .6rem; color: var(--ds-error); font-size: .85rem; }
+.ds-auth .ds-btn--block { width: 100%; }
+.ds-auth .ds-btn[data-loading="true"] { pointer-events: none; opacity: .75; }
+.ds-auth .ds-btn[data-loading="true"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ds-spin .8s linear infinite;
+}
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+.ds-auth__switch { display: none; margin: 1.1rem 0 0; text-align: center; font-size: .88rem; color: var(--ds-muted); }
+
+/* ---------- Voile coulissant ---------- */
+.ds-auth__veil {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  z-index: 5;
+  overflow: hidden;
+  color: #fff;
+  background: var(--ds-veil);
+  border-radius: var(--ds-veil-curve) 0 0 var(--ds-veil-curve);
+  transition: transform var(--_dur) var(--_ease), border-radius var(--_dur) var(--_ease), background .9s ease;
+}
+.ds-auth[data-mode="register"] .ds-auth__veil {
+  transform: translateX(-100%);
+  border-radius: 0 var(--ds-veil-curve) var(--ds-veil-curve) 0;
+}
+/* Halos décoratifs */
+.ds-auth__veil::before,
+.ds-auth__veil::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform var(--_dur) var(--_ease);
+}
+.ds-auth__veil::before {
+  width: 320px; height: 320px; top: -120px; right: -110px;
+  background: radial-gradient(circle, rgba(255, 255, 255, .28), transparent 65%);
+}
+.ds-auth__veil::after {
+  width: 240px; height: 240px; bottom: -110px; left: -80px;
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+.ds-auth[data-mode="register"] .ds-auth__veil::before { transform: translateX(-180px) translateY(40px); }
+.ds-auth[data-mode="register"] .ds-auth__veil::after { transform: translateX(200px) rotate(90deg); }
+
+.ds-auth__veil-top { position: absolute; top: 1.1rem; right: 1.1rem; z-index: 2; transition: right var(--_dur) var(--_ease); }
+/* le côté arrondi change : on garde l'interrupteur sur le bord extérieur droit */
+.ds-auth[data-mode="register"] .ds-auth__veil-top { right: calc(var(--ds-veil-curve) * .5 + 1.1rem); }
+
+.ds-auth__veil-side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: 2.5rem;
+  text-align: center;
+  transition: opacity calc(var(--_dur) * .55) ease, transform var(--_dur) var(--_ease), visibility 0s linear var(--_dur);
+}
+.ds-auth[data-mode="login"] .ds-auth__veil-side--to-login,
+.ds-auth[data-mode="register"] .ds-auth__veil-side--to-register {
+  opacity: 0;
+  visibility: hidden;
+}
+.ds-auth[data-mode="login"] .ds-auth__veil-side--to-login { transform: translateX(-60px); }
+.ds-auth[data-mode="register"] .ds-auth__veil-side--to-register { transform: translateX(60px); }
+.ds-auth[data-mode="login"] .ds-auth__veil-side--to-register,
+.ds-auth[data-mode="register"] .ds-auth__veil-side--to-login {
+  transition-delay: calc(var(--_dur) * .4), 0s, 0s;
+}
+
+.ds-auth__veil .ds-badge { color: #fff; margin-bottom: .6rem; }
+.ds-auth__veil .ds-badge::before { background: rgba(255, 255, 255, .45); }
+.ds-auth__veil .ds-badge::after { background: rgba(255, 255, 255, .12); }
+.ds-auth__veil .ds-badge > ds-icon { filter: drop-shadow(0 0 8px rgba(255, 255, 255, .7)); }
+.ds-auth__veil h3 { margin: 0; font-size: 1.6rem; letter-spacing: .02em; }
+.ds-auth__veil p { margin: 0 0 1.2rem; max-width: 26ch; opacity: .85; line-height: 1.5; }
+.ds-auth__veil .ds-btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .65); background: transparent; box-shadow: none; }
+.ds-auth__veil .ds-btn--ghost > ds-icon { color: #fff; }
+.ds-auth__veil .ds-btn--ghost:hover { background: rgba(255, 255, 255, .14); }
+
+/* ---------- Neumorphisme ---------- */
+[data-neu="true"] .ds-auth { background: var(--ds-neu-bg); border-color: transparent; box-shadow: var(--_neu-out); }
+[data-neu="true"] .ds-field input { background: var(--ds-neu-bg); border-color: transparent; box-shadow: var(--_neu-in); }
+[data-neu="true"] .ds-field input:focus { box-shadow: var(--_neu-in), 0 0 0 2px color-mix(in srgb, var(--ds-accent) 45%, transparent); }
+[data-neu="true"] .ds-auth__veil { box-shadow: var(--_neu-out); }
+[data-neu="true"] .ds-auth__veil .ds-btn--ghost { box-shadow: none; }
+
+/* ---------- Glassmorphisme ---------- */
+[data-glass="true"] .ds-auth {
+  background: var(--ds-glass-bg);
+  border-color: var(--ds-glass-border);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+[data-glass="true"] .ds-field input {
+  background: color-mix(in srgb, var(--ds-glass-bg) 70%, transparent);
+  border-color: var(--ds-glass-border);
+}
+[data-glass="true"] .ds-auth__veil {
+  background: var(--ds-veil-glass);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Petit écran : voile en bandeau, formulaires empilés ---------- */
+@container (max-width: 700px) {
+  .ds-auth { display: grid; min-height: 0; }
+  .ds-auth__veil {
+    position: relative;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 210px;
+    display: grid;
+    border-radius: 0 0 var(--ds-veil-curve) var(--ds-veil-curve) !important;
+    transform: none !important;
+  }
+  .ds-auth__veil-side { position: relative; grid-area: 1 / 1; padding: 2rem 1.5rem 1.75rem; }
+  .ds-auth__veil-side .ds-btn { display: none; }
+  .ds-auth__veil-top { right: 1rem !important; top: 1rem; }
+  .ds-auth__veil-side { padding-top: 3.5rem; }
+  .ds-auth__veil p { margin-bottom: 0; }
+  .ds-auth__pane { position: relative; grid-area: 2 / 1; left: 0; width: 100%; padding: 1.75rem 1.5rem 2rem; }
+  .ds-auth__switch { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-auth *, .ds-auth { transition-duration: 0s !important; animation: none !important; }
+}

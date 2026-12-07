@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demon Sword UI — démo</title>
+  <!--CSS-->
+  <link rel="stylesheet" href="./demon-sword.css">
+  <!--/CSS-->
+  <style>
+    body { margin: 0; min-height: 100vh; color: var(--ds-text); font-family: var(--ds-font); }
+    .hero { background: var(--ds-hero); padding: 1.25rem 1.5rem 3.75rem; text-align: center; transition: background .9s ease; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+    .hero h1 { margin: 1.2rem 0 .4rem; font-size: clamp(1.5rem, 4vw, 2.3rem); letter-spacing: .03em; }
+    .hero h1 em { font-style: normal; opacity: .5; padding: 0 .3em; }
+    .hero p { margin: 0; color: var(--ds-muted); }
+    main { max-width: 820px; margin: -2rem auto 3rem; padding: 0 1.25rem; display: grid; gap: 1.25rem; }
+    .ds-card h2 { margin: 0 0 1rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ds-muted); }
+    .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+    .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 1rem; }
+    .icons figure { margin: 0; display: grid; justify-items: center; gap: .45rem; }
+    .icons figcaption { font: .72rem/1.2 ui-monospace, monospace; color: var(--ds-muted); text-align: center; }
+    .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ds-muted); margin: 1.2rem 0 .7rem; }
+    code { background: var(--ds-surface); padding: .15em .45em; border-radius: 6px; font-size: .85em; }
+  </style>
+</head>
+<body class="ds-backdrop">
+  <header class="hero">
+    <div class="bar">
+      <div class="brand"><ds-icon name="emblem"></ds-icon><span id="realm"></span></div>
+      <ds-theme-toggle></ds-theme-toggle>
+    </div>
+    <span class="ds-badge ds-badge--lg" style="margin-top:1.2rem"><ds-icon name="sigil"></ds-icon></span>
+    <h1>Bloodshot Demon King<em>vs</em>Blue Moon Sword Master</h1>
+    <p>Change de camp avec l'interrupteur, puis essaie les styles.</p>
+  </header>
+
+  <main>
+    <section class="ds-card">
+      <h2>Styles globaux</h2>
+      <div class="row">
+        <button class="ds-btn ds-btn--soft" id="neu" aria-pressed="false"><ds-icon name="guard"></ds-icon>Neumorphisme : <b>false</b></button>
+        <button class="ds-btn ds-btn--soft" id="glass" aria-pressed="false"><ds-icon name="celestial"></ds-icon>Glassmorphisme : <b>false</b></button>
+      </div>
+    </section>
+
+    <section class="ds-card">
+      <h2>Boutons</h2>
+      <div class="row">
+        <button class="ds-btn ds-btn--primary"><ds-icon name="aura"></ds-icon>Invoquer</button>
+        <button class="ds-btn ds-btn--accent">Attaquer<ds-icon name="arrow"></ds-icon></button>
+        <button class="ds-btn ds-btn--ghost"><ds-icon name="guard"></ds-icon>Parer</button>
+        <button class="ds-btn ds-btn--soft">Méditer</button>
+        <button class="ds-btn ds-btn--primary" disabled>Scellé</button>
+      </div>
+      <p class="label">Icône seule &amp; tailles</p>
+      <div class="row">
+        <button class="ds-btn ds-btn--primary ds-btn--icon" aria-label="Emblème"><ds-icon name="emblem"></ds-icon></button>
+        <button class="ds-btn ds-btn--accent ds-btn--icon" aria-label="Valider"><ds-icon name="check"></ds-icon></button>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon" aria-label="Ajouter"><ds-icon name="plus"></ds-icon></button>
+        <button class="ds-btn ds-btn--soft ds-btn--icon" aria-label="Fermer"><ds-icon name="close"></ds-icon></button>
+        <button class="ds-btn ds-btn--primary ds-btn--sm"><ds-icon name="sparkle"></ds-icon>Petit</button>
+        <button class="ds-btn ds-btn--primary ds-btn--lg">Grand<ds-icon name="arrow"></ds-icon></button>
+      </div>
+    </section>
+
+    <section class="ds-card">
+      <h2>Icônes liées au thème</h2>
+      <div class="icons" id="themed"></div>
+      <p class="label">Toutes les icônes</p>
+      <div class="icons" id="all"></div>
+    </section>
+  </main>
+
+  <!--JS-->
+  <script type="module">
+    import { icons, themedIcons, setStyle, getStyle, getTheme, onThemeChange } from './demon-sword.js';
+  <!--/JS-->
+    const fig = (n) => `<figure><span class="ds-badge"><ds-icon name="${n}"></ds-icon></span><figcaption>${n}</figcaption></figure>`;
+    document.getElementById('themed').innerHTML = Object.keys(themedIcons).map(fig).join('');
+    document.getElementById('all').innerHTML = Object.keys(icons).map(fig).join('');
+
+    const realm = document.getElementById('realm');
+    const neuBtn = document.getElementById('neu');
+    const glassBtn = document.getElementById('glass');
+    const sync = () => {
+      realm.textContent = getTheme() === 'demon' ? 'Bloodshot Demon King' : 'Blue Moon Sword Master';
+      const s = getStyle();
+      neuBtn.querySelector('b').textContent = s.neumorphism;
+      glassBtn.querySelector('b').textContent = s.glassmorphism;
+      neuBtn.setAttribute('aria-pressed', s.neumorphism);
+      glassBtn.setAttribute('aria-pressed', s.glassmorphism);
+    };
+    sync();
+    onThemeChange(sync);
+    neuBtn.onclick = () => setStyle({ neumorphism: !getStyle().neumorphism });
+    glassBtn.onclick = () => setStyle({ glassmorphism: !getStyle().glassmorphism });
+  </script>
+</body>
+</html>

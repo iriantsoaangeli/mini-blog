@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightqi UI — connexion à deux faces</title>
+  <link rel="stylesheet" href="./lightqi.css">
+  <link rel="stylesheet" href="./lightqi-auth.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="entete__logo" href="#">lightqi</a>
+    <nav class="entete__nav" aria-label="Menu principal">
+      <a class="entete__lien" href="#login" data-montrer="login">Login</a>
+      <a class="entete__lien" href="#signup" data-montrer="signup">Sign Up</a>
+    </nav>
+  </header>
+
+  <main class="page" style="max-width: 1040px">
+    <!-- data-cote : face ouverte au chargement (choisie par le serveur) -->
+    <div class="auth" data-auth data-cote="login">
+
+      <!-- Face gauche : Connexion -->
+      <section class="auth__face" data-face="login" aria-labelledby="titre-login">
+        <h2 class="auth__titre" id="titre-login">Connexion</h2>
+
+        <div class="message message--erreur" role="alert">
+          <span aria-hidden="true">✕</span>
+          <p class="message__texte">Email ou mot de passe incorrect.</p>
+        </div>
+
+        <form class="formulaire" method="post" action="/login" onsubmit="event.preventDefault()">
+          <!-- <input type="hidden" name="csrf" value="…"> -->
+          <div class="formulaire__groupe">
+            <label class="formulaire__libelle capitales" for="login-email">Email</label>
+            <input class="champ" type="email" id="login-email" name="email" value="rakoto@miniblog.local" required autocomplete="email">
+          </div>
+          <div class="formulaire__groupe mdp">
+            <label class="formulaire__libelle capitales" for="login-password">Mot de passe</label>
+            <input class="champ" type="password" id="login-password" name="password" required autocomplete="current-password">
+            <button class="mdp__voir" type="button" data-voir-mdp aria-controls="login-password" aria-pressed="false">Afficher</button>
+          </div>
+          <button class="bouton" type="submit">Se connecter</button>
+          <a class="auth__aide" href="/password/forgot">Mot de passe oublié ?</a>
+        </form>
+      </section>
+
+      <!-- Face droite : Inscription -->
+      <section class="auth__face" data-face="signup" aria-labelledby="titre-signup">
+        <h2 class="auth__titre" id="titre-signup">Inscription</h2>
+
+        <form class="formulaire" method="post" action="/signup" onsubmit="event.preventDefault()">
+          <div class="formulaire__groupe">
+            <label class="formulaire__libelle capitales" for="signup-username">Username</label>
+            <input class="champ champ--erreur" id="signup-username" name="username" value="Jared67" required maxlength="50" autocomplete="username">
+            <p class="formulaire__erreur">Ce username est déjà pris.</p>
+          </div>
+          <div class="formulaire__groupe">
+            <label class="formulaire__libelle capitales" for="signup-email">Email</label>
+            <input class="champ" type="email" id="signup-email" name="email" required autocomplete="email">
+          </div>
+          <div class="formulaire__groupe mdp">
+            <label class="formulaire__libelle capitales" for="signup-password">Mot de passe</label>
+            <input class="champ" type="password" id="signup-password" name="password" required minlength="8" autocomplete="new-password">
+            <button class="mdp__voir" type="button" data-voir-mdp aria-controls="signup-password" aria-pressed="false">Afficher</button>
+          </div>
+          <div class="formulaire__groupe">
+            <label class="formulaire__libelle capitales" for="signup-confirmation">Confirmation</label>
+            <input class="champ" type="password" id="signup-confirmation" name="confirmation" required autocomplete="new-password">
+          </div>
+          <button class="bouton" type="submit">Créer mon compte</button>
+        </form>
+      </section>
+
+      <!-- Volet noir encre qui glisse sur la face inactive -->
+      <div class="auth__volet">
+        <div class="auth__panneau" data-panneau="vers-signup">
+          <span class="auth__panneau-surtitre capitales">Nouveau ?</span>
+          <p class="auth__panneau-titre">Pas encore de compte&nbsp;?</p>
+          <p>Choisis un username, ton email et un mot de passe d'au moins 8 caractères.</p>
+          <a class="bouton" href="/signup" data-montrer="signup">Créer un compte</a>
+        </div>
+        <div class="auth__panneau" data-panneau="vers-login">
+          <span class="auth__panneau-surtitre capitales">Bon retour</span>
+          <p class="auth__panneau-titre">Déjà membre&nbsp;?</p>
+          <p>Connecte-toi avec ton email et ton mot de passe.</p>
+          <a class="bouton" href="/login" data-montrer="login">Se connecter</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./lightqi.js"></script>
+  <script type="module" src="./lightqi-auth.js"></script>
+</body>
+</html>

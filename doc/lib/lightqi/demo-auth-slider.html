@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightqi UI — connexion en onglets</title>
+  <link rel="stylesheet" href="./lightqi.css">
+  <link rel="stylesheet" href="./lightqi-auth.css">
+  <link rel="stylesheet" href="./lightqi-auth-slider.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="entete__logo" href="#">lightqi</a>
+    <nav class="entete__nav" aria-label="Menu principal">
+      <a class="entete__lien" href="#login" data-montrer="login">Login</a>
+      <a class="entete__lien" href="#signup" data-montrer="signup">Sign Up</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="onglets-auth" data-auth-onglets data-cote="login">
+
+      <header class="onglets-auth__tete">
+        <span class="onglets-auth__surtitre capitales">lightqi</span>
+        <div class="onglets-auth__echange">
+          <h1 class="onglets-auth__titre" data-pour="login">Bon retour parmi nous</h1>
+          <h1 class="onglets-auth__titre" data-pour="signup">Rejoins la lecture</h1>
+        </div>
+        <div class="onglets-auth__echange">
+          <p class="onglets-auth__sous-titre" data-pour="login">Reprends où tu t'étais arrêté.</p>
+          <p class="onglets-auth__sous-titre" data-pour="signup">Un username, un email, c'est tout.</p>
+        </div>
+      </header>
+
+      <div class="onglets-auth__corps">
+        <div class="onglets-auth__onglets" role="tablist" aria-label="Choix du formulaire">
+          <span class="onglets-auth__filet" aria-hidden="true"></span>
+          <button class="onglets-auth__onglet" type="button" role="tab" id="onglet-login" aria-controls="face-login" data-montrer="login">Connexion</button>
+          <button class="onglets-auth__onglet" type="button" role="tab" id="onglet-signup" aria-controls="face-signup" data-montrer="signup">Inscription</button>
+        </div>
+
+        <div class="onglets-auth__fenetre">
+          <div class="onglets-auth__rail">
+
+            <section class="onglets-auth__volet" data-face="login" role="tabpanel" id="face-login" aria-labelledby="onglet-login">
+              <form class="formulaire" method="post" action="/login" onsubmit="event.preventDefault()">
+                <div class="formulaire__groupe">
+                  <label class="formulaire__libelle capitales" for="login-email">Email</label>
+                  <input class="champ" type="email" id="login-email" name="email" required autocomplete="email">
+                </div>
+                <div class="formulaire__groupe mdp">
+                  <label class="formulaire__libelle capitales" for="login-password">Mot de passe</label>
+                  <input class="champ" type="password" id="login-password" name="password" required autocomplete="current-password">
+                  <button class="mdp__voir" type="button" data-voir-mdp aria-controls="login-password" aria-pressed="false">Afficher</button>
+                </div>
+                <button class="bouton" type="submit">Se connecter</button>
+              </form>
+            </section>
+
+            <section class="onglets-auth__volet" data-face="signup" role="tabpanel" id="face-signup" aria-labelledby="onglet-signup">
+              <form class="formulaire" method="post" action="/signup" onsubmit="event.preventDefault()">
+                <div class="formulaire__groupe">
+                  <label class="formulaire__libelle capitales" for="signup-username">Username</label>
+                  <input class="champ" id="signup-username" name="username" required maxlength="50" autocomplete="username">
+                </div>
+                <div class="formulaire__groupe">
+                  <label class="formulaire__libelle capitales" for="signup-email">Email</label>
+                  <input class="champ" type="email" id="signup-email" name="email" required autocomplete="email">
+                </div>
+                <div class="formulaire__groupe mdp">
+                  <label class="formulaire__libelle capitales" for="signup-password">Mot de passe</label>
+                  <input class="champ" type="password" id="signup-password" name="password" required minlength="8" autocomplete="new-password">
+                  <button class="mdp__voir" type="button" data-voir-mdp aria-controls="signup-password" aria-pressed="false">Afficher</button>
+                </div>
+                <div class="formulaire__groupe">
+                  <label class="formulaire__libelle capitales" for="signup-confirmation">Confirmation</label>
+                  <input class="champ" type="password" id="signup-confirmation" name="confirmation" required autocomplete="new-password">
+                </div>
+                <button class="bouton" type="submit">Créer mon compte</button>
+              </form>
+            </section>
+
+          </div>
+        </div>
+
+        <div class="onglets-auth__echange onglets-auth__pied">
+          <p data-pour="login">Pas encore de compte ? <button class="onglets-auth__lien" type="button" data-montrer="signup">S'inscrire</button></p>
+          <p data-pour="signup">Déjà un compte ? <button class="onglets-auth__lien" type="button" data-montrer="login">Se connecter</button></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./lightqi.js"></script>
+  <script type="module" src="./lightqi-auth-slider.js"></script>
+</body>
+</html>

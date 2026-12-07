@@ -1,0 +1,381 @@
+/* =========================================================
+   Demon Sword UI
+   Sombre : "Bloodshot Demon King"   -> data-theme="demon"
+   Clair  : "Blue Moon Sword Master" -> data-theme="sword"
+   ========================================================= */
+
+/* ---------- SOMBRE : Bloodshot Demon King ---------- */
+:root,
+[data-theme="demon"] {
+  --ds-bg: #0a0405;
+  --ds-bg-2: #150809;
+  --ds-surface: rgba(255, 40, 40, 0.05);
+  --ds-text: #f5e7e7;
+  --ds-muted: #a8797c;
+  --ds-accent: #e0141f;            /* sang */
+  --ds-accent-2: #ff6a3d;          /* braise */
+  --ds-on-accent: #fff4f2;
+  --ds-border: rgba(224, 20, 31, 0.28);
+  --ds-glow: 0 0 22px rgba(224, 20, 31, 0.38);
+  --ds-icon: #ff4a4f;
+  --ds-hero: radial-gradient(ellipse 60% 90% at 50% -20%, #7a0a12 0%, #3a0408 45%, #0a0405 100%);
+  --ds-btn-grad: linear-gradient(160deg, #ff4b4b 0%, #b40d18 45%, #4d0207 100%);
+  --ds-btn-edge: inset 0 1px 0 rgba(255, 190, 180, .45), inset 0 -2px 0 rgba(0, 0, 0, .45);
+  --ds-badge-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); /* hexagone */
+  --ds-radius: 10px;
+  --ds-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- CLAIR : Blue Moon Sword Master ---------- */
+[data-theme="sword"] {
+  --ds-bg: #f4f7fc;
+  --ds-bg-2: #e9f0fa;
+  --ds-surface: rgba(61, 123, 217, 0.07);
+  --ds-text: #0f1d38;
+  --ds-muted: #5a6f93;
+  --ds-accent: #3d7bd9;            /* acier bleu */
+  --ds-accent-2: #1c3f7a;          /* nuit profonde */
+  --ds-on-accent: #0f1d38;
+  --ds-border: rgba(61, 123, 217, 0.25);
+  --ds-glow: 0 0 22px rgba(120, 170, 255, 0.4);
+  --ds-icon: #2f66bd;
+  --ds-hero: radial-gradient(ellipse 60% 90% at 50% -20%, #ffffff 0%, #d6e6fb 45%, #a9c8f2 100%);
+  --ds-btn-grad: linear-gradient(160deg, #ffffff 0%, #d4e4f9 45%, #8eb3e8 100%);
+  --ds-btn-edge: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(28, 63, 122, .18);
+  --ds-badge-shape: circle(50% at 50% 50%);
+  --ds-radius: 999px;
+  color-scheme: light;
+}
+
+/* Transition douce lors du changement de thème */
+.ds-root,
+.ds-root * {
+  transition: background-color .9s ease, color .9s ease, border-color .9s ease, box-shadow .9s ease, border-radius .9s ease;
+}
+
+/* =========================================================
+   BOUTONS
+   ========================================================= */
+.ds-btn {
+  --_h: 2.75em;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  height: var(--_h);
+  padding: 0 1.3em;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius);
+  font: 600 1rem/1 var(--ds-font);
+  letter-spacing: .03em;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .25s ease, box-shadow .4s ease, background .9s ease, color .9s ease,
+              border-color .9s ease, border-radius .9s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Icônes dans un bouton : taille et alignement optiques */
+.ds-btn > ds-icon { flex: none; }
+.ds-btn > ds-icon svg { width: 1.15em; height: 1.15em; }
+.ds-btn > ds-icon:first-child:not(:last-child) { margin-left: -.25em; }   /* icône en tête */
+.ds-btn > ds-icon:last-child:not(:first-child) {                           /* icône en fin */
+  margin-right: -.25em;
+  transition: transform .35s ease;
+}
+.ds-btn:hover > ds-icon:last-child:not(:first-child) { transform: translateX(3px); }
+
+/* Reflet de lame au survol */
+.ds-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform .8s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.ds-btn:hover::after { transform: translateX(130%); }
+.ds-btn:hover { transform: translateY(-2px); }
+.ds-btn:active { transform: translateY(0) scale(.97); }
+.ds-btn:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; }
+.ds-btn:disabled,
+.ds-btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; transform: none; }
+.ds-btn:disabled::after { display: none; }
+
+/* Primaire */
+.ds-btn--primary {
+  background: var(--ds-btn-grad);
+  color: var(--ds-on-accent);
+  box-shadow: var(--ds-btn-edge), var(--ds-glow);
+}
+[data-theme="demon"] .ds-btn--primary { text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+
+/* Contour */
+.ds-btn--ghost {
+  background: transparent;
+  color: var(--ds-text);
+  border-color: var(--ds-border);
+}
+.ds-btn--ghost > ds-icon { color: var(--ds-icon); }
+.ds-btn--ghost:hover { border-color: var(--ds-accent); box-shadow: var(--ds-glow); }
+
+/* Surface douce */
+.ds-btn--soft {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border-color: var(--ds-border);
+}
+.ds-btn--soft > ds-icon { color: var(--ds-icon); }
+
+/* Accent plein (rouge sang / bleu nuit) */
+.ds-btn--accent {
+  background: var(--ds-accent);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px var(--ds-accent);
+}
+[data-theme="sword"] .ds-btn--accent { background: var(--ds-accent-2); box-shadow: 0 8px 20px -8px var(--ds-accent-2); }
+
+/* Bouton icône seul : même hauteur que les autres boutons */
+.ds-btn--icon { width: var(--_h); padding: 0; }
+.ds-btn--icon > ds-icon { margin: 0 !important; }
+.ds-btn--icon > ds-icon svg { width: 1.3em; height: 1.3em; }
+
+/* Tailles */
+.ds-btn--sm { font-size: .85rem; }
+.ds-btn--lg { font-size: 1.15rem; }
+
+/* =========================================================
+   ICÔNES
+   ========================================================= */
+ds-icon { display: inline-flex; align-items: center; justify-content: center; line-height: 0; color: inherit; }
+ds-icon svg { width: 1.25em; height: 1.25em; display: block; }
+ds-icon[data-swap] svg { animation: ds-icon-in .7s ease both; }
+@keyframes ds-icon-in {
+  from { opacity: 0; transform: scale(.6) rotate(-25deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Pastille : hexagone (démon) / cercle (lame) */
+.ds-badge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--ds-icon);
+}
+.ds-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--ds-badge-shape);
+  background: var(--ds-border);
+}
+.ds-badge::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--ds-badge-shape);
+  background: var(--ds-bg-2);
+  transition: background .9s ease;
+}
+.ds-badge > ds-icon { position: relative; z-index: 1; filter: drop-shadow(0 0 6px var(--ds-accent)); }
+[data-theme="sword"] .ds-badge > ds-icon { filter: drop-shadow(0 0 5px rgba(120, 170, 255, .7)); }
+.ds-badge > ds-icon svg { width: 1.45rem; height: 1.45rem; }
+.ds-badge--lg { width: 4.25rem; height: 4.25rem; }
+.ds-badge--lg > ds-icon svg { width: 2rem; height: 2rem; }
+
+/* =========================================================
+   INTERRUPTEUR DE THÈME  <ds-theme-toggle>
+   ========================================================= */
+ds-theme-toggle { display: inline-block; }
+
+.ds-toggle {
+  --_dur: 1.1s;
+  --_ease: cubic-bezier(.7, 0, .2, 1);
+  position: relative;
+  width: 5em;
+  height: 2.5em;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 1rem;
+  background: #0a0405;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .6), var(--ds-glow);
+  transition: box-shadow var(--_dur) ease, border-color var(--_dur) ease;
+}
+.ds-toggle:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; }
+
+/* Deux fonds superposés qui se fondent l'un dans l'autre */
+.ds-toggle__sky {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--_dur) var(--_ease);
+}
+.ds-toggle__sky--demon {
+  background:
+    radial-gradient(1.6px 1.6px at 66% 35%, #ff8a5c 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 80% 66%, #ff5a3c 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 90% 28%, #ffb08a 50%, transparent 52%),
+    linear-gradient(180deg, #1a0204 0%, #4a0509 70%, #8c0d16 100%);
+}
+.ds-toggle__sky--sword {
+  opacity: 0;
+  background:
+    linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, .9) 49%, transparent 52%),
+    linear-gradient(180deg, #ffffff 0%, #d4e4f9 55%, #9cbfee 100%);
+}
+[data-theme="sword"] .ds-toggle__sky--demon { opacity: 0; }
+[data-theme="sword"] .ds-toggle__sky--sword { opacity: 1; }
+
+/* Pastille glissante */
+.ds-toggle__knob {
+  position: absolute;
+  top: .25em;
+  left: .25em;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ff6b5a, #c10f1b 55%, #4a0207);
+  box-shadow: 0 0 14px rgba(255, 30, 40, .85), inset 0 -2px 4px rgba(0, 0, 0, .5);
+  transition: transform var(--_dur) var(--_ease), background var(--_dur) ease, box-shadow var(--_dur) ease;
+}
+[data-theme="sword"] .ds-toggle__knob {
+  transform: translateX(2.5em) rotate(360deg);
+  background: radial-gradient(circle at 35% 30%, #ffffff, #dbe8fa 55%, #8fb2e6);
+  box-shadow: 0 0 14px rgba(120, 170, 255, .9), inset 0 -2px 4px rgba(28, 63, 122, .25);
+}
+.ds-toggle__knob svg {
+  position: absolute;
+  width: 1.2em;
+  height: 1.2em;
+  transition: opacity calc(var(--_dur) * .7) ease, transform var(--_dur) var(--_ease);
+}
+.ds-toggle__demon { color: #ffe3dc; opacity: 1; }
+.ds-toggle__sword { color: #1c3f7a; opacity: 0; transform: scale(.3) rotate(-90deg); }
+[data-theme="sword"] .ds-toggle__demon { opacity: 0; transform: scale(.3) rotate(90deg); }
+[data-theme="sword"] .ds-toggle__sword { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn, .ds-btn::after, .ds-toggle, .ds-toggle *, .ds-root, .ds-root *, ds-icon svg {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   CARTE (conteneur générique, suit aussi les styles)
+   ========================================================= */
+.ds-card {
+  background: var(--ds-bg-2);
+  border: 1px solid var(--ds-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  transition: background .9s ease, border-color .9s ease, box-shadow .9s ease;
+}
+
+/* Fond décoratif (utile pour voir le verre) */
+.ds-backdrop {
+  background:
+    radial-gradient(circle at 15% 25%, var(--ds-orb-1) 0, transparent 28%),
+    radial-gradient(circle at 85% 60%, var(--ds-orb-2) 0, transparent 30%),
+    radial-gradient(circle at 40% 95%, var(--ds-orb-1) 0, transparent 25%),
+    var(--ds-bg);
+  background-attachment: fixed;
+}
+:root, [data-theme="demon"] {
+  --ds-orb-1: rgba(200, 10, 25, .35);
+  --ds-orb-2: rgba(255, 90, 50, .22);
+  /* neumorphisme */
+  --ds-neu-bg: #170a0b;
+  --ds-neu-dark: rgba(0, 0, 0, .75);
+  --ds-neu-light: rgba(255, 70, 70, .07);
+  /* verre */
+  --ds-glass-bg: rgba(40, 6, 10, .38);
+  --ds-glass-border: rgba(255, 120, 120, .22);
+}
+[data-theme="sword"] {
+  --ds-orb-1: rgba(90, 150, 240, .35);
+  --ds-orb-2: rgba(28, 63, 122, .2);
+  --ds-neu-bg: #e8eef8;
+  --ds-neu-dark: rgba(150, 170, 205, .75);
+  --ds-neu-light: rgba(255, 255, 255, .95);
+  --ds-glass-bg: rgba(255, 255, 255, .45);
+  --ds-glass-border: rgba(255, 255, 255, .75);
+}
+
+/* =========================================================
+   STYLE : NEUMORPHISME   <html data-neu="true">
+   ========================================================= */
+[data-neu="true"] {
+  --_neu-out: 6px 6px 14px var(--ds-neu-dark), -6px -6px 14px var(--ds-neu-light);
+  --_neu-out-sm: 3px 3px 8px var(--ds-neu-dark), -3px -3px 8px var(--ds-neu-light);
+  --_neu-in: inset 4px 4px 10px var(--ds-neu-dark), inset -4px -4px 10px var(--ds-neu-light);
+}
+[data-neu="true"] body { background-color: var(--ds-neu-bg); }
+[data-neu="true"] .ds-card {
+  background: var(--ds-neu-bg);
+  border-color: transparent;
+  box-shadow: var(--_neu-out);
+}
+[data-neu="true"] .ds-btn--ghost,
+[data-neu="true"] .ds-btn--soft {
+  background: var(--ds-neu-bg);
+  border-color: transparent;
+  box-shadow: var(--_neu-out-sm);
+}
+[data-neu="true"] .ds-btn--primary,
+[data-neu="true"] .ds-btn--accent { box-shadow: var(--ds-btn-edge), var(--_neu-out-sm); }
+[data-neu="true"] .ds-btn:hover { transform: translateY(-1px); }
+[data-neu="true"] .ds-btn:active,
+[data-neu="true"] .ds-btn[aria-pressed="true"] { box-shadow: var(--_neu-in); transform: none; }
+[data-neu="true"] .ds-btn::after { display: none; }
+[data-neu="true"] .ds-badge { filter: drop-shadow(3px 3px 4px var(--ds-neu-dark)) drop-shadow(-3px -3px 4px var(--ds-neu-light)); }
+[data-neu="true"] .ds-badge::before { background: transparent; }
+[data-neu="true"] .ds-badge::after { inset: 0; background: var(--ds-neu-bg); }
+[data-neu="true"] .ds-toggle { border-color: transparent; box-shadow: var(--_neu-in); }
+
+/* =========================================================
+   STYLE : GLASSMORPHISME   <html data-glass="true">
+   ========================================================= */
+[data-glass="true"] .ds-card,
+[data-glass="true"] .ds-btn--ghost,
+[data-glass="true"] .ds-btn--soft {
+  background: var(--ds-glass-bg);
+  border-color: var(--ds-glass-border);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+[data-glass="true"] .ds-card {
+  box-shadow: inset 0 1px 0 var(--ds-glass-border), 0 10px 30px -12px rgba(0, 0, 0, .35);
+}
+[data-glass="true"] .ds-btn--primary,
+[data-glass="true"] .ds-btn--accent {
+  border-color: var(--ds-glass-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+[data-glass="true"] .ds-btn--accent { background: color-mix(in srgb, var(--ds-accent) 75%, transparent); }
+[data-theme="sword"][data-glass="true"] .ds-btn--accent { background: color-mix(in srgb, var(--ds-accent-2) 75%, transparent); }
+[data-glass="true"] .ds-badge::before { background: var(--ds-glass-border); }
+[data-glass="true"] .ds-badge::after { background: var(--ds-glass-bg); }
+[data-glass="true"] .ds-toggle { border-color: var(--ds-glass-border); }
+
+/* Les deux à la fois : verre + ombres douces */
+[data-neu="true"][data-glass="true"] .ds-card,
+[data-neu="true"][data-glass="true"] .ds-btn--ghost,
+[data-neu="true"][data-glass="true"] .ds-btn--soft {
+  background: var(--ds-glass-bg);
+  border-color: var(--ds-glass-border);
+}
+[data-neu="true"][data-glass="true"] body { background-color: var(--ds-bg); }

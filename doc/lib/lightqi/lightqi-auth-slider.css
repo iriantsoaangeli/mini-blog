@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Lightqi UI — Connexion / Inscription en carrousel (onglets)
+   Une seule carte compacte : bandeau noir encre dont le titre change,
+   onglets Connexion / Inscription soulignés d'un filet or qui glisse,
+   formulaires qui défilent horizontalement. La hauteur suit le formulaire.
+   À charger APRÈS lightqi.css et lightqi-auth.css (.mdp, bouton pleine largeur)
+   Comportement : lightqi-auth-slider.js
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Réglages : change ici
+   -------------------------------------------------------------------------- */
+.onglets-auth {
+    --oa-largeur:        440px;                     /* largeur max de la carte */
+    --oa-fond:           #fff;
+    --oa-bord:           var(--couleur-filet);
+    --oa-ombre:          0 24px 60px -30px rgba(26, 26, 26, .25);
+    --oa-tete-fond:      var(--couleur-texte);      /* bandeau noir encre */
+    --oa-tete-texte:     var(--couleur-fond);
+    --oa-tete-discret:   rgba(250, 247, 242, .68);
+    --oa-accent:         var(--couleur-accent);     /* filets et onglet actif */
+    --oa-padding:        1.75rem;
+    --oa-duree:          .7s;                       /* défilement + onglet */
+    --oa-courbe:         cubic-bezier(.7, 0, .2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Carte
+   data-cote="login" | "signup" sur .onglets-auth
+   -------------------------------------------------------------------------- */
+.onglets-auth {
+    max-width: var(--oa-largeur);
+    margin: 0 auto;
+    background: var(--oa-fond);
+    border: 1px solid var(--oa-bord);
+    border-radius: var(--rayon);
+    box-shadow: var(--oa-ombre);
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Bandeau
+   -------------------------------------------------------------------------- */
+.onglets-auth__tete {
+    position: relative;
+    padding: 2.25rem var(--oa-padding) 2rem;
+    background: var(--oa-tete-fond);
+    color: var(--oa-tete-texte);
+    text-align: center;
+}
+
+/* Filet or centré en bas du bandeau */
+.onglets-auth__tete::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    width: 48px;
+    height: 1px;
+    background: var(--oa-accent);
+    transform: translateX(-50%);
+}
+
+.onglets-auth__surtitre {
+    display: block;
+    margin-bottom: var(--espace-xs);
+    color: var(--oa-accent);
+}
+
+.onglets-auth__titre {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.75rem;
+}
+
+.onglets-auth__sous-titre {
+    margin-top: .35rem;
+    color: var(--oa-tete-discret);
+    font-size: .9375rem;
+}
+
+/* Textes qui se remplacent en fondu (superposés dans la même case)
+   <div class="onglets-auth__echange"><h2 data-pour="login">…</h2><h2 data-pour="signup">…</h2></div> */
+.onglets-auth__echange {
+    display: grid;
+}
+
+.onglets-auth__echange > * {
+    grid-area: 1 / 1;
+    transition: opacity calc(var(--oa-duree) * .6) ease,
+                transform var(--oa-duree) var(--oa-courbe),
+                visibility 0s linear var(--oa-duree);
+}
+
+.onglets-auth[data-cote="login"]  .onglets-auth__echange > [data-pour="signup"],
+.onglets-auth[data-cote="signup"] .onglets-auth__echange > [data-pour="login"] {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.onglets-auth[data-cote="login"]  .onglets-auth__echange > [data-pour="signup"] { transform: translateX(20px); }
+.onglets-auth[data-cote="signup"] .onglets-auth__echange > [data-pour="login"]  { transform: translateX(-20px); }
+
+.onglets-auth[data-cote="login"]  .onglets-auth__echange > [data-pour="login"],
+.onglets-auth[data-cote="signup"] .onglets-auth__echange > [data-pour="signup"] {
+    transition-delay: calc(var(--oa-duree) * .3), 0s, 0s;
+}
+
+/* --------------------------------------------------------------------------
+   Corps : onglets + formulaires
+   -------------------------------------------------------------------------- */
+.onglets-auth__corps {
+    padding: var(--espace-xs) var(--oa-padding) var(--oa-padding);
+}
+
+/* Onglets en petites capitales, soulignés d'un filet or qui glisse */
+.onglets-auth__onglets {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: var(--espace-m);
+    border-bottom: 1px solid var(--oa-bord);
+}
+
+.onglets-auth__filet {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 50%;
+    height: 2px;
+    background: var(--oa-accent);
+    transition: transform var(--oa-duree) var(--oa-courbe);
+}
+
+.onglets-auth[data-cote="signup"] .onglets-auth__filet {
+    transform: translateX(100%);
+}
+
+.onglets-auth__onglet {
+    padding: var(--espace-s) 0;
+    border: 0;
+    background: none;
+    color: var(--couleur-secondaire);
+    font: inherit;
+    font-size: var(--taille-petite);
+    font-weight: 500;
+    letter-spacing: var(--interlettrage-capitales);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--duree) var(--courbe);
+}
+
+.onglets-auth__onglet:hover,
+.onglets-auth__onglet[aria-selected="true"] {
+    color: var(--couleur-texte);
+}
+
+/* Fenêtre : la hauteur est réglée en JS sur le formulaire affiché */
+.onglets-auth__fenetre {
+    overflow: hidden;
+    transition: height var(--oa-duree) var(--oa-courbe);
+}
+
+.onglets-auth__rail {
+    display: flex;
+    align-items: flex-start;
+    transition: transform var(--oa-duree) var(--oa-courbe);
+}
+
+.onglets-auth[data-cote="signup"] .onglets-auth__rail {
+    transform: translateX(-100%);
+}
+
+.onglets-auth__volet {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 2px;    /* laisse la place au contour de focus */
+    transition: opacity calc(var(--oa-duree) * .6) ease;
+}
+
+.onglets-auth[data-cote="login"]  [data-face="signup"],
+.onglets-auth[data-cote="signup"] [data-face="login"] {
+    opacity: 0;
+}
+
+.onglets-auth .message {
+    margin-bottom: var(--espace-m);
+}
+
+/* Lien de bas de carte (« Pas encore de compte ? S'inscrire ») */
+.onglets-auth__pied {
+    margin-top: var(--espace-m);
+    color: var(--couleur-secondaire);
+    font-size: .875rem;
+    text-align: center;
+}
+
+.onglets-auth__lien {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--couleur-accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.onglets-auth__lien:hover {
+    color: var(--couleur-texte);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .onglets-auth *,
+    .onglets-auth *::before,
+    .onglets-auth *::after {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demon Sword UI — connexion</title>
+  <!--CSS-->
+  <link rel="stylesheet" href="./demon-sword.css">
+  <link rel="stylesheet" href="./demon-sword-auth.css">
+  <!--/CSS-->
+  <style>
+    body { margin: 0; min-height: 100vh; font-family: var(--ds-font); color: var(--ds-text); display: grid; align-content: center; gap: 1.25rem; padding: 2rem 1.25rem; box-sizing: border-box; }
+    .tools { display: flex; justify-content: center; gap: .7rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body class="ds-backdrop">
+  <div class="tools">
+    <button class="ds-btn ds-btn--soft ds-btn--sm" id="neu"><ds-icon name="guard"></ds-icon>Neumorphisme : <b>false</b></button>
+    <button class="ds-btn ds-btn--soft ds-btn--sm" id="glass"><ds-icon name="celestial"></ds-icon>Glassmorphisme : <b>false</b></button>
+  </div>
+
+  <ds-auth mode="login" toggle></ds-auth>
+
+  <!--JS-->
+  <script type="module">
+    import { setStyle, getStyle, onThemeChange } from './demon-sword.js';
+    import './demon-sword-auth.js';
+  <!--/JS-->
+    const auth = document.querySelector('ds-auth');
+
+    // Exemple : simulation d'un appel serveur
+    auth.addEventListener('ds-login', async (e) => {
+      auth.setLoading(true);
+      await new Promise((r) => setTimeout(r, 1200));
+      auth.setError(`Démo : identifiants reçus pour ${e.detail.email}`);
+    });
+    auth.addEventListener('ds-register', async (e) => {
+      auth.setLoading(true);
+      await new Promise((r) => setTimeout(r, 1200));
+      auth.reset();
+      auth.setMode('login');
+    });
+
+    const neu = document.getElementById('neu'), glass = document.getElementById('glass');
+    const sync = () => {
+      const s = getStyle();
+      neu.querySelector('b').textContent = s.neumorphism;
+      glass.querySelector('b').textContent = s.glassmorphism;
+    };
+    sync(); onThemeChange(sync);
+    neu.onclick = () => setStyle({ neumorphism: !getStyle().neumorphism });
+    glass.onclick = () => setStyle({ glassmorphism: !getStyle().glassmorphism });
+  </script>
+</body>
+</html>
