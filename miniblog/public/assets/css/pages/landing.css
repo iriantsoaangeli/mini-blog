@@ -1,0 +1,438 @@
+/* ==========================================================================
+   Landing page (visiteur non connecté) : présentation + connexion à deux faces
+   - Gauche  : Connexion   -> palette « Demon King » (rouge sang, sombre)
+   - Droite  : Inscription -> palette « Sword Master » en version NUIT (bleu, sombre)
+   Le reste de la page garde le style éditorial de global.css.
+
+   Pour modifier le design : ne touche qu'au bloc « RÉGLAGES » ci-dessous.
+   La librairie (assets/lib/demon-sword/) n'est jamais modifiée : on peut la
+   remplacer par une nouvelle version sans rien casser ici.
+   ========================================================================== */
+
+@import url("/assets/lib/demon-sword/demon-sword.css");
+
+/* ==========================================================================
+   RÉGLAGES
+   ========================================================================== */
+.landing {
+    /* --- Palette Demon (face Connexion) --- */
+    --demon-fond:        #0a0405;   /* fond principal */
+    --demon-fond-2:      #150809;   /* fond des champs / pastilles */
+    --demon-texte:       #f5e7e7;
+    --demon-discret:     #a8797c;   /* libellés, aides */
+    --demon-accent:      #e0141f;   /* focus, liens, lueur */
+    --demon-accent-2:    #ff6a3d;
+    --demon-bouton:      linear-gradient(160deg, #ff4b4b 0%, #b40d18 45%, #4d0207 100%);
+    --demon-lueur:       rgba(224, 20, 31, .38);
+    --demon-halo:        radial-gradient(ellipse 80% 70% at 0% 0%, #5a0710 0%, #2a0306 45%, #0a0405 100%);
+
+    /* --- Palette Sword nuit (face Inscription) --- */
+    --sword-fond:        #050a16;
+    --sword-fond-2:      #0b1528;
+    --sword-texte:       #e6eefc;
+    --sword-discret:     #7f93b8;
+    --sword-accent:      #4f8ef0;
+    --sword-accent-2:    #9cc2ff;
+    --sword-bouton:      linear-gradient(160deg, #9cc2ff 0%, #3d7bd9 45%, #0f2754 100%);
+    --sword-lueur:       rgba(79, 142, 240, .4);
+    --sword-halo:        radial-gradient(ellipse 80% 70% at 100% 0%, #16346b 0%, #0a1934 45%, #050a16 100%);
+
+    /* --- Erreurs sur fond sombre (le rouge du site est trop sourd ici) --- */
+    --duel-erreur:       #ff8a80;
+
+    /* --- Formes et tailles --- */
+    --duel-hauteur:      34rem;     /* hauteur mini du bloc à deux faces */
+    --duel-rayon:        18px;      /* coins du bloc */
+    --duel-padding:      3rem clamp(1.5rem, 4vw, 3.5rem);
+    --duel-largeur-form: 24rem;     /* largeur max des formulaires */
+    --duel-bouton-rayon: 10px;      /* 999px = boutons pilule */
+    --landing-largeur:   1080px;    /* largeur de la page landing */
+
+    /* --- Mouvement --- */
+    --duel-duree:        .8s;       /* glissement du volet */
+    --duel-courbe:       cubic-bezier(.7, 0, .2, 1);
+    --duel-decalage:     2.5rem;    /* glissement du texte dans le volet */
+}
+
+/* ==========================================================================
+   Palettes -> variables de la librairie (--ds-*) et du site (--couleur-*)
+   Les champs, messages et liens de global.css s'adaptent tout seuls.
+   ========================================================================== */
+.palette-demon {
+    --ds-bg: var(--demon-fond);
+    --ds-bg-2: var(--demon-fond-2);
+    --ds-text: var(--demon-texte);
+    --ds-muted: var(--demon-discret);
+    --ds-accent: var(--demon-accent);
+    --ds-accent-2: var(--demon-accent-2);
+    --ds-icon: var(--demon-accent-2);
+    --ds-on-accent: #fff4f2;
+    --ds-border: color-mix(in srgb, var(--demon-accent) 30%, transparent);
+    --ds-glow: 0 0 22px var(--demon-lueur);
+    --ds-btn-grad: var(--demon-bouton);
+    --ds-btn-edge: inset 0 1px 0 rgba(255, 190, 180, .45), inset 0 -2px 0 rgba(0, 0, 0, .45);
+    --ds-badge-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    --ds-hero: var(--demon-halo);
+}
+
+.palette-sword {
+    --ds-bg: var(--sword-fond);
+    --ds-bg-2: var(--sword-fond-2);
+    --ds-text: var(--sword-texte);
+    --ds-muted: var(--sword-discret);
+    --ds-accent: var(--sword-accent);
+    --ds-accent-2: var(--sword-accent-2);
+    --ds-icon: var(--sword-accent-2);
+    --ds-on-accent: #f2f7ff;
+    --ds-border: color-mix(in srgb, var(--sword-accent) 30%, transparent);
+    --ds-glow: 0 0 22px var(--sword-lueur);
+    --ds-btn-grad: var(--sword-bouton);
+    --ds-btn-edge: inset 0 1px 0 rgba(220, 235, 255, .5), inset 0 -2px 0 rgba(0, 0, 0, .45);
+    --ds-badge-shape: circle(50% at 50% 50%);
+    --ds-hero: var(--sword-halo);
+}
+
+.palette-demon,
+.palette-sword {
+    --ds-radius: var(--duel-bouton-rayon);
+    --ds-font: var(--police-texte);
+    --couleur-texte: var(--ds-text);
+    --couleur-secondaire: var(--ds-muted);
+    --couleur-accent: var(--ds-accent);
+    --couleur-filet: var(--ds-border);
+    --couleur-danger: var(--duel-erreur);
+    color: var(--ds-text);
+    color-scheme: dark;
+}
+
+/* La librairie met color-scheme: dark sur <html> : le reste du site reste clair */
+html[data-theme] {
+    color-scheme: light;
+}
+
+/* ==========================================================================
+   Page
+   ========================================================================== */
+.page.landing {
+    max-width: var(--landing-largeur);
+}
+
+.landing__hero {
+    max-width: var(--largeur-contenu);
+    margin-bottom: var(--espace-xl);
+}
+
+.landing__surtitre {
+    color: var(--couleur-accent);
+    margin-bottom: var(--espace-s);
+}
+
+.landing__intro {
+    font-size: 1.125rem;
+    color: var(--couleur-secondaire);
+    margin-bottom: var(--espace-l);
+}
+
+.landing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-m);
+    align-items: center;
+}
+
+/* ==========================================================================
+   Bloc à deux faces
+   data-cote="login" | "signup" sur .duel (posé par le serveur, puis par le JS)
+   ========================================================================== */
+.duel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: var(--duel-hauteur);
+    border-radius: var(--duel-rayon);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(10, 4, 5, .55);
+}
+
+.duel__face {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espace-s);
+    padding: var(--duel-padding);
+    background: var(--ds-hero);
+    transition: opacity .5s ease .3s, transform .6s var(--duel-courbe) .2s;
+}
+
+.duel__face .formulaire {
+    max-width: var(--duel-largeur-form);
+    margin-top: var(--espace-s);
+}
+
+.duel__titre {
+    font-size: 2rem;
+    color: var(--ds-text);
+}
+
+.duel__aide {
+    color: var(--ds-muted);
+    font-size: .9375rem;
+}
+
+.duel__face a {
+    color: var(--ds-accent-2);
+}
+
+.duel__face a:hover {
+    color: var(--ds-text);
+}
+
+/* Le formulaire qui part s'efface vite */
+.duel[data-cote="login"] [data-face="signup"],
+.duel[data-cote="signup"] [data-face="login"] {
+    opacity: 0;
+    transform: scale(.97);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+/* Le volet recouvre la face inactive et prend la couleur de l'autre côté */
+.duel__volet {
+    position: absolute;
+    inset: 0 0 0 50%;
+    overflow: hidden;
+    transition: transform var(--duel-duree) var(--duel-courbe);
+    will-change: transform;
+}
+
+.duel[data-cote="signup"] .duel__volet {
+    transform: translateX(-100%);
+}
+
+/* Deux fonds superposés qui se fondent pendant le glissement */
+.duel__volet::before,
+.duel__volet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: opacity var(--duel-duree) var(--duel-courbe);
+}
+
+.duel__volet::before { background: var(--sword-halo); }
+.duel__volet::after  { background: var(--demon-halo); opacity: 0; }
+.duel[data-cote="signup"] .duel__volet::before { opacity: 0; }
+.duel[data-cote="signup"] .duel__volet::after  { opacity: 1; }
+
+/* Filet lumineux sur le bord du volet */
+.duel__volet {
+    box-shadow: inset 1px 0 0 var(--ds-border);
+}
+
+.duel__panneau {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--espace-s);
+    padding: var(--duel-padding);
+    transition: opacity .5s ease .35s, transform .7s var(--duel-courbe) .25s, visibility 0s linear .25s;
+}
+
+.duel__panneau-titre {
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: var(--interlettrage-titre);
+}
+
+.duel__panneau p:not(.duel__panneau-titre) {
+    max-width: 22rem;
+    color: var(--ds-muted);
+    margin-bottom: var(--espace-s);
+}
+
+.duel[data-cote="login"]  [data-panneau="vers-login"]  { transform: translateX(calc(var(--duel-decalage) * -1)); }
+.duel[data-cote="signup"] [data-panneau="vers-signup"] { transform: translateX(var(--duel-decalage)); }
+
+.duel[data-cote="login"]  [data-panneau="vers-login"],
+.duel[data-cote="signup"] [data-panneau="vers-signup"] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, transform .4s ease, visibility 0s linear .25s;
+}
+
+/* Le message d'erreur suit l'espacement de la face (pas sa marge du site) */
+.duel__face .message {
+    margin-bottom: 0;
+}
+
+/* Afficher / masquer le mot de passe */
+.duel__mdp {
+    position: relative;
+}
+
+.duel__mdp .champ {
+    padding-right: 4.5rem;
+}
+
+.duel__voir {
+    position: absolute;
+    right: 0;
+    bottom: .55rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ds-muted);
+    font: inherit;
+    font-size: .75rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.duel__voir:hover,
+.duel__voir:focus-visible {
+    color: var(--ds-text);
+}
+
+/* Bouton d'envoi : pleine largeur dans les formulaires */
+.duel .formulaire .ds-btn--primary {
+    width: 100%;
+}
+
+/* ==========================================================================
+   Comptes de test (site local uniquement)
+   ========================================================================== */
+.comptes-test {
+    margin-top: var(--espace-xl);
+    padding-top: var(--espace-m);
+    border-top: 1px solid var(--couleur-filet);
+}
+
+/* Le déclencheur du <details> : triangle natif remplacé par le nôtre */
+.comptes-test__declencheur {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    list-style: none;
+    color: var(--couleur-secondaire);
+    cursor: pointer;
+    transition: color var(--duree) var(--courbe);
+}
+
+.comptes-test__declencheur::-webkit-details-marker {
+    display: none;
+}
+
+.comptes-test__declencheur::after {
+    content: "▸";
+    transition: transform var(--duree) var(--courbe);
+}
+
+.comptes-test[open] .comptes-test__declencheur::after {
+    transform: rotate(90deg);
+}
+
+.comptes-test__declencheur:hover,
+.comptes-test__declencheur:focus-visible {
+    color: var(--couleur-accent);
+}
+
+/* Espace user / Espace manager côte à côte, empilés sur mobile */
+.comptes-test__contenu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--espace-l);
+    margin-top: var(--espace-m);
+}
+
+.comptes-test__titre {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 1rem;
+}
+
+.comptes-test__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--espace-s);
+    margin: var(--espace-m) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.compte-test {
+    display: grid;
+    gap: .15rem;
+    width: 100%;
+    padding: var(--espace-s);
+    border: 1px solid var(--couleur-filet);
+    border-radius: var(--rayon);
+    background: transparent;
+    color: var(--couleur-texte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--duree) var(--courbe);
+}
+
+.compte-test:hover,
+.compte-test:focus-visible {
+    border-color: var(--couleur-accent);
+}
+
+.compte-test strong {
+    font-family: var(--police-titre);
+    font-weight: 600;
+}
+
+.compte-test span {
+    font-size: .875rem;
+    color: var(--couleur-secondaire);
+}
+
+/* ==========================================================================
+   Mobile : une seule face à la fois, le volet devient un bandeau en dessous
+   ========================================================================== */
+@media (max-width: 760px) {
+    .duel {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .duel[data-cote="login"] [data-face="signup"],
+    .duel[data-cote="signup"] [data-face="login"],
+    .duel[data-cote="login"] [data-panneau="vers-login"],
+    .duel[data-cote="signup"] [data-panneau="vers-signup"] {
+        display: none;
+    }
+
+    .duel__volet,
+    .duel[data-cote="signup"] .duel__volet {
+        position: relative;
+        inset: auto;
+        transform: none;
+    }
+
+    .duel[data-cote="signup"] .duel__volet {
+        order: -1;
+    }
+
+    .duel__panneau,
+    .duel__face {
+        position: relative;
+        transform: none !important;
+        padding: 2rem 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .duel *,
+    .duel *::before,
+    .duel *::after {
+        transition: none !important;
+    }
+}
