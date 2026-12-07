@@ -21,10 +21,6 @@ class PublicationService
         return $this->publicationModel->creer($userId, $texte);
     }
 
-    /**
-     * Change le statut d'une publication et garde l'ancien dans l'historique.
-     * $adminId : id de l'admin qui agit, null si c'est l'auteur.
-     */
     public function changerStatut(int $publicationId, int $nouveauStatutId, ?int $adminId): void
     {
         $publication = $this->publicationModel->trouverParId($publicationId);

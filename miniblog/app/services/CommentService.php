@@ -21,10 +21,6 @@ class CommentService
         return $this->commentModel->creer($publicationId, $userId, $contenu);
     }
 
-    /**
-     * Change le statut d'un commentaire et garde l'ancien dans l'historique.
-     * $adminId : id de l'admin qui agit, null si c'est l'auteur.
-     */
     public function changerStatut(int $commentId, int $statutId, ?int $adminId = null): void
     {
         $commentaire = $this->commentModel->trouverParId($commentId);
