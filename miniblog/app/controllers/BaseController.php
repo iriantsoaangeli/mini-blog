@@ -80,7 +80,6 @@ abstract class BaseController
     {
         $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 
-        // Visibles dans toutes les vues et partials
         $this->app->view()->set('userConnecte', $this->userConnecte());
         $this->app->view()->set('csrf', $_SESSION['csrf']);
 

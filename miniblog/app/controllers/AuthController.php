@@ -18,7 +18,7 @@ class AuthController extends BaseController
         $this->users = $users;
         $this->auth = $auth;
     }
-
+    // connexion
     public function formLogin(): void
     {
         if ($this->userConnecte()) {
@@ -77,7 +77,6 @@ class AuthController extends BaseController
         $password = (string) ($data['password'] ?? '');
         $confirmation = (string) ($data['confirmation'] ?? '');
 
-        // Validation serveur, une erreur précise par champ
         $erreurs = [];
         if ($valeurs['username'] === '' || mb_strlen($valeurs['username']) > 50) {
             $erreurs['username'] = 'Le username doit faire entre 1 et 50 caractères.';

@@ -39,7 +39,7 @@ class PublicationController extends BaseController {
 
     public function detail(string $id): void {
         $post = (new PublicationModel($this->app->db()))->trouverParId((int) $id);
-        // Inexistante -> 404 ; supprimée ou auteur suspendu -> 404 sauf pour l'admin
+        // regarde si c'est admin
         $masquee = $post !== null && ((int) $post['status_id'] === 2 || (int) $post['activite_id'] === 2);
         if ($post === null || ($masquee && !$this->estAdmin())) {
             $this->app->notFound();
@@ -70,14 +70,14 @@ class PublicationController extends BaseController {
             return;
         }
 
-        // Droit vérifié côté serveur : l'auteur ou l'admin, personne d'autre
+        // verification server du role
         $estAuteur = (int) $post['user_id'] === (int) $user['id'];
         if (!$estAuteur && !$this->estAdmin()) {
             $this->afficherErreur(403, 'Vous ne pouvez pas supprimer cette publication.');
             return;
         }
 
-        // Suppression logique (2 = supprimé) + ancien statut dans l'historique
+        // logique suppression
         $service = new PublicationService(
             new PublicationModel($this->app->db()),
             new StatutPublicationModel($this->app->db())
@@ -95,7 +95,7 @@ class PublicationController extends BaseController {
             if ($auteur !== null) {
                 $options['Utilisateur'] = ['user-' . $auteur['id'] => $auteur['username']];
             } else {
-                // user inexistant : on fait comme s'il n'y avait pas de filtre
+                // pas d'user pas de filtre
                 $f['filtre'] = '';
                 $f['userId'] = null;
             }
