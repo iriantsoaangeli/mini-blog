@@ -6,3 +6,20 @@
 .espace .post__texte {
     margin-top: 0;
 }
+
+/* Bandeau admin sous le titre : état du compte + Suspendre / Réactiver */
+.espace__admin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-s);
+    padding: var(--espace-s) 0;
+    border-top: 1px solid var(--couleur-filet);
+    border-bottom: 1px solid var(--couleur-filet);
+    margin-bottom: var(--espace-m);
+}
+
+.espace__admin form {
+    margin: 0;
+}
