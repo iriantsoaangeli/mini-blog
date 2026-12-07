@@ -7,6 +7,7 @@ use app\models\PublicationModel;
 use app\models\StatutPublicationModel;
 use app\models\UserModel;
 use app\services\PublicationService;
+use app\utils\Upload;
 
 class PublicationController extends BaseController
 {
@@ -40,7 +41,18 @@ class PublicationController extends BaseController
             return;
         }
 
-        (new PublicationModel($this->app->db()))->creer((int) $user['id'], $texte);
+        // image jointe (optionnelle), vérifiée après le texte : rien n'est enregistré si le texte est refusé
+        try {
+            $fichier = Upload::image(
+                $this->app->request()->files['fichier'] ?? null,
+                dirname(__DIR__, 2) . '/public/uploads'
+            );
+        } catch (\RuntimeException $e) {
+            $this->afficherAccueil($e->getMessage(), $texte);
+            return;
+        }
+
+        (new PublicationModel($this->app->db()))->creer((int) $user['id'], $texte, $fichier);
         $this->app->redirect('/');
     }
 
@@ -62,11 +74,20 @@ class PublicationController extends BaseController
     }
 
     public function afficherDetail(array $post, ?string $erreurCom = null, string $ancienCom = ''): void {
+        $commentaires = (new CommentModel($this->app->db()))->listerParPublication((int) $post['id']);
+        foreach ($commentaires as &$com) {
+            $com['peutSupprimer'] = $this->estAuteurOuAdmin((int) $com['user_id']);
+        }
+        unset($com);
+
         $this->afficher('detail', [
             'post' => $post,
-            'commentaires' => (new CommentModel($this->app->db()))->listerParPublication((int) $post['id']),
-            'erreurCom' => $erreurCom,
-            'ancienCom' => $ancienCom,
+            'commentaires' => $commentaires,
+            'peutSupprimer' => $this->estAuteurOuAdmin((int) $post['user_id']),
+            // modifier : l'auteur seulement (§9.6)
+            'peutModifier' => (int) $post['user_id'] === (int) ($this->userConnecte()['id'] ?? 0),
+            'erreurCommentaire' => $erreurCom,
+            'ancienCommentaire' => $ancienCom,
         ], $post['username'] ?? 'Publication', ['detail']);
     }
 
@@ -103,6 +124,71 @@ class PublicationController extends BaseController
         $service->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
 
         $this->app->redirect('/');
+    }
+
+    /** GET /publication/@id/modifier : le formulaire pré-rempli */
+    public function formModifier(string $id): void
+    {
+        $post = $this->publicationModifiable((int) $id);
+        if ($post !== null) {
+            $this->afficherModifier($post, null, $post['texte']);
+        }
+    }
+
+    /** POST /publication/@id/modifier */
+    public function modifier(string $id): void
+    {
+        if (!$this->csrfValide()) {
+            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            return;
+        }
+        $post = $this->publicationModifiable((int) $id);
+        if ($post === null) {
+            return;
+        }
+
+        $texte = trim((string) ($this->app->request()->data['texte'] ?? ''));
+        $longueur = mb_strlen($texte);
+        if ($longueur === 0 || $longueur > 1000) {
+            $this->afficherModifier($post, 'Le texte doit contenir entre 1 et 1000 caractères.', $texte);
+            return;
+        }
+
+        (new PublicationModel($this->app->db()))->modifierTexte((int) $id, $texte);
+        $this->app->redirect('/publication/' . (int) $id);
+    }
+
+    /**
+     * La publication si le user connecté peut la modifier, sinon null
+     * (la redirection / 404 / 403 est alors déjà envoyée).
+     */
+    private function publicationModifiable(int $id): ?array
+    {
+        $user = $this->userConnecte();
+        if ($user === null) {
+            $this->app->redirect('/login');
+            return null;
+        }
+        $post = (new PublicationModel($this->app->db()))->trouverParId($id);
+        if ($post === null || (int) $post['status_id'] === 2) {
+            $this->app->notFound();
+            return null;
+        }
+        // l'auteur seulement : l'admin supprime, il ne réécrit pas le texte des autres
+        if ((int) $post['user_id'] !== (int) $user['id']) {
+            $this->afficherErreur(403, 'Vous ne pouvez modifier que vos publications.');
+            return null;
+        }
+        return $post;
+    }
+
+    private function afficherModifier(array $post, ?string $erreur, string $texte): void
+    {
+        $this->afficher('modifier', [
+            'post' => $post,
+            'erreur' => $erreur,
+            'texte' => $texte,
+        ], 'Modifier', ['accueil'], ['accueil']);   // réutilise .partage + hauteur auto du textarea
     }
 
     private function afficherAccueil(?string $erreur = null, string $ancienTexte = ''): void
