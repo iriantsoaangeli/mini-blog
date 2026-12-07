@@ -216,6 +216,38 @@ a:hover {
     margin: var(--espace-xl) 0 var(--espace-m);
 }
 
+/* Fil d'Ariane (inséré par modules/fil-ariane.ts) */
+.fil-ariane {
+    margin-bottom: var(--espace-m);
+}
+
+.fil-ariane ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--couleur-secondaire);
+}
+
+.fil-ariane li + li::before {
+    content: "›";
+    margin-right: .5rem;
+}
+
+.fil-ariane a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--duree) var(--courbe);
+}
+
+.fil-ariane a:hover,
+.fil-ariane a:focus-visible,
+.fil-ariane [aria-current] {
+    color: var(--couleur-texte);
+}
+
 /* --------------------------------------------------------------------------
    5. Boutons et liens d'action
    -------------------------------------------------------------------------- */
@@ -300,6 +332,66 @@ a:hover {
 
 .lien-supprimer:hover,
 .lien-supprimer:focus-visible {
+    color: var(--couleur-danger);
+}
+
+/* « edit » : même lien discret que « delete? », doré au survol */
+.lien-modifier {
+    color: var(--couleur-secondaire);
+    font-size: .8125rem;
+}
+
+.lien-modifier:hover,
+.lien-modifier:focus-visible {
+    color: var(--couleur-accent);
+}
+
+/* Rangée de petites actions (edit · delete?) en bas d'une carte */
+.actions {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--espace-s);
+}
+
+/* Bouton contour (Annuler, Réactiver…) */
+.bouton--contour {
+    background: transparent;
+    color: var(--couleur-texte);
+}
+
+.bouton--contour:hover {
+    background: transparent;
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+}
+
+/* Bouton d'une action lourde (Suspendre…) */
+.bouton--danger {
+    background: transparent;
+    border-color: var(--couleur-danger);
+    color: var(--couleur-danger);
+}
+
+.bouton--danger:hover {
+    background: var(--couleur-danger);
+    border-color: var(--couleur-danger);
+    color: var(--couleur-fond);
+}
+
+/* Pastille d'état (« suspendu », « supprimée ») : texte + couleur, jamais la couleur seule */
+.etat {
+    display: inline-block;
+    padding: .1rem .6rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: var(--taille-petite);
+    font-weight: 500;
+    letter-spacing: var(--interlettrage-capitales);
+    text-transform: uppercase;
+    color: var(--couleur-secondaire);
+}
+
+.etat--danger {
     color: var(--couleur-danger);
 }
 
