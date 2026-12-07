@@ -4,7 +4,10 @@ use app\utils\Format;
 /**
  * @var array $post
  * @var array $commentaires
- * @var bool  $peutSupprimer
+ * @var bool    $peutSupprimer
+ * @var bool    $peutModifier
+ * @var ?string $erreurCommentaire
+ * @var string  $ancienCommentaire
  */
 ?>
 <a class="lien-discret detail__retour" href="/">← Retour</a>
@@ -13,18 +16,67 @@ use app\utils\Format;
 
 <article class="post post--seul">
     <p class="post__texte"><?php $this->e($post['texte']) ?></p>
+    <?php if (!empty($post['fichier'])): ?>
+        <img class="post__image" src="/uploads/<?php $this->e($post['fichier']) ?>" alt="Image jointe">
+    <?php endif ?>
     <div class="post__pied">
         <time class="post__date capitales" datetime="<?php $this->e($post['date_publication']) ?>">
             <?= Format::date($post['date_publication']) ?>
         </time>
-        <?php if ($peutSupprimer): ?>
+        <?php if ($peutModifier || $peutSupprimer): ?>
             <span class="actions">
-                <form class="form-supprimer" method="post" action="/publication/<?= (int) $post['id'] ?>/supprimer"
-                    data-confirm="Supprimer cette publication ?">
-                    <?php $this->render('partials/csrf') ?>
-                    <button class="lien-supprimer" type="submit">delete?</button>
-                </form>
+                <?php if ($peutModifier): ?>
+                    <a class="lien-modifier" href="/publication/<?= (int) $post['id'] ?>/modifier">edit</a>
+                <?php endif ?>
+                <?php if ($peutSupprimer): ?>
+                    <form class="form-supprimer" method="post" action="/publication/<?= (int) $post['id'] ?>/supprimer"
+                        data-confirm="Supprimer cette publication ?">
+                        <?php $this->render('partials/csrf') ?>
+                        <button class="lien-supprimer" type="submit">delete?</button>
+                    </form>
+                <?php endif ?>
             </span>
         <?php endif ?>
     </div>
 </article>
+
+<section class="commentaires" id="commentaires" aria-labelledby="titre-commentaires">
+    <h2 class="commentaires__titre capitales" id="titre-commentaires">Commentaires</h2>
+
+    <ul class="commentaires__liste">
+        <?php foreach ($commentaires as $commentaire): ?>
+            <li class="commentaire">
+                <span class="commentaire__auteur capitales"><?php $this->e($commentaire['username']) ?></span>
+                <p class="commentaire__texte"><?php $this->e($commentaire['content']) ?></p>
+                <div class="commentaire__pied">
+                    <time class="commentaire__date capitales"
+                        datetime="<?php $this->e($commentaire['date_commentaire']) ?>">
+                        <?= Format::date($commentaire['date_commentaire']) ?>
+                    </time>
+                    <?php if ($commentaire['peutSupprimer']): ?>
+                        <form class="form-supprimer" method="post"
+                            action="/commentaire/<?= (int) $commentaire['id'] ?>/supprimer"
+                            data-confirm="Supprimer ce commentaire ?">
+                            <?php $this->render('partials/csrf') ?>
+                            <button class="lien-supprimer" type="submit">delete?</button>
+                        </form>
+                    <?php endif ?>
+                </div>
+            </li>
+        <?php endforeach ?>
+    </ul>
+
+    <form class="commentaire-form" method="post" action="/publication/<?= (int) $post['id'] ?>/commentaire">
+        <?php $this->render('partials/csrf') ?>
+        <label class="visuellement-cache" for="commentaire">Votre commentaire</label>
+        <textarea class="champ<?= $erreurCommentaire ? ' champ--erreur' : '' ?>" id="commentaire" name="contenu"
+            placeholder="Write a comment..." required maxlength="500"><?php $this->e($ancienCommentaire) ?></textarea>
+        <?php if ($erreurCommentaire): ?>
+            <p class="commentaire-form__erreur"><?php $this->e($erreurCommentaire) ?></p>
+        <?php endif ?>
+        <div class="commentaire-form__pied">
+            <span></span>
+            <button class="bouton" type="submit">send</button>
+        </div>
+    </form>
+</section>
