@@ -29,3 +29,46 @@
     color: var(--couleur-danger);
     font-size: .8125rem;
 }
+
+/* « Joindre un fichier » fonctionnel (optionnel, voir doc/guide-landing.md §7.5) :
+   <label class="lien-discret partage__joindre partage__joindre--actif"> + <input class="partage__fichier"> */
+.partage__joindre--actif {
+    cursor: pointer;
+    padding: .35rem .9rem;
+    border: 1px dashed var(--couleur-filet);
+    border-radius: var(--rayon);
+    transition: border-color var(--duree) var(--courbe), color var(--duree) var(--courbe);
+}
+
+.partage__joindre--actif:hover,
+.partage__joindre--actif:focus-within {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-texte);
+}
+
+/* Le vrai champ fichier est caché, le label le remplace */
+.partage__fichier {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.partage__fichier-nom {
+    font-size: .8125rem;
+    color: var(--couleur-secondaire);
+}
+
+/* Image jointe affichée dans une carte ou sur le détail */
+.post__image {
+    display: block;
+    max-width: 100%;
+    margin-top: var(--espace-s);
+    border-radius: var(--rayon);
+}
+
+/* Page « Modifier » : boutons Annuler / Enregistrer */
+.partage__actions {
+    display: flex;
+    gap: var(--espace-s);
+}
