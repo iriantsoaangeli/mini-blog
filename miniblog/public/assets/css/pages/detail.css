@@ -48,7 +48,59 @@
     white-space: pre-line;
 }
 
+/* « ← Retour » au-dessus du titre */
+.detail__retour {
+    margin-bottom: var(--espace-m);
+}
+
+/* Le pied du post seul : date à gauche, edit · delete? à droite */
+.post--seul .post__pied {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espace-s);
+}
+
+/* Date + delete? d'un commentaire */
+.commentaire__pied {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espace-s);
+    margin-top: .25rem;
+}
+
+.commentaire__date {
+    color: var(--couleur-secondaire);
+}
+
+/* Formulaire d'ajout de commentaire, aligné sur les commentaires */
+.commentaire-form {
+    display: grid;
+    gap: var(--espace-s);
+    margin: var(--espace-l) 0 0 var(--espace-l);
+}
+
+.commentaire-form textarea.champ {
+    min-height: 4rem;
+}
+
+.commentaire-form__pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-s);
+}
+
+.commentaire-form__erreur {
+    color: var(--couleur-danger);
+    font-size: .8125rem;
+}
+
 @media (max-width: 600px) {
+    .commentaire-form {
+        margin-left: var(--espace-s);
+    }
+
     .commentaire {
         margin-left: var(--espace-s);
     }
