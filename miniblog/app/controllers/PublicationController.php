@@ -126,7 +126,6 @@ class PublicationController extends BaseController
         $this->app->redirect('/');
     }
 
-    /** GET /publication/@id/modifier : le formulaire pré-rempli */
     public function formModifier(string $id): void
     {
         $post = $this->publicationModifiable((int) $id);
@@ -135,7 +134,6 @@ class PublicationController extends BaseController
         }
     }
 
-    /** POST /publication/@id/modifier */
     public function modifier(string $id): void
     {
         if (!$this->csrfValide()) {
@@ -158,10 +156,6 @@ class PublicationController extends BaseController
         $this->app->redirect('/publication/' . (int) $id);
     }
 
-    /**
-     * La publication si le user connecté peut la modifier, sinon null
-     * (la redirection / 404 / 403 est alors déjà envoyée).
-     */
     private function publicationModifiable(int $id): ?array
     {
         $user = $this->userConnecte();
