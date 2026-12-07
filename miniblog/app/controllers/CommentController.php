@@ -62,7 +62,7 @@ class CommentController extends BaseController
             return;
         }
 
-        $this->service()->changerStatut((int) $id, 2, ((int) $user['id']));
+        $this->service()->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
         $this->app->redirect('/publication/' . (int) $commentaire['publication_id'] . '#commentaires');
     }
 
