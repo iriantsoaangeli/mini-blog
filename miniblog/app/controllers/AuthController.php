@@ -25,7 +25,7 @@ class AuthController extends BaseController
             $this->app->redirect('/');
             return;
         }
-        $this->afficherLogin(null, '');
+        $this->afficherLanding('login');
     }
 
     public function login(): void
@@ -56,10 +56,7 @@ class AuthController extends BaseController
             $this->app->redirect('/');
             return;
         }
-        $this->afficherInscription([], [
-            'username' => '',
-            'email' => '',
-        ]);
+        $this->afficherLanding('signup');
     }
 
     public function inscrire(): void
@@ -99,7 +96,7 @@ class AuthController extends BaseController
         }
 
         try {
-            $this->auth->signin($valeurs['username'], $valeurs['email'], $password);            
+            $this->auth->signin($valeurs['username'], $valeurs['email'], $password);
         } catch (PDOException) {
             $this->afficherInscription(['username' => 'Ce username est déjà pris.'], $valeurs);
             return;
@@ -113,7 +110,8 @@ class AuthController extends BaseController
     }
 
     // deconnexion
-    public function logout(): void {
+    public function logout(): void
+    {
         if (!$this->csrfValide()) {
             $this->app->halt(403, 'Formulaire expiré, rechargez la page.');
             return;
@@ -122,22 +120,25 @@ class AuthController extends BaseController
         $this->app->redirect('/');
     }
 
-    public function motDePasseOublie(): void {
-        $this->afficher('forgot', [] , "Mot de passe oublié", ['auth']);
+    public function motDePasseOublie(): void
+    {
+        $this->afficher('forgot', [], "Mot de passe oublié", ['auth']);
     }
 
     // affichage
-    public function afficherLogin (?string $erreur, string $email): void {
-        $this->afficher('login', [
+    public function afficherLogin(?string $erreur, string $email): void
+    {
+        $this->afficherLanding('login', [
             'erreur' => $erreur,
-            'email' => $email,
-        ], "Login", ['auth']);
+            'email' => $email
+        ]);
     }
 
-    public function afficherinscription(array $erreurs, array $valeurs): void {
-        $this->afficher('inscription', [
+    public function afficherInscription(array $erreurs, array $valeurs): void
+    {
+        $this->afficherLanding('signup', [
             'erreurs' => $erreurs,
-            'valeurs' => $valeurs,
-        ], "Sign Up", ['auth']);
+            'valeurs' => $valeurs
+        ]);
     }
 }
