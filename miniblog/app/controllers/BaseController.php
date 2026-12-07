@@ -5,7 +5,9 @@ use flight\Engine;
 
 abstract class BaseController
 {
-    public function __construct(protected Engine $app) {}
+    public function __construct(protected Engine $app)
+    {
+    }
 
     protected function userConnecte(): ?array
     {
@@ -29,9 +31,9 @@ abstract class BaseController
 
     /** Choix « Période » du filtre : valeur dans l'URL => libellé */
     protected const PERIODES = [
-        'periode-1'   => 'Dernières 24 h',
-        'periode-7'   => '7 derniers jours',
-        'periode-30'  => '30 derniers jours',
+        'periode-1' => 'Dernières 24 h',
+        'periode-7' => '7 derniers jours',
+        'periode-30' => '30 derniers jours',
         'periode-365' => '12 derniers mois',
     ];
 
@@ -42,10 +44,10 @@ abstract class BaseController
      */
     protected function lireFiltres(): array
     {
-        $query  = $this->app->request()->query;
+        $query = $this->app->request()->query;
         $filtre = (string) ($query['filtre'] ?? '');
-        $tri    = ($query['tri'] ?? 'desc') === 'asc' ? 'asc' : 'desc';
-        $jours  = null;
+        $tri = ($query['tri'] ?? 'desc') === 'asc' ? 'asc' : 'desc';
+        $jours = null;
         $userId = null;
 
         if (isset(self::PERIODES[$filtre])) {
@@ -85,14 +87,15 @@ abstract class BaseController
 
         $this->app->render($fichier, $donnees, 'contenu');
         $this->app->render('common/layout', [
-            'titre'      => $titre,
-            'css'        => $css,
-            'ts'         => $ts,
+            'titre' => $titre,
+            'css' => $css,
+            'ts' => $ts,
             'classePage' => $classePage,
         ]);
     }
 
-    public function afficherLanding(string $cote, array $donnees = []): void {
+    public function afficherLanding(string $cote, array $donnees = []): void
+    {
         $this->afficher('landing/', array_merge([
             'cote' => $cote,
             'erreur' => null,
@@ -102,4 +105,14 @@ abstract class BaseController
             'comptesTest' => (bool) $this->app->get('miniblog.comptes_test'),
         ], $donnees), 'miniblog', ['landing'], ['landing']);
     }
+
+    protected function estAuteurOuAdmin(int $auteurId): bool
+    {
+        $user = $this->userConnecte();
+        if ($user === null) {
+            return false;
+        }
+        return (int) $user['id'] === $auteurId || $this->estAdmin();
+    }
+
 }
