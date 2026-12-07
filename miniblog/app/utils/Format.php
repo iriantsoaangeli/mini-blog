@@ -17,7 +17,6 @@ class Format
         $date = new \DateTimeImmutable($dateSql, new \DateTimeZone('UTC'));
         $date = $date->setTimezone(new \DateTimeZone(date_default_timezone_get()));
 
-        // ex. « 2 janvier 2025 » (sans dépendre de l'extension intl)
         return $date->format('j') . ' ' . self::MOIS[(int) $date->format('n')] . ' ' . $date->format('Y');
     }
 }
