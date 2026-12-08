@@ -53,6 +53,7 @@ class PublicationController extends BaseController
         }
 
         (new PublicationModel($this->app->db()))->creer((int) $user['id'], $texte, $fichier);
+        $this->flash('succes', 'Publication envoyée.');
         $this->app->redirect('/');
     }
 
@@ -73,7 +74,8 @@ class PublicationController extends BaseController
         $this->afficherDetail($post);
     }
 
-    public function afficherDetail(array $post, ?string $erreurCom = null, string $ancienCom = ''): void {
+    public function afficherDetail(array $post, ?string $erreurCom = null, string $ancienCom = ''): void
+    {
         $commentaires = (new CommentModel($this->app->db()))->listerParPublication((int) $post['id']);
         foreach ($commentaires as &$com) {
             $com['peutSupprimer'] = $this->estAuteurOuAdmin((int) $com['user_id']);
@@ -108,14 +110,12 @@ class PublicationController extends BaseController
             $this->app->notFound();
             return;
         }
-
         // verification server du role
         $estAuteur = (int) $post['user_id'] === (int) $user['id'];
         if (!$this->estAuteurOuAdmin((int) $post['user_id'])) {
             $this->afficherErreur(403, 'Vous ne pouvez pas supprimer cette publication.');
             return;
         }
-
         // logique suppression
         $service = new PublicationService(
             new PublicationModel($this->app->db()),
@@ -123,6 +123,7 @@ class PublicationController extends BaseController
         );
         $service->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
 
+        $this->flash('succes', 'Publication supprimée.');
         $this->app->redirect('/');
     }
 
@@ -216,8 +217,12 @@ class PublicationController extends BaseController
             'dans' => $f['dans'],
             'pagination' => $pagination,
             // gardés dans les liens de pagination (vides retirés)
-            'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri'], 'q' => $f['q'],
-                                          'dans' => $f['q'] !== '' ? $f['dans'] : '']),
+            'parametres' => array_filter([
+                'filtre' => $f['filtre'],
+                'tri' => $f['tri'],
+                'q' => $f['q'],
+                'dans' => $f['q'] !== '' ? $f['dans'] : ''
+            ]),
         ], 'Accueil', ['accueil'], ['accueil']);
     }
 }
