@@ -102,6 +102,7 @@ $max = max(1, ...array_values($parJour));
     <?php else: ?>
         <p class="vide">Aucune publication sur cette période</p>
     <?php endif ?>
+    <?php $this->render('partials/pagination', ['pagination' => $paginationPublication, 'parametres' => ['filtre' => $filtre, 'tri' => $tri],'pageVariable' => 'pagePublication']) ?>
 </section>
 
 <p class="raccourcis">
