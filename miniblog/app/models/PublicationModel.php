@@ -7,6 +7,7 @@ use flight\database\SimplePdo;
 class PublicationModel
 {
     protected SimplePdo $db;
+    public const PAR_PAGE = 10;
 
     public function __construct(SimplePdo $db)
     {
@@ -25,9 +26,6 @@ class PublicationModel
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
     }
 
-    public const PAR_PAGE = 10;
-
-    /** WHERE commun à lister() et compter() : le nombre de pages reste juste */
     private function filtresFil(?int $jours, ?int $userId, string $recherche, string $dans): array
     {
         $where  = ['p.status_id = 1', 'u.activite_id = 1'];
@@ -42,7 +40,6 @@ class PublicationModel
             $params[] = $userId;
         }
         if ($recherche !== '') {
-            // % et _ tapés par l'utilisateur cherchés tels quels (pas des jokers)
             $where[]  = ($dans === 'user' ? 'u.username' : 'p.texte') . " LIKE ? ESCAPE '\\'";
             $params[] = '%' . addcslashes($recherche, '%_\\') . '%';
         }
@@ -70,19 +67,34 @@ class PublicationModel
         return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 
-    public function listerParUser(int $userId, ?int $jours = null, string $tri = 'desc'): array
+    private function filtresUser(int $userId, ?int $jours): array
     {
-        $sql = 'SELECT * FROM publication WHERE user_id = ? AND status_id = 1';
+        $sql    = ' FROM publication WHERE user_id = ? AND status_id = 1';
         $params = [$userId];
-
         if ($jours !== null) {
-            $sql .= " AND date_publication >= datetime('now', ?)";
+            $sql     .= " AND date_publication >= datetime('now', ?)";
             $params[] = "-{$jours} days";
         }
+        return [$sql, $params];
+    }
 
-        $sql .= ' ORDER BY date_publication ' . ($tri === 'asc' ? 'ASC' : 'DESC');
+    public function listerParUser(int $userId, ?int $jours = null, string $tri = 'desc', int $page = 1): array
+    {
+        [$from, $params] = $this->filtresUser($userId, $jours);
+        $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
+        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
 
-        return $this->db->runQuery($sql, $params)->fetchAll(\PDO::FETCH_ASSOC);
+        return $this->db->runQuery(
+            "SELECT *{$from} ORDER BY date_publication {$ordre}, id {$ordre}
+             LIMIT " . self::PAR_PAGE . ' OFFSET ' . $offset,
+            $params
+        )->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function compterParUser(int $userId, ?int $jours = null): int
+    {
+        [$from, $params] = $this->filtresUser($userId, $jours);
+        return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 
     /** $fichier : nom de l'image dans public/uploads/, ou null */
