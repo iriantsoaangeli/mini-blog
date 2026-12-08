@@ -23,10 +23,12 @@ class StatutPublicationModel
 
     public function listerParPublication(int $publicationId): array {
         return $this->db->runQuery(
-            'SELECT sp.*, s.libelle FROM statut_publication sp
+            'SELECT sp.date_changement, s.libelle AS ancien, adm.username AS admin
+            FROM statut_publication sp
             JOIN statut s ON s.id = sp.ancien_status
+            LEFT JOIN user adm ON adm.id = sp.admin_id
             WHERE sp.publication_id = ?
-            ORDER BY sp.date_changement DESC',
+            ORDER BY sp.date_changement DESC, sp.id DESC',
             [$publicationId]
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
