@@ -3,7 +3,9 @@ namespace app\controllers;
 
 use app\models\UserModel;
 use app\services\AuthService;
+use app\services\exceptions\CompteSuspenduException;
 use app\services\exceptions\CredentialsException;
+use app\services\exceptions\TropDeTentativesException;
 use app\utils\ToucheurDeSession;
 use flight\Engine;
 use PDOException;
@@ -38,10 +40,13 @@ class AuthController extends BaseController
 
         $data = $this->app->request()->data;
         $email = trim((string) ($data['email'] ?? ''));
-        $password = (string) ($data['password'] ?? '');   // pas de trim : un espace fait partie du mot de passe
+        $password = (string) ($data['password'] ?? '');
 
         try {
-            $this->auth->login($email, $password);
+            $this->auth->login($email, $password, $this->app->request()->ip);
+        } catch (TropDeTentativesException | CompteSuspenduException $e) {
+            $this->afficherLogin($e->getMessage(), $email);
+            return;
         } catch (CredentialsException) {
             $this->afficherLogin('Email ou mot de passe incorrect.', $email);
             return;
@@ -98,7 +103,7 @@ class AuthController extends BaseController
         }
 
         try {
-            $this->auth->signin($valeurs['username'], $valeurs['email'], $password);
+            $this->auth->signin($valeurs['username'], $valeurs['email'], $password, $this->app->request()->ip);
         } catch (PDOException) {
             $this->afficherInscription(['username' => 'Ce username est déjà pris.'], $valeurs);
             return;
