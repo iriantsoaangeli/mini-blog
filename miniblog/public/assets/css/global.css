@@ -177,7 +177,8 @@ a:hover {
 }
 
 .entete__lien:hover::after,
-.entete__lien:focus-visible::after {
+.entete__lien:focus-visible::after,
+.entete__lien[aria-current="page"]::after {   /* page courante : filet toujours visible */
     transform: scaleX(1);
 }
 
