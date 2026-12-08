@@ -1,0 +1,207 @@
+# miniblog — Diagramme de classes et découpage en modules
+
+Architecture en couches (FlightPHP) :
+**route → middleware → contrôleur → service (si règle métier ou transaction) → modèle → table**.
+
+- Un **modèle** contient le SQL d'une table et rien d'autre.
+- Un **service** décide (règles métier) et regroupe ce qui doit être fait « tout ou rien » (transactions).
+- Un **contrôleur** lit la requête, vérifie les droits et le jeton CSRF, puis affiche une vue ou redirige.
+- Les **middlewares** vérifient la connexion et le rôle **avant** le contrôleur (côté serveur, jamais côté client).
+
+## Modules
+
+| Module | Routes | Contrôleur | Services | Modèles |
+|---|---|---|---|---|
+| Authentification | `/login`, `/signup`, `/logout`, `/password/forgot` | AuthController | AuthService | UserModel, LoginTentativeModel |
+| Publications | `/`, `/publication…` | PublicationController | PublicationService | PublicationModel, StatutPublicationModel, CommentModel |
+| Commentaires | `/publication/ID/commentaire`, `/commentaire/ID/supprimer` | CommentController | CommentService | CommentModel, StatutCommentModel |
+| Utilisateurs | `/user/ID`, `/profil…`, `/user/ID/suspendre`, `/user/ID/reactiver` | UserController | — | UserModel, UserActiviteModel, PublicationModel |
+| Administration | `/admin`, `/admin/corbeille…` | DashboardController | DashboardService, PublicationService | UserModel, PublicationModel, StatutPublicationModel |
+| Transverse | toutes | BaseController | — | — (utilitaires : Format, Upload, ToucheurDeSession) |
+
+Protection des routes (`app/config/routes.php`) :
+
+| Groupe | Middleware | Routes |
+|---|---|---|
+| Public | aucun | `/` (landing ou fil), `/login`, `/signup`, `/logout`, `/password/forgot` |
+| Connecté | AuthMiddleware | publications, commentaires, espace, profil |
+| Admin | AdminMiddleware | suspendre / réactiver, tableau de bord, corbeille |
+
+## Diagramme de classes
+
+```mermaid
+classDiagram
+    direction LR
+
+    class BaseController {
+        #Engine app
+        #userConnecte() array
+        #estAdmin() bool
+        #estAuteurOuAdmin(auteurId) bool
+        #csrfValide() bool
+        #flash(type, texte)
+        #lireFiltres() array
+        #paginer(total, page, parPage) array
+        #afficher(vue, donnees, titre, css, ts)
+        #afficherErreur(code, message)
+        +afficherLanding(cote, donnees)
+    }
+    class AuthController {
+        +formLogin()
+        +login()
+        +formInscription()
+        +inscrire()
+        +logout()
+        +motDePasseOublie()
+    }
+    class PublicationController {
+        +accueil()
+        +publier()
+        +detail(id)
+        +supprimer(id)
+        +formModifier(id)
+        +modifier(id)
+    }
+    class CommentController {
+        +commenter(id)
+        +supprimer(id)
+    }
+    class UserController {
+        +espace(id)
+        +suspendre(id)
+        +reactiver(id)
+        +profil()
+        +changerMotDePasse()
+        +changerEmail()
+    }
+    class DashboardController {
+        +index()
+        +corbeille()
+        +restaurer(id)
+        +supprimerDefinitivement(id)
+    }
+    BaseController <|-- AuthController
+    BaseController <|-- PublicationController
+    BaseController <|-- CommentController
+    BaseController <|-- UserController
+    BaseController <|-- DashboardController
+
+    class AuthMiddleware {
+        +before(params)
+    }
+    class AdminMiddleware {
+        +before(params)
+    }
+    AuthMiddleware <|-- AdminMiddleware
+
+    class AuthService {
+        +login(email, password, ip)
+        +signin(username, email, mdp, ip)
+        +logout()
+    }
+    class PublicationService {
+        +changerStatut(id, statut, adminId)
+        +historiqueStatut(id) array
+    }
+    class CommentService {
+        +commenter(publicationId, userId, contenu)
+        +changerStatut(id, statut, adminId)
+    }
+    class DashboardService {
+        +kpi() array
+        +alerteTousSuspendus(kpi) bool
+        +publicationsParJour(jours) array
+    }
+
+    class UserModel {
+        +trouverParId(id)
+        +trouverParEmail(email)
+        +creer(...)
+        +checkUser(email, password)
+        +modifierActivite(id, activite, adminId)
+        +modifierMotDePasse(id, hash)
+        +modifierEmail(id, email)
+        +majDerniereConnexion(id)
+        +compter()
+        +compterParActivite(a)
+        +compterConnectesDepuis(h)
+        +listerPourAdmin()
+    }
+    class LoginTentativeModel {
+        +estBloque(email, ip)
+        +enregistrerEchec(email, ip)
+        +supprimer(email, ip)
+    }
+    class UserActiviteModel {
+        +listerParUser(userId)
+    }
+    class PublicationModel {
+        +trouverParId(id)
+        +lister(...)
+        +compter(...)
+        +listerParUser(...)
+        +compterParUser(...)
+        +creer(userId, texte, fichier)
+        +modifierTexte(id, texte)
+        +modifierStatut(id, statut)
+        +listerPourAdmin(jours)
+        +compterParJour(jours, decalage)
+        +listerSupprimees()
+        +supprimerDefinitivement(id)
+    }
+    class StatutPublicationModel {
+        +ajouter(id, ancien, adminId)
+        +listerParPublication(id)
+    }
+    class CommentModel {
+        +trouverParId(id)
+        +listerParPublication(id)
+        +creer(...)
+        +modifierStatut(id, statut)
+    }
+    class StatutCommentModel {
+        +ajouter(id, ancien, adminId)
+        +listerParComment(id)
+    }
+
+    AuthController --> AuthService
+    AuthService --> UserModel
+    AuthService --> LoginTentativeModel
+    PublicationController --> PublicationService
+    PublicationController --> PublicationModel
+    PublicationController --> CommentModel
+    PublicationService --> PublicationModel
+    PublicationService --> StatutPublicationModel
+    CommentController --> CommentService
+    CommentService --> CommentModel
+    CommentService --> StatutCommentModel
+    UserController --> UserModel
+    UserController --> UserActiviteModel
+    UserController --> PublicationModel
+    DashboardController --> DashboardService
+    DashboardController --> PublicationService
+    DashboardService --> UserModel
+    DashboardService --> PublicationModel
+    AuthMiddleware --> UserModel
+```
+
+## Modèles → tables
+
+| Modèle | Table(s) |
+|---|---|
+| UserModel | `user` (+ écrit `user_activite` dans la transaction de `modifierActivite`) |
+| UserActiviteModel | `user_activite` (lecture) |
+| LoginTentativeModel | `login_tentative` |
+| PublicationModel | `publication` |
+| StatutPublicationModel | `statut_publication` |
+| CommentModel | `comment` |
+| StatutCommentModel | `comment_statut` |
+| ReferentielModel | `role`, `activite`, `statut` |
+
+## Utilitaires (`app/utils/`)
+
+| Classe | Rôle |
+|---|---|
+| Format | `date()` : date SQL (UTC) → « 8 décembre 2026 » à l'heure locale |
+| Upload | `image()` : vérifie le type réel et la taille, enregistre sous un nom aléatoire |
+| ToucheurDeSession | démarre / détruit la session |

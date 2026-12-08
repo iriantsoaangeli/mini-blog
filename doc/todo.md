@@ -90,7 +90,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
   - [x] Page invalide (`?page=0`, `?page=abc`, page trop grande) → ramenée à une page valide
   - [x] Changer de filtre, de recherche ou de tri revient à la page 1
 - [x] Message « Aucune publication » si liste vide
-- [ ] Filtre/recherche/tri/page dans l'URL (`?q=...&dans=user&du=...&au=...&tri=desc&page=2`)
+- [x] Filtre/recherche/tri/page dans l'URL (`?filtre=periode-7&tri=desc&q=...&dans=user&page=2`) ; période au lieu de `du`/`au` (voir « Décisions prises »)
 - [x] Clic sur une carte → détail ; clic sur un auteur → son espace (soi-même, admin) ou fil filtré (autres)
 
 ### `detailPost` — `/publication/@id`
@@ -160,7 +160,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] `ReferentielModel` : listerRoles, listerActivites, listerStatuts
 - [ ] `UserModel`
   - [x] trouverParId, trouverParEmail, creer (`roleId` = 2 par défaut), modifierActivite
-  - [ ] lister (paginé, suspendus compris), majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite
+  - [ ] lister (paginé, suspendus compris), majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite — tout fait **sauf** la pagination de la liste des users (`listerPourAdmin`)
 - [x] `LoginTentativeModel` : trouver(email, ip), enregistrerEchec, bloquer, supprimer
 - [x] `UserActiviteModel`
   - [x] ajouter, listerParUser
@@ -218,8 +218,8 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 
 - [x] Maquettes (3 écrans, figées)
 - [ ] Cette todo, rattachée aux écrans
-- [ ] Dictionnaire des données
+- [x] Dictionnaire des données (`doc/livrables/dictionnaire-donnees.md`)
 - [ ] MCD (facultatif)
-- [ ] Diagramme de classes + découpage en modules
-- [ ] Code source
+- [x] Diagramme de classes + découpage en modules (`doc/livrables/diagramme-classes.md`)
+- [x] Code source (dépôt GitHub)
 - [ ] Rapport : 10 questions de réflexion + conclusion + cases cochées + justification des éléments hors périmètre
