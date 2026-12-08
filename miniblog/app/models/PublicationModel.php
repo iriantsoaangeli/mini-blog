@@ -97,7 +97,6 @@ class PublicationModel
         return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 
-    /** $fichier : nom de l'image dans public/uploads/, ou null */
     public function creer(int $userId, string $texte, ?string $fichier = null): array
     {
         $this->db->runQuery(
@@ -115,5 +114,53 @@ class PublicationModel
     public function modifierStatut(int $id, int $statutId): void
     {
         $this->db->runQuery('UPDATE publication SET status_id = ? WHERE id = ?', [$statutId, $id]);
+    }
+
+    public function listerPourAdmin(?int $jours): array
+    {
+        $sql = 'SELECT p.id, p.texte, p.date_publication, p.status_id, u.username, s.libelle AS statut
+                FROM publication p
+                JOIN user u ON u.id = p.user_id
+                JOIN statut s ON s.id = p.status_id';
+        $params = [];
+        if ($jours !== null) {
+            $sql .= " WHERE p.date_publication >= datetime('now', ?)";
+            $params[] = "-{$jours} days";
+        }
+        return $this->db->runQuery($sql . ' ORDER BY p.date_publication DESC LIMIT 50', $params)
+            ->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function compterParJour(int $jours, int $decalage): array
+    {
+        return $this->db->runQuery(
+            "SELECT date(date_publication, ?) AS jour, COUNT(*) AS nb
+             FROM publication
+             WHERE status_id = 1 AND date(date_publication, ?) >= date('now', ?, ?)
+             GROUP BY jour",
+            ["{$decalage} seconds", "{$decalage} seconds", "{$decalage} seconds", '-' . ($jours - 1) . ' days']
+        )->fetchAll(\PDO::FETCH_KEY_PAIR);
+    }
+
+    public function listerSupprimees(): array
+    {
+        return $this->db->runQuery(
+            'SELECT p.id, p.texte, p.date_publication, u.username,
+                    (SELECT MAX(sp.date_changement) FROM statut_publication sp WHERE sp.publication_id = p.id) AS supprimee_le
+             FROM publication p
+             JOIN user u ON u.id = p.user_id
+             WHERE p.status_id = 2
+             ORDER BY supprimee_le DESC'
+        )->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function supprimerDefinitivement(int $id): ?string
+    {
+        $fichier = $this->db->runQuery(
+            'SELECT fichier FROM publication WHERE id = ? AND status_id = 2',
+            [$id]
+        )->fetchColumn();
+        $this->db->runQuery('DELETE FROM publication WHERE id = ? AND status_id = 2', [$id]);
+        return $fichier ?: null;
     }
 }
