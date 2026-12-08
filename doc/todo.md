@@ -223,4 +223,12 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] Diagramme de classes + découpage en modules (`doc/livrables/diagramme-classes.md`)
 - [x] Code source (dépôt GitHub)
 - [ ] Rapport : 10 questions de réflexion + conclusion + cases cochées + justification des éléments hors périmètre
-- [ ] README a partir duquel on peut lancer le projet .
+- [x] README a partir duquel on peut lancer le projet .
+
+
+## Changement
+- [ ] refaire le design qui est moche 
+
+## Tests a faire 
+- [ ] Ajouter 100 users 
+- [ ] tester le timeout avec un script python
