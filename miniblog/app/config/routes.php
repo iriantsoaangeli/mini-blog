@@ -41,6 +41,11 @@ $router->group('', function (Router $router) use ($publication, $user, $comment)
     $router->get('/user/@id:[0-9]+', [$user, 'espace']);
 }, [$connecte]);
 
+$router->group('', function (Router $router) use ($user) {
+    $router->post('/user/@id:[0-9]+/suspendre', [$user, 'suspendre']);
+    $router->post('/user/@id:[0-9]+/reactiver', [$user, 'reactiver']);
+}, [$admin]);
+
 $router->get('/login', [$auth, 'formLogin']);
 $router->post('/login', [$auth, 'login']);
 $router->get('/signup', [$auth, 'formInscription']);
