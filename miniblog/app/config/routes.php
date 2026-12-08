@@ -4,10 +4,13 @@ use app\controllers\AuthController;
 use app\controllers\CommentController;
 use app\controllers\PublicationController;
 use app\controllers\UserController;
+use app\middlewares\AdminMiddleware;
+use app\middlewares\AuthMiddleware;
 use app\models\UserModel;
 use app\services\AuthService;
 use flight\Engine;
 use flight\net\Router;
+use Tracy\Debugger;
 
 /**
  * @var Router $router
@@ -19,17 +22,23 @@ $user = new UserController($app);
 $users = new UserModel($app->db());
 $auth = new AuthController($app, $users, new AuthService($users));
 
+$connecte = new AuthMiddleware($app);
+$admin = new AdminMiddleware($app);
+// visiteur : landing ; connecté : le fil
 $router->get('/', [$publication, 'accueil']);
-$router->post('/publication', [$publication, 'publier']);
-$router->get('/publication/@id:[0-9]+', [$publication, 'detail']);
-$router->post('/publication/@id:[0-9]+/supprimer', [$publication, 'supprimer']);
-$router->get('/publication/@id:[0-9]+/modifier', [$publication, 'formModifier']);
-$router->post('/publication/@id:[0-9]+/modifier', [$publication, 'modifier']);
 
-$router->post('/publication/@id:[0-9]+/commentaire', [$comment, 'commenter']);
-$router->post('/commentaire/@id:[0-9]+/supprimer', [$comment, 'supprimer']);
+$router->group('', function (Router $router) use ($publication, $user, $comment) {
+    $router->post('/publication', [$publication, 'publier']);
+    $router->get('/publication/@id:[0-9]+', [$publication, 'detail']);
+    $router->post('/publication/@id:[0-9]+/supprimer', [$publication, 'supprimer']);
+    $router->get('/publication/@id:[0-9]+/modifier', [$publication, 'formModifier']);
+    $router->post('/publication/@id:[0-9]+/modifier', [$publication, 'modifier']);
 
-$router->get('/user/@id:[0-9]+', [$user, 'espace']);
+    $router->post('/publication/@id:[0-9]+/commentaire', [$comment, 'commenter']);
+    $router->post('/commentaire/@id:[0-9]+/supprimer', [$comment, 'supprimer']);
+
+    $router->get('/user/@id:[0-9]+', [$user, 'espace']);
+}, [$connecte]);
 
 $router->get('/login', [$auth, 'formLogin']);
 $router->post('/login', [$auth, 'login']);
@@ -38,11 +47,24 @@ $router->post('/signup', [$auth, 'inscrire']);
 $router->post('/logout', [$auth, 'logout']);
 $router->get('/password/forgot', [$auth, 'motDePasseOublie']);
 
-// Page 404 -> adresse inconnue
-$app->map('notFound', function () use ($app) {
-    $app->response()->status(404);
-    $app->view()->set('userConnecte', $_SESSION['user'] ?? null);
-    $app->view()->set('csrf', $_SESSION['csrf'] ?? '');
-    $app->render('errors/erreur', ['code' => 404, 'message' => 'Cette page n\'existe pas.'], 'contenu');
-    $app->render('common/layout', ['titre' => 'Page introuvable', 'css' => [], 'ts' => [], 'classePage' => 'erreur']);
+// Pages d'erreur : même layout que le site ; halt() envoie la page et arrête le script
+$app->map('pageErreur', function (int $code, string $message) use ($app): void {
+    $vue = $app->view();
+    $vue->set('userConnecte', $_SESSION['user'] ?? null);
+    $vue->set('csrf', $_SESSION['csrf'] ?? '');
+    $contenu = $vue->fetch('errors/erreur', ['code' => $code, 'message' => $message]);
+    $app->halt($code, $vue->fetch('common/layout', [
+        'titre' => (string) $code, 'css' => [], 'ts' => [], 'classePage' => 'erreur', 'contenu' => $contenu,
+    ]));
+});
+
+$app->map('notFound', fn () => $app->pageErreur(404, "Cette page n'existe pas."));
+$app->map('methodNotFound', function ($route) use ($app): void {
+    $app->response()->setHeader('Allow', implode(', ', $route->methods));
+    $app->pageErreur(405, "Cette action n'est pas possible depuis cette adresse.");
+});
+// si production
+$app->map('error', function (Throwable $e) use ($app): void {
+    Debugger::log($e, Debugger::EXCEPTION);
+    $app->pageErreur(500, 'Une erreur est survenue. Réessaie plus tard.');
 });
