@@ -229,6 +229,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 ## Changement
 - [ ] refaire le design qui est moche 
 - [ ] Ajouter pagination sur la liste des users dans le dashboard 
+- [ ] Afficher la page landing au lieu de login quand l'user n'est pas co
 
 ## Tests a faire 
 - [x] Ajouter 100 users 
