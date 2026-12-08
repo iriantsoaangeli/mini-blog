@@ -3,10 +3,10 @@
 namespace app\models;
 
 use flight\database\SimplePdo;
-
-/** Échecs de login par (email, IP) : plus de 5 en 1 minute → bloqué 15 minutes */
+// bloquer modifiable
 class LoginTentativeModel
 {
+    private int $bloc = 1; // minutes
     public function __construct(protected SimplePdo $db) {}
 
     public function estBloque(string $email, string $ip): bool
@@ -17,6 +17,10 @@ class LoginTentativeModel
         )->fetchColumn();
     }
 
+    public function getBloc(): int
+    {
+        return $this->bloc;
+    }
     public function enregistrerEchec(string $email, string $ip): void
     {
         // première tentative il y a plus d'1 minute : on repart de 1
@@ -32,7 +36,7 @@ class LoginTentativeModel
             [$email, $ip]
         );
         $this->db->runQuery(
-            "UPDATE login_tentative SET bloque_jusqua = datetime('now', '+15 minutes')
+            "UPDATE login_tentative SET bloque_jusqua = datetime('now', '+{$this->bloc} minutes')
              WHERE email = ? AND ip = ? AND nb_tentatives > 5",
             [$email, $ip]
         );
