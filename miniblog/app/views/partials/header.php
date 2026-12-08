@@ -12,6 +12,10 @@ $actif = fn(string $chemin): string => $ici === $chemin ? ' aria-current="page"'
             <a class="entete__lien" href="/" <?= $actif('/') ?>>Accueil</a>
             <a class="entete__lien" href="/user/<?= (int) $userConnecte['id'] ?>" <?= $actif('/user/' . (int) $userConnecte['id']) ?>>Mon espace</a>
             <a class="entete__lien" href="/profil" <?= $actif('/profil') ?>>Profil</a>
+            <?php if ((int) $userConnecte['role_id'] === 1): ?>
+                <a class="entete__lien" href="/admin" <?= $actif('/admin') ?>>Tableau de bord</a>
+                <a class="entete__lien" href="/admin/corbeille" <?= $actif('/admin/corbeille') ?>>Corbeille</a>
+            <?php endif ?>
             <form class="entete__form" method="post" action="/logout">
                 <?php $this->render('partials/csrf') ?>
                 <button class="entete__lien" type="submit">Logout</button>
