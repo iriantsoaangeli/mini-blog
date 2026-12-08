@@ -738,6 +738,21 @@ a.post__auteur--moi:focus-visible {
     color: var(--couleur-secondaire);
 }
 
+/* Historique (compte, publication) : une ligne par changement */
+.historique__liste {
+    display: grid;
+    gap: var(--espace-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--couleur-secondaire);
+}
+
+.historique__liste strong {
+    color: var(--couleur-texte);
+    font-weight: 500;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -99,8 +99,8 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Ses publications + filtre par date + tri asc/desc + pagination
 - [x] « delete? » avec confirmation
 - [x] Accès : le propriétaire **ou l'admin** ; sinon 403
-- [ ] Historique d'activité du compte (visible admin) (?)
-- [ ] Admin : bouton « Suspendre » / « Réactiver » le compte selon son état
+- [x] Historique d'activité du compte (visible admin) (?)
+- [x] Admin : bouton « Suspendre » / « Réactiver » le compte selon son état
 
 ---
 
@@ -154,9 +154,9 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
   - [x] trouverParId, trouverParEmail, creer (`roleId` = 2 par défaut), modifierActivite
   - [ ] lister (paginé, suspendus compris), majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite
 - [x] `LoginTentativeModel` : trouver(email, ip), enregistrerEchec, bloquer, supprimer
-- [ ] `UserActiviteModel`
+- [x] `UserActiviteModel`
   - [x] ajouter, listerParUser
-  - [ ] `ajouter` : remplir `admin_id` (quel admin a suspendu / réactivé)
+  - [x] `ajouter` : remplir `admin_id` (quel admin a suspendu / réactivé)
 - [ ] `PublicationModel`
   - [x] trouverParId, lister (sans filtre), listerParUser, creer, modifierStatut
   - [x] Renommer `modiferStatut` → `modifierStatut` (faute de frappe)
@@ -173,7 +173,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] `UserService.creerUser` : une seule signature (PHP ne surcharge pas), reçoit le mot de passe en clair et le hashe
 - [x] `CommentModel.creer` : paramètre `userId` ajouté
 - [x] `CommentService.commenter` : ajouter le paramètre `userId`
-- [ ] Transactions dans les services (changement de statut + historique = atomique)
+- [x] Transactions dans les services (changement de statut + historique = atomique)
 
 ---
 
