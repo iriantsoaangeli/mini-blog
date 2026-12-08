@@ -1,11 +1,14 @@
 <?php
 /**
  * @var array $pagination ['page' => int, 'pages' => int]
+ * @var ?string $ancre 
  * @var array $parametres filtre, tri, q… à garder dans les liens
+ * @var ?string pageVariable
  */
 ['page' => $page, 'pages' => $pages] = $pagination;
 if ($pages <= 1) return;
-$lien = fn (int $n): string => '?' . http_build_query($parametres + ['page' => $n]);
+$pageVariable ??= 'page';
+$lien = fn (int $n): string => '?' . http_build_query($parametres + [$pageVariable => $n]);
 ?>
 <nav class="pagination" aria-label="Pagination">
     <?php if ($page > 1): ?>
