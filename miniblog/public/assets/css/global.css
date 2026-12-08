@@ -687,6 +687,56 @@ a.post__auteur--moi:focus-visible {
     }
 }
 
+/* Recherche du fil */
+.recherche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-s);
+    margin-bottom: var(--espace-m);
+}
+
+.recherche__champ {
+    flex: 1;
+    min-width: 12rem;
+}
+
+/* Pagination : Précédent · 1 2 3 · Suivant · page X sur Y */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-s);
+    margin-top: var(--espace-l);
+}
+
+.pagination__lien,
+.pagination__numero {
+    color: var(--couleur-secondaire);
+    text-decoration: none;
+    transition: color var(--duree) var(--courbe);
+}
+
+.pagination a:hover,
+.pagination a:focus-visible,
+.pagination__numero[aria-current] {
+    color: var(--couleur-texte);
+}
+
+.pagination__numero[aria-current] {
+    border-bottom: 1px solid var(--couleur-accent);
+}
+
+/* Précédent sur la page 1, Suivant sur la dernière */
+.pagination__lien[aria-disabled="true"] {
+    opacity: .4;
+}
+
+.pagination__info {
+    margin-left: auto;
+    color: var(--couleur-secondaire);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
