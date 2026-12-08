@@ -1,10 +1,14 @@
 <?php
+use app\utils\Format;
+
 /**
  * @var array $proprietaire
  * @var array $posts
  * @var array $options
  * @var array $pagination
  * @var array $parametres
+ * @var bool  $estAdmin
+ * @var array $historique
  */
 ?>
 <h1 class="page__titre"><?php $this->e($proprietaire['username']) ?>'s space</h1>
@@ -26,6 +30,21 @@
             </form>
         <?php endif ?>
     </div>
+<?php endif ?>
+
+<?php if ($historique): ?>
+    <section class="historique" aria-labelledby="titre-historique">
+        <h2 class="section__titre" id="titre-historique">Historique du compte</h2>
+        <ul class="historique__liste">
+            <?php foreach ($historique as $ligne): ?>
+                <li>
+                    <time class="capitales"><?= Format::date($ligne['date_changement']) ?></time>
+                    était <strong><?php $this->e($ligne['ancien']) ?></strong>
+                    <?php if ($ligne['admin']): ?>— changé par <?php $this->e($ligne['admin']) ?><?php endif ?>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    </section>
 <?php endif ?>
 
 <?php $this->render('partials/filtres', [
