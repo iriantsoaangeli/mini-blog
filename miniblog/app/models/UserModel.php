@@ -43,6 +43,16 @@ class UserModel
         return $user;
     }
 
+    public function modifierMotDePasse(int $id, string $hash): void
+    {
+        $this->db->runQuery('UPDATE user SET password = ? WHERE id = ?', [$hash, $id]);
+    }
+
+    public function modifierEmail(int $id, string $email): void
+    {
+        $this->db->runQuery('UPDATE user SET email = ? WHERE id = ?', [$email, $id]);
+    }
+
     public function majDerniereConnexion(int $id): void
     {
         $this->db->runQuery("UPDATE user SET date_derniere_connexion = datetime('now') WHERE id = ?", [$id]);
