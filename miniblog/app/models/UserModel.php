@@ -43,6 +43,11 @@ class UserModel
         return $user;
     }
 
+    public function majDerniereConnexion(int $id): void
+    {
+        $this->db->runQuery("UPDATE user SET date_derniere_connexion = datetime('now') WHERE id = ?", [$id]);
+    }
+
     public function modifierActivite(int $userId, int $activiteId, $adminId): void
     {
         $ancienne = $this->getActiviteId($userId);
