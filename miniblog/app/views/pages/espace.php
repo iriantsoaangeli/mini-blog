@@ -3,6 +3,8 @@
  * @var array $proprietaire
  * @var array $posts
  * @var array $options
+ * @var array $pagination
+ * @var array $parametres
  */
 ?>
 <h1 class="page__titre"><?php $this->e($proprietaire['username']) ?>'s space</h1>
@@ -39,6 +41,7 @@
             <?php $this->render('partials/post', ['post' => $post, 'afficherAuteur' => false]) ?>
         <?php endforeach ?>
     </ul>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres]) ?>
 <?php else: ?>
     <p class="vide">Aucune publication</p>
 <?php endif ?>
