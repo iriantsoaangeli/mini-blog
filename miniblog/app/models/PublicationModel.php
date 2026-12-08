@@ -25,26 +25,49 @@ class PublicationModel
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
     }
 
-    public function lister(?int $jours = null, ?int $userId = null, string $tri = 'desc'): array
+    public const PAR_PAGE = 10;
+
+    /** WHERE commun à lister() et compter() : le nombre de pages reste juste */
+    private function filtresFil(?int $jours, ?int $userId, string $recherche, string $dans): array
     {
-        $sql = 'SELECT p.*, u.username
-            FROM publication p
-            JOIN user u ON u.id = p.user_id
-            WHERE p.status_id = 1 AND u.activite_id = 1';
+        $where  = ['p.status_id = 1', 'u.activite_id = 1'];
         $params = [];
 
         if ($jours !== null) {
-            $sql .= " AND p.date_publication >= datetime('now', ?)";
+            $where[]  = "p.date_publication >= datetime('now', ?)";
             $params[] = "-{$jours} days";
         }
         if ($userId !== null) {
-            $sql .= ' AND p.user_id = ?';
+            $where[]  = 'p.user_id = ?';
             $params[] = $userId;
         }
+        if ($recherche !== '') {
+            // % et _ tapés par l'utilisateur cherchés tels quels (pas des jokers)
+            $where[]  = ($dans === 'user' ? 'u.username' : 'p.texte') . " LIKE ? ESCAPE '\\'";
+            $params[] = '%' . addcslashes($recherche, '%_\\') . '%';
+        }
 
-        $sql .= ' ORDER BY p.date_publication ' . ($tri === 'asc' ? 'ASC' : 'DESC');
+        return [' FROM publication p JOIN user u ON u.id = p.user_id WHERE ' . implode(' AND ', $where), $params];
+    }
 
-        return $this->db->runQuery($sql, $params)->fetchAll(\PDO::FETCH_ASSOC);
+    public function lister(?int $jours = null, ?int $userId = null, string $tri = 'desc',
+                           string $recherche = '', string $dans = 'contenu', int $page = 1): array
+    {
+        [$from, $params] = $this->filtresFil($jours, $userId, $recherche, $dans);
+        $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
+        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
+
+        return $this->db->runQuery(
+            "SELECT p.*, u.username{$from} ORDER BY p.date_publication {$ordre}, p.id {$ordre}
+             LIMIT " . self::PAR_PAGE . ' OFFSET ' . $offset,
+            $params
+        )->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function compter(?int $jours = null, ?int $userId = null, string $recherche = '', string $dans = 'contenu'): int
+    {
+        [$from, $params] = $this->filtresFil($jours, $userId, $recherche, $dans);
+        return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 
     public function listerParUser(int $userId, ?int $jours = null, string $tri = 'desc'): array
