@@ -47,15 +47,20 @@ class UserModel
     {
         $this->db->runQuery("UPDATE user SET date_derniere_connexion = datetime('now') WHERE id = ?", [$id]);
     }
-
-    public function modifierActivite(int $userId, int $activiteId, $adminId): void
+    
+    public function modifierActivite(int $userId, int $activiteId, ?int $adminId): void
     {
-        $ancienne = $this->getActiviteId($userId);
-        $this->db->runQuery('UPDATE user SET activite_id = ? WHERE id = ?', [$activiteId, $userId]);
-        $this->db->runQuery(
-            'INSERT INTO user_activite (user_id, ancien_activite, admin_id) VALUES (?, ?, ?)',
-            [$userId, $ancienne, $adminId]
-        );
+        $this->db->transaction(function () use ($userId, $activiteId, $adminId) {
+            $ancienne = $this->getActiviteId($userId);
+            if ($ancienne === $activiteId) {
+                return;
+            }
+            $this->db->runQuery('UPDATE user SET activite_id = ? WHERE id = ?', [$activiteId, $userId]);
+            $this->db->runQuery(
+                'INSERT INTO user_activite (user_id, ancien_activite, admin_id) VALUES (?, ?, ?)',
+                [$userId, $ancienne, $adminId]
+            );
+        });
     }
 
     function getActiviteId(int $userId): int
