@@ -396,6 +396,29 @@ a:hover {
     color: var(--couleur-danger);
 }
 
+/* Envoi en cours : petit cercle qui tourne à droite du bouton
+   (pas sur le Logout du menu : son ::after sert déjà au filet doré) */
+form[aria-busy="true"] button[type="submit"] {
+    cursor: progress;
+}
+
+form[aria-busy="true"] button[type="submit"]:not(.entete__lien)::after {
+    content: "";
+    display: inline-block;
+    width: .8em;
+    height: .8em;
+    margin-left: .5em;
+    border: 1px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -0.1em;
+    animation: tourne .8s linear infinite;
+}
+
+@keyframes tourne {
+    to { transform: rotate(360deg); }
+}
+
 /* --------------------------------------------------------------------------
    6. Champs de formulaire (sans bordure, soulignés, doré au focus)
    -------------------------------------------------------------------------- */

@@ -30,6 +30,14 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 | Publication supprimée | 404 pour tous, sauf l'admin qui la voit encore |
 | User suspendu | Ses publications et commentaires sont masqués (sauf pour l'admin) ; réapparaissent à la réactivation |
 | Rendu | Rien à rendre : pas de MCD Merise obligatoire, pas de date |
+| Graphique (Besoin 8) | Publications par jour sur 7 jours, en barres CSS (sans librairie) |
+| Raccourcis (Besoin 8) | Lien vers la corbeille + lien vers l'espace de chaque user + Suspendre/Réactiver dans la liste |
+| Langue (Besoin 9) | Français seulement → justifiée dans le rapport (textes écrits en dur dans les vues) |
+| Publications par page | 10 (`PublicationModel::PAR_PAGE`) |
+| Mot de passe | 8 caractères minimum (inscription et profil) |
+| Après l'inscription | Connexion automatique + message « Compte créé. Bienvenue ! » |
+| Clic sur un auteur | User : fil filtré sur cet auteur ; son propre nom ou admin : l'espace |
+| `checkUser` | Reste dans `UserModel` (lecture + `password_verify`), appelé par `AuthService::login` |
 
 ---
 
@@ -74,7 +82,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Filtre : par date (période) ou par utilisateur + tri asc/desc
 - [x] Zone de recherche : champ texte + choix « utilisateur » ou « contenu » ; lancée au clic (pas à chaque frappe) ; dans l'URL (`?q=...&dans=contenu`) ; combinable avec filtre, tri et pagination
 - [x] Pagination :
-  - [x] 10 publications par page (?) — `LIMIT/OFFSET` en SQL, jamais tout charger
+  - [x] 10 publications par page — `LIMIT/OFFSET` en SQL, jamais tout charger
   - [x] Numéro de page dans l'URL (`?page=2`), cumulé avec filtre et tri
   - [x] Liens « Précédent » / « Suivant » + numéros de page + « page X sur Y »
   - [x] « Précédent » désactivé sur la page 1, « Suivant » sur la dernière
@@ -83,7 +91,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
   - [x] Changer de filtre, de recherche ou de tri revient à la page 1
 - [x] Message « Aucune publication » si liste vide
 - [ ] Filtre/recherche/tri/page dans l'URL (`?q=...&dans=user&du=...&au=...&tri=desc&page=2`)
-- [x] Clic sur une carte → détail ; clic sur un auteur → son espace (admin) (?)
+- [x] Clic sur une carte → détail ; clic sur un auteur → son espace (soi-même, admin) ou fil filtré (autres)
 
 ### `detailPost` — `/publication/@id`
 - [x] Auteur, texte, date
@@ -99,7 +107,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Ses publications + filtre par date + tri asc/desc + pagination
 - [x] « delete? » avec confirmation
 - [x] Accès : le propriétaire **ou l'admin** ; sinon 403
-- [x] Historique d'activité du compte (visible admin) (?)
+- [x] Historique d'activité du compte (visible admin)
 - [x] Admin : bouton « Suspendre » / « Réactiver » le compte selon son état
 
 ---
@@ -123,11 +131,11 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 ### `inscription` — `/signup` (GET affiche, POST envoie)
 - [x] Champs : username, email, mot de passe, confirmation du mot de passe
 - [x] Bouton « S'inscrire » + lien vers la connexion
-- [x] Validation serveur : champs obligatoires, email valide, username et email non déjà pris, mot de passe ≥ 8 caractères (?), confirmation identique
+- [x] Validation serveur : champs obligatoires, email valide, username et email non déjà pris, mot de passe ≥ 8 caractères, confirmation identique
 - [x] Erreur précise sous chaque champ ; username et email conservés après une erreur
 - [x] Rôle forcé à `user` et activité à `actif` côté serveur (jamais lus depuis le formulaire)
 - [x] Mot de passe hashé avec `password_hash`
-- [x] Succès : connexion automatique (?) ou redirection vers `/login` + message « Compte créé »
+- [x] Succès : connexion automatique + message « Compte créé »
 - [x] Déjà connecté → redirection vers `/`
 - [x] Jeton CSRF + bouton désactivé à l'envoi
 
@@ -169,7 +177,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] Requêtes préparées partout
 
 ### Corrections de metier.md
-- [ ] `UserModel.checkUser` : corrigé dans le code (`trouverParEmail` + `password_verify`, bcrypt est salé). Le garder ou le déplacer dans `AuthService.login` (?)
+- [x] `UserModel.checkUser` : corrigé dans le code (`trouverParEmail` + `password_verify`, bcrypt est salé). Le garder ou le déplacer dans `AuthService.login` (?)
 - [x] `UserService.creerUser` : une seule signature (PHP ne surcharge pas), reçoit le mot de passe en clair et le hashe
 - [x] `CommentModel.creer` : paramètre `userId` ajouté
 - [x] `CommentService.commenter` : ajouter le paramètre `userId`
@@ -193,13 +201,14 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 ### Encore à trancher
 - [x] Besoin 8 — Graphiques. Options : a) publications par jour · b) justifier
 - [x] Besoin 8 — Raccourcis vers les actions. Options : a) liens vers corbeille / espace d'un user · b) suffisant tel quel
-- [ ] Besoin 9 — Langue (choisir la langue d'affichage du site, ex. FR/EN). Options : a) FR/EN en base · b) justifier
+- [x] Besoin 9 — Langue (choisir la langue d'affichage du site, ex. FR/EN). Options : a) FR/EN en base · b) justifier → **b)**
 
 ### À justifier dans le rapport
 - [ ] Besoin 1 — Mot de passe oublié : seulement le bouton et une page « To be continued »
 - [ ] Besoin 1 — Vérification de l'adresse e-mail : impossible en local, pas d'envoi d'e-mail
 - [ ] Besoin 9 — Piège « e-mail modifié sans vérification » : même raison, seul le mot de passe est exigé
-- [ ] Besoin 9 — Préférences et notifications : non retenues
+- [ ] Besoin 9 — Préférences et notifications : non retenues (thème possible en bonus, guide §13.2)
+- [ ] Besoin 9 — Langue : français seulement, textes écrits en dur dans les vues
 - [ ] Besoin 10 — Notifications : non retenues
 - [ ] Démarche — Maquettes de tous les écrans : 3 maquettes figées
 
