@@ -13,3 +13,5 @@ miniblog/node_modules/
 # Images envoyées par les users (le dossier reste, pas son contenu)
 miniblog/public/uploads/*
 !miniblog/public/uploads/.gitkeep
+miniblog/app/log/*
+!miniblog/app/log/.keep

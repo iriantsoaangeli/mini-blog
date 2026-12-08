@@ -34,7 +34,7 @@ $app->path(__DIR__ . $ds . '..' . $ds . '..');
 $app->set('flight.base_url', '/'); // if this is in a subdirectory, you'll need to change this
 $app->set('flight.case_sensitive', false); // if you want case sensitive routes, set this to true
 $app->set('flight.log_errors', true); // if you want to log errors, set this to true
-$app->set('flight.handle_errors', false); // if you want flight to handle errors, set this to true, otherwise Tracy will handle them
+// flight.handle_errors : réglé plus bas, après Debugger::enable() (dépend du mode local / production)
 $app->set('flight.views.path', __DIR__ . $ds . '..' . $ds . 'views'); // set the path to your view/template/ui files
 $app->set('flight.views.extension', '.php'); // set the file extension for your view/template/ui files
 $app->set('flight.content_length', true); // if flight should send a content length header
@@ -52,9 +52,12 @@ Debugger::enable(); // auto tries to figure out your environment
 // Debugger::enable(Debugger::DEVELOPMENT) // sometimes you have to be explicit (also Debugger::PRODUCTION)
 // Debugger::enable('23.75.345.200'); // you can also provide an array of IP addresses
 Debugger::$logDirectory = __DIR__ . $ds . '..' . $ds . 'log';
-Debugger::$strictMode = true; // display all errors
+// local : Tracy affiche la page rouge (pile d'appels) ; production : Flight attrape, Tracy logue dans app/log/
+$app->set('flight.handle_errors', Debugger::$productionMode);
+Debugger::$strictMode = !Debugger::$productionMode;
 // Debugger::$strictMode = E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED; // all errors except deprecated notices
-if (Debugger::$showBar && php_sapi_name() !== 'cli') {
+// local seulement : le loader remet flight.handle_errors à false (sinon pas de page 500 en production)
+if (!Debugger::$productionMode && Debugger::$showBar && php_sapi_name() !== 'cli') {
     $app->set('flight.content_length', false); // if Debugger bar is visible, then content-length can not be set by Flight
 	(new TracyExtensionLoader($app));
 }
