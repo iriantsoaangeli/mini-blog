@@ -116,18 +116,21 @@ class PublicationModel
         $this->db->runQuery('UPDATE publication SET status_id = ? WHERE id = ?', [$statutId, $id]);
     }
 
-    public function listerPourAdmin(?int $jours): array
+    public function listerPourAdmin(?int $jours,int $pageNumber): array
+    
     {
+        $offset = (max(1, $pageNumber) - 1) * 10;
         $sql = 'SELECT p.id, p.texte, p.date_publication, p.status_id, u.username, s.libelle AS statut
                 FROM publication p
                 JOIN user u ON u.id = p.user_id
-                JOIN statut s ON s.id = p.status_id';
+                JOIN statut s ON s.id = p.status_id
+                ';
         $params = [];
         if ($jours !== null) {
             $sql .= " WHERE p.date_publication >= datetime('now', ?)";
             $params[] = "-{$jours} days";
         }
-        return $this->db->runQuery($sql . ' ORDER BY p.date_publication DESC LIMIT 50', $params)
+        return $this->db->runQuery($sql . ' ORDER BY p.date_publication DESC LIMIT 50 OFFSET ?', [...$params, $offset])
             ->fetchAll(\PDO::FETCH_ASSOC);
     }
 

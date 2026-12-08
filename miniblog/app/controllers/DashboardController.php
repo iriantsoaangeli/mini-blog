@@ -18,16 +18,19 @@ class DashboardController extends BaseController
         $dashboard = new DashboardService(new UserModel($db), new PublicationModel($db));
         $f = $this->lireFiltres();
         $kpi = $dashboard->kpi();
+        $pagePublication = (int) ($this->app->request()->query['pagePublication'] ?? 1);
 
         $this->afficher('admin', [
             'kpi' => $kpi,
             'alerte' => $dashboard->alerteTousSuspendus($kpi),
             'parJour' => $dashboard->publicationsParJour(7),
             'users' => (new UserModel($db))->listerPourAdmin($pageNumber),
-            'publications' => (new PublicationModel($db))->listerPourAdmin($f['jours']),
+            'publications' => (new PublicationModel($db))->listerPourAdmin($f['jours'],$pagePublication = 1, 10, $f['tri']),
             'options' => ['Période' => self::PERIODES],
             'filtre' => $f['userId'] !== null ? '' : $f['filtre'],   // seule la période a du sens ici
             'tri' => $f['tri'],
+            'pagination' => $this->paginer((new UserModel($db))->compter(), $pageNumber, 10),
+            'paginationPublication' => $this->paginer((new PublicationModel($db))->compter($f['jours']), 1, 50),
         ], 'Tableau de bord', ['admin']);
     }
 
