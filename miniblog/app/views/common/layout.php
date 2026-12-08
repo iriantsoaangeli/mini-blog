@@ -5,6 +5,7 @@
  * @var array  $ts
  * @var string $classePage
  * @var string $contenu
+ * @var ?array $flash
  */
 ?>
 <!DOCTYPE html>
@@ -27,6 +28,14 @@
     <?php $this->render('partials/header') ?>
 
     <main class="page <?= $classePage ?>">
+        <?php $flash ??= null ?>
+        <?php if ($flash): ?>
+            <div class="message message--<?= $flash['type'] === 'succes' ? 'succes' : 'erreur' ?>" role="status">
+                <span aria-hidden="true"><?= $flash['type'] === 'succes' ? '✓' : '✕' ?></span>
+                <p class="message__texte"><?php $this->e($flash['texte']) ?></p>
+                <button class="message__fermer" type="button" aria-label="Fermer le message">×</button>
+            </div>
+        <?php endif ?>
         <?= $contenu ?>
     </main>
 
