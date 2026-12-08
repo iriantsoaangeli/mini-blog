@@ -200,7 +200,10 @@ class PublicationController extends BaseController
             }
         }
 
-        $posts = (new PublicationModel($this->app->db()))->lister($f['jours'], $f['userId'], $f['tri']);
+        $publications = new PublicationModel($this->app->db());
+        $total = $publications->compter($f['jours'], $f['userId'], $f['q'], $f['dans']);
+        $pagination = $this->paginer($total, $f['page'], PublicationModel::PAR_PAGE);
+        $posts = $publications->lister($f['jours'], $f['userId'], $f['tri'], $f['q'], $f['dans'], $pagination['page']);
 
         $this->afficher('accueil', [
             'posts' => $posts,
@@ -209,6 +212,12 @@ class PublicationController extends BaseController
             'tri' => $f['tri'],
             'erreur' => $erreur,
             'ancienTexte' => $ancienTexte,
+            'q' => $f['q'],
+            'dans' => $f['dans'],
+            'pagination' => $pagination,
+            // gardés dans les liens de pagination (vides retirés)
+            'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri'], 'q' => $f['q'],
+                                          'dans' => $f['q'] !== '' ? $f['dans'] : '']),
         ], 'Accueil', ['accueil'], ['accueil']);
     }
 }
