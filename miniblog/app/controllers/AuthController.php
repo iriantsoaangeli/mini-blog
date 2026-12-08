@@ -4,6 +4,7 @@ namespace app\controllers;
 use app\models\UserModel;
 use app\services\AuthService;
 use app\services\exceptions\CredentialsException;
+use app\utils\ToucheurDeSession;
 use flight\Engine;
 use PDOException;
 
@@ -46,7 +47,8 @@ class AuthController extends BaseController
             return;
         }
 
-        session_regenerate_id(true);
+        session_regenerate_id(true);   // garde le contenu : le flash survit
+        $this->flash('succes', 'Connecté.');
         $this->app->redirect('/');
     }
 
@@ -106,6 +108,7 @@ class AuthController extends BaseController
         }
 
         session_regenerate_id(true);
+        $this->flash('succes', 'Compte créé. Bienvenue !');
         $this->app->redirect('/');
     }
 
@@ -117,6 +120,8 @@ class AuthController extends BaseController
             return;
         }
         $this->auth->logout();
+        ToucheurDeSession::start();   // logout() a détruit la session : on la rouvre pour le message
+        $this->flash('succes', 'Déconnecté.');
         $this->app->redirect('/');
     }
 
