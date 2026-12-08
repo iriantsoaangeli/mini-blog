@@ -86,10 +86,12 @@ class PublicationController extends BaseController
             'post' => $post,
             'commentaires' => $commentaires,
             'peutSupprimer' => $this->estAuteurOuAdmin((int) $post['user_id']),
-            // modifier : l'auteur seulement (§9.6)
             'peutModifier' => (int) $post['user_id'] === (int) ($this->userConnecte()['id'] ?? 0),
             'erreurCommentaire' => $erreurCom,
             'ancienCommentaire' => $ancienCom,
+            'historique' => $this->estAdmin()
+                ? (new StatutPublicationModel($this->app->db()))->listerParPublication((int) $post['id'])
+                : [],
         ], $post['username'] ?? 'Publication', ['detail']);
     }
 
