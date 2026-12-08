@@ -75,8 +75,9 @@ class UserModel
         )->fetchColumn();
     }
 
-    public function listerPourAdmin(): array
+    public function listerPourAdmin(int $pageNumber): array
     {
+        $offset = ($pageNumber - 1) * 10;
         return $this->db->runQuery(
             'SELECT u.id, u.username, u.email, u.date_creation, u.activite_id, a.libelle AS activite,
                     COUNT(p.id) AS nb_publications
@@ -85,8 +86,11 @@ class UserModel
              LEFT JOIN publication p ON p.user_id = u.id AND p.status_id = 1
              WHERE u.role_id = 2
              GROUP BY u.id
-             ORDER BY u.username'
-        )->fetchAll(\PDO::FETCH_ASSOC);
+             ORDER BY u.username
+             LIMIT 10 
+             OFFSET ?
+             '
+        ,[$offset])->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public function majDerniereConnexion(int $id): void
@@ -119,8 +123,4 @@ class UserModel
         return $this->db->runQuery('SELECT * FROM user')->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function getByPage(int $numeroPage): array
-    {
-        return $this->db->runQuery('SELECT * FROM user LIMIT 10 OFFSET ?', [$numeroPage])->fetchAll(\PDO::FETCH_ASSOC);
-    }
 }
