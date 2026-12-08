@@ -75,14 +75,14 @@ CREATE INDEX idx_user_activite_user ON user_activite(user_id);
 
 -- Limite des tentatives de connexion : une ligne par couple (email saisi, IP)
 --   échec : si date_premiere_tentative a plus d'1 minute -> nb_tentatives = 1, sinon +1
---           si nb_tentatives > 5 -> bloque_jusqua = maintenant + 15 minutes
+--           si nb_tentatives > 5 -> bloque_jusqua = maintenant + tps parametrer
 --   succès : la ligne est supprimée
 CREATE TABLE login_tentative (
     email                   TEXT NOT NULL COLLATE NOCASE,
     ip                      TEXT NOT NULL,
     nb_tentatives           INTEGER NOT NULL DEFAULT 1,
     date_premiere_tentative TEXT NOT NULL DEFAULT (datetime('now')),
-    bloque_jusqua           TEXT,                      -- NULL = pas bloqué
+    bloque_jusqua           TEXT,
     PRIMARY KEY (email, ip)
 );
 
