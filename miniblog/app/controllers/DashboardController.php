@@ -13,6 +13,7 @@ class DashboardController extends BaseController
 {
     public function index(): void
     {
+        $pageNumber = (int) ($this->app->request()->query['page'] ?? 1);
         $db = $this->app->db();
         $dashboard = new DashboardService(new UserModel($db), new PublicationModel($db));
         $f = $this->lireFiltres();
@@ -22,7 +23,7 @@ class DashboardController extends BaseController
             'kpi' => $kpi,
             'alerte' => $dashboard->alerteTousSuspendus($kpi),
             'parJour' => $dashboard->publicationsParJour(7),
-            'users' => (new UserModel($db))->listerPourAdmin(),
+            'users' => (new UserModel($db))->listerPourAdmin($pageNumber),
             'publications' => (new PublicationModel($db))->listerPourAdmin($f['jours']),
             'options' => ['Période' => self::PERIODES],
             'filtre' => $f['userId'] !== null ? '' : $f['filtre'],   // seule la période a du sens ici
