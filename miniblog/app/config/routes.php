@@ -39,6 +39,10 @@ $router->group('', function (Router $router) use ($publication, $user, $comment)
     $router->post('/commentaire/@id:[0-9]+/supprimer', [$comment, 'supprimer']);
 
     $router->get('/user/@id:[0-9]+', [$user, 'espace']);
+
+    $router->get('/profil', [$user, 'profil']);
+    $router->post('/profil/mot-de-passe', [$user, 'changerMotDePasse']);
+    $router->post('/profil/email', [$user, 'changerEmail']);
 }, [$connecte]);
 
 $router->group('', function (Router $router) use ($user) {
