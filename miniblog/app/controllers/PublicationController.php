@@ -127,7 +127,8 @@ class PublicationController extends BaseController
         $service->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
 
         $this->flash('succes', 'Publication supprimée.');
-        $this->app->redirect('/');
+        // retour sur la page du clic (fil, espace, tableau de bord)
+        $this->app->redirect($this->app->request()->referrer ?: '/');
     }
 
     public function formModifier(string $id): void
