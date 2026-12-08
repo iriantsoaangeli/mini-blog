@@ -8,6 +8,9 @@ const PAGES: Page[] = [
     { motif: /^\/publication\/\d+$/, libelle: (titre) => `Publication de ${titre}` },
     { motif: /^\/user\/\d+$/,        libelle: (titre) => titre },
     { motif: /^\/password\/forgot$/, libelle: () => 'Mot de passe oublié' },
+    { motif: /^\/profil$/,           libelle: () => 'Profil' },
+    { motif: /^\/admin$/,            libelle: () => 'Tableau de bord' },
+    { motif: /^\/admin\/corbeille$/, libelle: () => 'Corbeille' },
 ];
 
 // Lien « Accueil » : si on vient du fil, on garde ses filtres (?filtre=…&tri=…)
