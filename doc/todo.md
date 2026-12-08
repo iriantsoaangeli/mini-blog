@@ -232,4 +232,5 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 
 ## Tests a faire 
 - [ ] Ajouter 100 users 
+- [ ] Ajouter 100 posts 
 - [ ] tester le timeout avec un script python
