@@ -19,17 +19,12 @@ abstract class BaseController
         return (int) ($this->userConnecte()['role_id'] ?? 0) === 1;
     }
 
-    /**
-     * Vrai si le jeton CSRF envoyé par le formulaire est celui de la session.
-     * À appeler au début de chaque méthode qui reçoit un POST.
-     */
     protected function csrfValide(): bool
     {
         $recu = (string) ($this->app->request()->data['csrf'] ?? '');
         return hash_equals($_SESSION['csrf'] ?? '', $recu);
     }
 
-    /** Choix « Période » du filtre : valeur dans l'URL => libellé */
     protected const PERIODES = [
         'periode-1' => 'Dernières 24 h',
         'periode-7' => '7 derniers jours',
@@ -55,10 +50,21 @@ abstract class BaseController
         } elseif (preg_match('/^user-(\d+)$/', $filtre, $m)) {
             $userId = (int) $m[1];
         } else {
-            $filtre = '';   // valeur inconnue : pas de filtre
+            $filtre = '';   // inconnue pas de filtre
         }
+        // limite a 100 chars pour pas cook la base
+        $recherche = trim(mb_substr((string) ($query['q'] ?? ''), 0, 100));
+        $dans = ($query['dans'] ?? '') === 'user' ? 'user' : 'contenu';
+        $page = max(1, (int) ($query['page'] ?? 1));   // ?page=0 ou ?page=abc → 1
 
-        return ['filtre' => $filtre, 'jours' => $jours, 'userId' => $userId, 'tri' => $tri];
+        return ['filtre' => $filtre, 'jours' => $jours, 'userId' => $userId, 'tri' => $tri,
+                'q' => $recherche, 'dans' => $dans, 'page' => $page];
+    }
+
+    protected function paginer(int $total, int $pageDemandee, int $parPage): array
+    {
+        $pages = max(1, (int) ceil($total / $parPage));
+        return ['page' => min($pageDemandee, $pages), 'pages' => $pages];
     }
 
     /**
