@@ -5,6 +5,12 @@
  * @var array   $options
  * @var ?string $erreur
  * @var string  $ancienTexte
+ * @var string  $filtre
+ * @var string  $tri
+ * @var string  $q
+ * @var string  $dans
+ * @var array   $pagination
+ * @var array   $parametres
  */
 ?>
 <h1 class="page__titre">Share your thoughts</h1>
@@ -35,11 +41,27 @@
     </form>
 <?php endif ?>
 
+<form class="recherche" method="get" role="search">
+    <?php if ($filtre !== ''): ?><input type="hidden" name="filtre" value="<?php $this->e($filtre) ?>"><?php endif ?>
+    <input type="hidden" name="tri" value="<?php $this->e($tri) ?>">
+    <label class="visuellement-cache" for="q">Rechercher</label>
+    <input class="champ recherche__champ" type="search" id="q" name="q" value="<?php $this->e($q) ?>"
+        maxlength="100" placeholder="Rechercher…">
+    <label class="visuellement-cache" for="dans">Chercher dans</label>
+    <select class="pilule-select" id="dans" name="dans">
+        <option value="contenu" <?= $dans === 'contenu' ? 'selected' : '' ?>>contenu</option>
+        <option value="user" <?= $dans === 'user' ? 'selected' : '' ?>>utilisateur</option>
+    </select>
+    <button class="bouton" type="submit">Rechercher</button>
+</form>
+
 <?php $this->render('partials/filtres', [
     'options'  => $options,
     'filtre'   => $filtre,
     'tri'      => $tri,
     'ordreTri' => ['desc', 'asc'],
+    'q'        => $q,
+    'dans'     => $dans,
 ]) ?>
 
 <?php if ($posts): ?>
@@ -48,6 +70,7 @@
             <?php $this->render('partials/post', ['post' => $post]) ?>
         <?php endforeach ?>
     </ul>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres]) ?>
 <?php else: ?>
     <p class="vide">Aucune publication</p>
 <?php endif ?>
