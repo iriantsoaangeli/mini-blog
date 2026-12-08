@@ -119,7 +119,8 @@ class PublicationController extends BaseController
         // logique suppression
         $service = new PublicationService(
             new PublicationModel($this->app->db()),
-            new StatutPublicationModel($this->app->db())
+            new StatutPublicationModel($this->app->db()),
+            $this->app->db()
         );
         $service->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
 

@@ -70,7 +70,8 @@ class CommentController extends BaseController
     {
         return new CommentService(
             new StatutCommentModel($this->app->db()),
-            new CommentModel($this->app->db())
+            new CommentModel($this->app->db()),
+            $this->app->db()
         );
     }
 }
