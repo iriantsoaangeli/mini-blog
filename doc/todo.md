@@ -72,15 +72,15 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] « IT'S YOU !!! » à la place du nom sur ses propres publications
 - [x] « delete? » visible pour l'auteur ou l'admin
 - [x] Filtre : par date (période) ou par utilisateur + tri asc/desc
-- [ ] Zone de recherche : champ texte + choix « utilisateur » ou « contenu » ; lancée au clic (pas à chaque frappe) ; dans l'URL (`?q=...&dans=contenu`) ; combinable avec filtre, tri et pagination
-- [ ] Pagination :
-  - [ ] 10 publications par page (?) — `LIMIT/OFFSET` en SQL, jamais tout charger
-  - [ ] Numéro de page dans l'URL (`?page=2`), cumulé avec filtre et tri
-  - [ ] Liens « Précédent » / « Suivant » + numéros de page + « page X sur Y »
-  - [ ] « Précédent » désactivé sur la page 1, « Suivant » sur la dernière
-  - [ ] Nombre total compté avec les mêmes filtres que la liste (`PublicationModel.compter`)
-  - [ ] Page invalide (`?page=0`, `?page=abc`, page trop grande) → ramenée à une page valide
-  - [ ] Changer de filtre, de recherche ou de tri revient à la page 1
+- [x] Zone de recherche : champ texte + choix « utilisateur » ou « contenu » ; lancée au clic (pas à chaque frappe) ; dans l'URL (`?q=...&dans=contenu`) ; combinable avec filtre, tri et pagination
+- [x] Pagination :
+  - [x] 10 publications par page (?) — `LIMIT/OFFSET` en SQL, jamais tout charger
+  - [x] Numéro de page dans l'URL (`?page=2`), cumulé avec filtre et tri
+  - [x] Liens « Précédent » / « Suivant » + numéros de page + « page X sur Y »
+  - [x] « Précédent » désactivé sur la page 1, « Suivant » sur la dernière
+  - [x] Nombre total compté avec les mêmes filtres que la liste (`PublicationModel.compter`)
+  - [x] Page invalide (`?page=0`, `?page=abc`, page trop grande) → ramenée à une page valide
+  - [x] Changer de filtre, de recherche ou de tri revient à la page 1
 - [x] Message « Aucune publication » si liste vide
 - [ ] Filtre/recherche/tri/page dans l'URL (`?q=...&dans=user&du=...&au=...&tri=desc&page=2`)
 - [ ] Clic sur une carte → détail ; clic sur un auteur → son espace (admin) (?)
@@ -96,7 +96,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ### `userspace` — `/user/@id` (ou `/mon-espace` pour soi)
 - [x] Titre « {username}'s space »
-- [ ] Ses publications + filtre par date + tri asc/desc + pagination
+- [x] Ses publications + filtre par date + tri asc/desc + pagination
 - [x] « delete? » avec confirmation
 - [x] Accès : le propriétaire **ou l'admin** ; sinon 403
 - [ ] Historique d'activité du compte (visible admin) (?)
@@ -160,7 +160,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [ ] `PublicationModel`
   - [x] trouverParId, lister (sans filtre), listerParUser, creer, modifierStatut
   - [x] Renommer `modiferStatut` → `modifierStatut` (faute de frappe)
-  - [ ] lister : filtre date/user, recherche user ou contenu, tri, pagination, masquer `supprimé` et auteurs `suspendu`
+  - [x] lister : filtre date/user, recherche user ou contenu, tri, pagination, masquer `supprimé` et auteurs `suspendu`
   - [ ] compter, supprimerDefinitivement
 - [x] `StatutPublicationModel` : ajouter, listerParPublication
 - [x] `CommentModel` : trouverParId, listerParPublication, creer (avec `userId`), modifierStatut
