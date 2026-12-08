@@ -8,6 +8,7 @@ use app\utils\Format;
  * @var bool    $peutModifier
  * @var ?string $erreurCommentaire
  * @var string  $ancienCommentaire
+ * @var array   $historique  changements de statut (admin seulement)
  */
 ?>
 <a class="lien-discret detail__retour" href="/">← Retour</a>
@@ -91,3 +92,19 @@ use app\utils\Format;
         </div>
     </form>
 </section>
+
+<?php if ($historique): ?>
+    <section class="historique" aria-labelledby="titre-historique">
+        <h2 class="section__titre" id="titre-historique">Historique de la publication</h2>
+        <ul class="historique__liste">
+            <?php foreach ($historique as $ligne): ?>
+                <li>
+                    <time class="capitales"><?= Format::date($ligne['date_changement']) ?></time>
+                    était <strong><?php $this->e($ligne['ancien']) ?></strong>
+                    <?php if ($ligne['admin']): ?>— changé par <?php $this->e($ligne['admin']) ?>
+                    <?php else: ?>— par l'auteur<?php endif ?>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    </section>
+<?php endif ?>
