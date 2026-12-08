@@ -55,3 +55,52 @@ INSERT INTO comment (id, publication_id, user_id, content, date_commentaire, sta
 
 INSERT INTO comment_statut (comment_id, date_changement, ancien_status, admin_id) VALUES
     (4, '2025-01-04 10:00:00', 1, 1);
+
+-- ===========================================================================
+-- ===========================================================================
+--  DONNÉES DE VOLUME (tests de pagination)
+--  100 utilisateurs (ids 5 à 104) + 100 publications (ids 7 à 106)
+--  Tous les comptes : user001@miniblog.local ... user100@miniblog.local / user123
+-- ===========================================================================
+-- ===========================================================================
+
+-- ---------------------------------------------------------------------------
+-- 100 utilisateurs : role user, actifs (un sur dix suspendu)
+-- ---------------------------------------------------------------------------
+WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 100)
+INSERT INTO user (id, username, password, email, activite_id, role_id, date_creation, date_derniere_connexion)
+SELECT
+    4 + i,
+    printf('user%03d', i),
+    '$2y$10$5JQchqn3WJ2STzfyCtod8.CndgrmtorikFzl4D2mC6Qrsmq/DSO5K',   -- user123
+    printf('user%03d@miniblog.local', i),
+    CASE WHEN i % 10 = 0 THEN 2 ELSE 1 END,
+    2,
+    datetime('2025-04-01 08:00:00', '+' || (i * 2) || ' days'),
+    CASE WHEN i % 4 = 0 THEN NULL ELSE datetime('now', '-' || (i * 3) || ' hours') END
+FROM n;
+
+-- Comptes suspendus (user010, user020, ...) : historique, suspendus par l'admin
+WITH RECURSIVE n(i) AS (SELECT 10 UNION ALL SELECT i + 10 FROM n WHERE i < 100)
+INSERT INTO user_activite (date_changement, user_id, ancien_activite, admin_id)
+SELECT '2026-11-25 10:00:00', 4 + i, 1, 1 FROM n;
+
+-- ---------------------------------------------------------------------------
+-- 100 publications : une par nouvel utilisateur, dates étalées sur 100 jours
+-- ---------------------------------------------------------------------------
+WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 100)
+INSERT INTO publication (id, user_id, texte, date_publication, status_id)
+SELECT
+    6 + i,
+    4 + i,
+    printf('Publication de test n°%d : %s', i,
+        CASE i % 5
+            WHEN 0 THEN 'petit retour sur ma journée.'
+            WHEN 1 THEN 'quelqu''un a une bonne recette de romazava ?'
+            WHEN 2 THEN 'le miniblog avance bien, la pagination arrive.'
+            WHEN 3 THEN 'il pleut encore à Tana aujourd''hui.'
+            ELSE        'je teste juste si ça s''affiche correctement.'
+        END),
+    datetime('2026-08-01 08:00:00', '+' || i || ' days', '+' || (i % 12) || ' hours'),
+    1
+FROM n;
