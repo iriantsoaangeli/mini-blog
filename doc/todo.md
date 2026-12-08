@@ -228,7 +228,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 
 ## Changement
 - [ ] refaire le design qui est moche 
-- [ ] Ajouter pagination sur la liste des users dans le dashboard (ajax)
+- [ ] Ajouter pagination sur la liste des users dans le dashboard 
 
 ## Tests a faire 
 - [x] Ajouter 100 users 
