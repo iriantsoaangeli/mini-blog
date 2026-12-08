@@ -85,4 +85,88 @@ class UserController extends BaseController
         // retour sur la page du clic : espace ou tableau de bord
         $this->app->redirect($this->app->request()->referrer ?: '/user/' . $id);
     }
+
+    public function profil(): void
+    {
+        $this->afficherProfil();
+    }
+
+    public function changerMotDePasse(): void
+    {
+        if (!$this->csrfValide()) {
+            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            return;
+        }
+        $data = $this->app->request()->data;
+        $ancien = (string) ($data['ancien'] ?? '');
+        $nouveau = (string) ($data['nouveau'] ?? '');
+        $confirmation = (string) ($data['confirmation'] ?? '');
+
+        $users = new UserModel($this->app->db());
+        $moi = $users->trouverParId((int) $this->userConnecte()['id']);
+
+        $erreurs = [];
+        if (!password_verify($ancien, $moi['password'])) {
+            $erreurs['ancien'] = "L'ancien mot de passe est incorrect.";
+        }
+        if (mb_strlen($nouveau) < 8) {
+            $erreurs['nouveau'] = 'Le mot de passe doit faire au moins 8 caractères.';
+        }
+        if ($confirmation !== $nouveau) {
+            $erreurs['confirmation'] = 'Les deux mots de passe ne sont pas identiques.';
+        }
+        if ($erreurs) {
+            $this->afficherProfil($erreurs);
+            return;
+        }
+
+        $users->modifierMotDePasse((int) $moi['id'], password_hash($nouveau, PASSWORD_BCRYPT));
+        session_regenerate_id(true);
+        $this->flash('succes', 'Mot de passe modifié.');
+        $this->app->redirect('/profil');
+    }
+
+    public function changerEmail(): void
+    {
+        if (!$this->csrfValide()) {
+            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            return;
+        }
+        $data = $this->app->request()->data;
+        $email = trim((string) ($data['email'] ?? ''));
+        $mdp = (string) ($data['password'] ?? '');
+
+        $users = new UserModel($this->app->db());
+        $moi = $users->trouverParId((int) $this->userConnecte()['id']);
+
+        $erreurs = [];
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs['email'] = "L'adresse email n'est pas valide.";
+        } elseif (($autre = $users->trouverParEmail($email)) !== null && (int) $autre['id'] !== (int) $moi['id']) {
+            $erreurs['email'] = 'Cette adresse email est déjà utilisée.';
+        }
+        if (!password_verify($mdp, $moi['password'])) {
+            $erreurs['password'] = 'Mot de passe incorrect.';
+        }
+        if ($erreurs) {
+            $this->afficherProfil($erreurs, ['email' => $email]);
+            return;
+        }
+
+        $users->modifierEmail((int) $moi['id'], $email);
+        $_SESSION['user']['email'] = $email;
+        $this->flash('succes', 'Adresse email modifiée.');
+        $this->app->redirect('/profil');
+    }
+
+    /** Le rôle n'est jamais lu dans un formulaire : aucun champ ne permet de le changer */
+    private function afficherProfil(array $erreurs = [], array $valeurs = []): void
+    {
+        $moi = $this->userConnecte();
+        $this->afficher('profil', [
+            'moi' => $moi,
+            'erreurs' => $erreurs,
+            'valeurs' => $valeurs + ['email' => $moi['email']],
+        ], 'Profil', ['auth', 'profil']);
+    }
 }
