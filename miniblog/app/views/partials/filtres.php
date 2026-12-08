@@ -4,9 +4,15 @@
  * @var string $filtre
  * @var string $tri       
  * @var array  $ordreTri
+ * @var string $q         recherche en cours (gardée quand on change de filtre)
+ * @var string $dans
  */
 ?>
 <form class="filtres" method="get" data-auto-submit>
+    <?php if (($q ?? '') !== ''): ?>
+        <input type="hidden" name="q" value="<?php $this->e($q) ?>">
+        <input type="hidden" name="dans" value="<?php $this->e($dans ?? 'contenu') ?>">
+    <?php endif ?>
     <label class="filtres__libelle" for="filtre">Filtre :</label>
     <select class="pilule-select" id="filtre" name="filtre">
         <option value="">Choisir…</option>
