@@ -28,7 +28,10 @@ class UserController extends BaseController {
         if ($f['userId'] !== null) {
             $f['filtre'] = '';
         }
-        $posts = (new PublicationModel($this->app->db()))->listerParUser((int) $proprietaire['id'], $f['jours'], $f['tri']);
+        $publications = new PublicationModel($this->app->db());
+        $total = $publications->compterParUser((int) $proprietaire['id'], $f['jours']);
+        $pagination = $this->paginer($total, $f['page'], PublicationModel::PAR_PAGE);
+        $posts = $publications->listerParUser((int) $proprietaire['id'], $f['jours'], $f['tri'], $pagination['page']);
 
         $this->afficher('espace', [
             'proprietaire' => $proprietaire,
@@ -39,6 +42,8 @@ class UserController extends BaseController {
             'filtre' => $f['filtre'],
             'tri'    => $f['tri'],
             'estAdmin' => $this->estAdmin(),   // boutons Suspendre / Réactiver (§9.4)
+            'pagination' => $pagination,
+            'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri']]),
         ], "Espace de {$proprietaire['username']}", ['espace']); // pas de script propre
     }
 }
