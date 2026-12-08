@@ -47,7 +47,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Fil d'Ariane (`modules/fil-ariane.ts`, chargé par `global.ts`) : « Accueil › page », lien Accueil qui garde les filtres du fil ; une page en plus = une ligne dans `PAGES`
 
 ### Transversal (toutes les pages)
-- [ ] `AuthMiddleware` (connecté) et `AdminMiddleware` (admin) ; droits vérifiés côté serveur, rôle lu en session/base
+- [x] `AuthMiddleware` (connecté) et `AdminMiddleware` (admin) ; droits vérifiés côté serveur, rôle lu en session/base
 - [x] Jeton CSRF sur tous les formulaires POST + bouton désactivé à l'envoi
 - [x] Validation serveur, erreur précise sous chaque champ, saisie conservée après erreur
 - [x] Confirmation avant toute suppression
@@ -132,7 +132,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Jeton CSRF + bouton désactivé à l'envoi
 
 ### Autres écrans
-- [ ] Profil et paramètres `/profil` : username, email, changement de mot de passe (ancien exigé), changement d'e-mail (mot de passe exigé), rôle non modifiable
+- [x] Profil et paramètres `/profil` : username, email, changement de mot de passe (ancien exigé), changement d'e-mail (mot de passe exigé), rôle non modifiable
 - [ ] Tableau de bord admin `/admin` :
   - [ ] KPI : nombre de users · users connectés dans les dernières 24 h · users suspendus (avec la date du calcul)
   - [ ] Alerte visible si tous les users sont suspendus

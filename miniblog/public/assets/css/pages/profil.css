@@ -1,0 +1,27 @@
+/* Infos du compte : libellé à gauche, valeur à droite */
+.profil__infos {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--espace-xs) var(--espace-m);
+    margin: 0 0 var(--espace-l);
+}
+
+.profil__infos dt {
+    color: var(--couleur-secondaire);
+}
+
+.profil__infos dd {
+    margin: 0;
+}
+
+/* Un bloc par formulaire */
+.profil__bloc + .profil__bloc {
+    margin-top: var(--espace-xl);
+}
+
+/* Annuler + Enregistrer alignés à droite */
+.profil__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--espace-s);
+}
