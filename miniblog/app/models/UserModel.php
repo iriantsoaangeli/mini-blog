@@ -53,6 +53,42 @@ class UserModel
         $this->db->runQuery('UPDATE user SET email = ? WHERE id = ?', [$email, $id]);
     }
 
+    /* Tableau de bord : role_id = 2 partout, KPI et liste comptent les mêmes users */
+    public function compter(): int
+    {
+        return (int) $this->db->runQuery('SELECT COUNT(*) FROM user WHERE role_id = 2')->fetchColumn();
+    }
+
+    public function compterParActivite(int $activiteId): int
+    {
+        return (int) $this->db->runQuery(
+            'SELECT COUNT(*) FROM user WHERE role_id = 2 AND activite_id = ?',
+            [$activiteId]
+        )->fetchColumn();
+    }
+
+    public function compterConnectesDepuis(int $heures): int
+    {
+        return (int) $this->db->runQuery(
+            "SELECT COUNT(*) FROM user WHERE role_id = 2 AND date_derniere_connexion >= datetime('now', ?)",
+            ["-{$heures} hours"]
+        )->fetchColumn();
+    }
+
+    public function listerPourAdmin(): array
+    {
+        return $this->db->runQuery(
+            'SELECT u.id, u.username, u.email, u.date_creation, u.activite_id, a.libelle AS activite,
+                    COUNT(p.id) AS nb_publications
+             FROM user u
+             JOIN activite a ON a.id = u.activite_id
+             LEFT JOIN publication p ON p.user_id = u.id AND p.status_id = 1
+             WHERE u.role_id = 2
+             GROUP BY u.id
+             ORDER BY u.username'
+        )->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
     public function majDerniereConnexion(int $id): void
     {
         $this->db->runQuery("UPDATE user SET date_derniere_connexion = datetime('now') WHERE id = ?", [$id]);
