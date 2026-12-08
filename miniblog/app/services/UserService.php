@@ -33,6 +33,11 @@ class UserService
         return $this->userModel->getAllUsers();
     }
 
+    public function getUsersPage(int $numeroPage): array
+    {
+        return $this->userModel->getByPage($numeroPage);
+    }
+
    public function historiqueActivite(int $userId): array
     {
         return $this->activiteModel->listerParUser($userId);
