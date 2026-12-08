@@ -2,10 +2,13 @@
 
 namespace app\controllers;
 use app\models\PublicationModel;
+use app\models\UserActiviteModel;
 use app\models\UserModel;
 
-class UserController extends BaseController {
-    public function espace(string $id): void {
+class UserController extends BaseController
+{
+    public function espace(string $id): void
+    {
         $user = $this->userConnecte();
         if ($user === null) {
             $this->app->redirect('/login');
@@ -23,7 +26,6 @@ class UserController extends BaseController {
             return;
         }
 
-        // Sur l'espace, seul le filtre « Période » a du sens (on est déjà chez un user)
         $f = $this->lireFiltres();
         if ($f['userId'] !== null) {
             $f['filtre'] = '';
@@ -36,14 +38,51 @@ class UserController extends BaseController {
         $this->afficher('espace', [
             'proprietaire' => $proprietaire,
             'posts' => $posts,
-            'options'     => [
+            'options' => [
                 'Période' => self::PERIODES,
             ],
             'filtre' => $f['filtre'],
-            'tri'    => $f['tri'],
-            'estAdmin' => $this->estAdmin(),   // boutons Suspendre / Réactiver (§9.4)
+            'tri' => $f['tri'],
+            'estAdmin' => $this->estAdmin(),
+            'historique' => $this->estAdmin()
+                ? (new UserActiviteModel($this->app->db()))->listerParUser((int) $proprietaire['id'])
+                : [],
             'pagination' => $pagination,
             'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri']]),
         ], "Espace de {$proprietaire['username']}", ['espace']); // pas de script propre
+    }
+
+    public function suspendre(string $id): void
+    {
+        $this->changerActivite((int) $id, 2, 'Compte suspendu.');
+    }
+
+    public function reactiver(string $id): void
+    {
+        $this->changerActivite((int) $id, 1, 'Compte réactivé.');
+    }
+
+    private function changerActivite(int $id, int $activite, string $message): void
+    {
+        // AdminMiddleware a déjà filtré : ce test est une double sécurité
+        if (!$this->csrfValide() || !$this->estAdmin()) {
+            $this->afficherErreur(403, 'Action refusée.');
+            return;
+        }
+        $admin = $this->userConnecte();
+        if ($id === (int) $admin['id']) {
+            $this->afficherErreur(403, 'Tu ne peux pas suspendre ton propre compte.');
+            return;
+        }
+        $users = new UserModel($this->app->db());
+        if ($users->trouverParId($id) === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        $users->modifierActivite($id, $activite, (int) $admin['id']);
+        $this->flash('succes', $message);
+        // retour sur la page du clic : espace ou tableau de bord
+        $this->app->redirect($this->app->request()->referrer ?: '/user/' . $id);
     }
 }
