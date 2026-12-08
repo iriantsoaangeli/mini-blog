@@ -6,6 +6,7 @@ use app\controllers\PublicationController;
 use app\controllers\UserController;
 use app\middlewares\AdminMiddleware;
 use app\middlewares\AuthMiddleware;
+use app\models\LoginTentativeModel;
 use app\models\UserModel;
 use app\services\AuthService;
 use flight\Engine;
@@ -20,7 +21,7 @@ $publication = new PublicationController($app);
 $comment = new CommentController($app);
 $user = new UserController($app);
 $users = new UserModel($app->db());
-$auth = new AuthController($app, $users, new AuthService($users));
+$auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db())));
 
 $connecte = new AuthMiddleware($app);
 $admin = new AdminMiddleware($app);
