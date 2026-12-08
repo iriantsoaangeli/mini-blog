@@ -169,7 +169,6 @@ class PublicationController extends BaseController
             $this->app->notFound();
             return null;
         }
-        // l'auteur seulement : l'admin supprime, il ne réécrit pas le texte des autres
         if ((int) $post['user_id'] !== (int) $user['id']) {
             $this->afficherErreur(403, 'Vous ne pouvez modifier que vos publications.');
             return null;
@@ -183,7 +182,7 @@ class PublicationController extends BaseController
             'post' => $post,
             'erreur' => $erreur,
             'texte' => $texte,
-        ], 'Modifier', ['accueil'], ['accueil']);   // réutilise .partage + hauteur auto du textarea
+        ], 'Modifier', ['accueil'], ['accueil']);
     }
 
     private function afficherAccueil(?string $erreur = null, string $ancienTexte = ''): void

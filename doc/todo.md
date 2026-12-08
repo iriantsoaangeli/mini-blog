@@ -110,12 +110,12 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Champs : email (`type="email"`), mot de passe (`type="password"`)
 - [x] Bouton « Se connecter » + lien vers l'inscription + lien « Mot de passe oublié ? »
 - [x] Vérification serveur : `trouverParEmail` + `password_verify`
-- [ ] Refus si le compte est `suspendu`
+- [x] Refus si le compte est `suspendu`
 - [x] Message générique « Email ou mot de passe incorrect » (jamais « email inconnu »)
 - [x] Email conservé dans le champ après une erreur (pas le mot de passe)
-- [ ] Tentative ratée : incrémenter `nb_tentatives` du couple (email, IP) ; remise à zéro si la première tentative date de plus d'1 minute
-- [ ] Plus de 5 tentatives en 1 minute → `bloque_jusqua` = maintenant + 15 minutes ; tant que bloqué, connexion refusée avec « Trop de tentatives, réessayez dans 15 minutes »
-- [ ] Succès : supprimer la ligne du couple (email, IP) et mettre à jour `date_derniere_connexion`
+- [x] Tentative ratée : incrémenter `nb_tentatives` du couple (email, IP) ; remise à zéro si la première tentative date de plus d'1 minute
+- [x] Plus de 5 tentatives en 1 minute → `bloque_jusqua` = maintenant + 15 minutes ; tant que bloqué, connexion refusée avec « Trop de tentatives, réessayez dans 15 minutes »
+- [x] Succès : supprimer la ligne du couple (email, IP) et mettre à jour `date_derniere_connexion`
 - [x] Succès : `session_regenerate_id`, user en session, redirection vers `/` + message « Connecté »
 - [x] Déjà connecté → redirection vers `/`
 - [x] Jeton CSRF + bouton désactivé à l'envoi
@@ -153,7 +153,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [ ] `UserModel`
   - [x] trouverParId, trouverParEmail, creer (`roleId` = 2 par défaut), modifierActivite
   - [ ] lister (paginé, suspendus compris), majDerniereConnexion, compter, compterConnectesDepuis(24 h), compterParActivite
-- [ ] `LoginTentativeModel` : trouver(email, ip), enregistrerEchec, bloquer, supprimer
+- [x] `LoginTentativeModel` : trouver(email, ip), enregistrerEchec, bloquer, supprimer
 - [ ] `UserActiviteModel`
   - [x] ajouter, listerParUser
   - [ ] `ajouter` : remplir `admin_id` (quel admin a suspendu / réactivé)
@@ -179,7 +179,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 
 ## 4. Couche Service (`app/services/`)
 
-- [ ] `AuthService` : register, login (refusé si compte suspendu), logout, limite de tentatives (5 / minute par couple email-IP)
+- [x] `AuthService` : register, login (refusé si compte suspendu), logout, limite de tentatives (5 / minute par couple email-IP)
 - [ ] `UserService` : creerUser, changerActivite (+ historique), historiqueActivite, suspendreUser / reactiverUser (réservé admin, + historique), changerMotDePasse (ancien exigé)
 - [ ] `DashboardService` : kpi(), alerteTousSuspendus()
 - [ ] `PublicationService` : publier, changerStatut (+ historique), historiqueStatut, supprimer, restaurer, supprimerDefinitivement
