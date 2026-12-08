@@ -83,7 +83,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
   - [x] Changer de filtre, de recherche ou de tri revient à la page 1
 - [x] Message « Aucune publication » si liste vide
 - [ ] Filtre/recherche/tri/page dans l'URL (`?q=...&dans=user&du=...&au=...&tri=desc&page=2`)
-- [ ] Clic sur une carte → détail ; clic sur un auteur → son espace (admin) (?)
+- [x] Clic sur une carte → détail ; clic sur un auteur → son espace (admin) (?)
 
 ### `detailPost` — `/publication/@id`
 - [x] Auteur, texte, date

@@ -8,14 +8,19 @@ use app\utils\Format;
  */
 $afficherAuteur = $afficherAuteur ?? true;
 $estMoi = $userConnecte && (int) $userConnecte['id'] === (int) $post['user_id'];
-$peutSupprimer = $estMoi || ($userConnecte && (int) $userConnecte['role_id'] === 1);
+$estAdmin = $userConnecte && (int) $userConnecte['role_id'] === 1;
+$peutSupprimer = $estMoi || $estAdmin;
+// espace : propriétaire ou admin seulement ; les autres → filtre du fil sur cet auteur
+$lienAuteur = $estMoi || $estAdmin
+    ? '/user/' . (int) $post['user_id']
+    : '/?filtre=user-' . (int) $post['user_id'];
 $peutModifier = $estMoi;   // l'admin ne modifie pas le texte des autres
 ?>
 <li class="post">
     <?php if ($afficherAuteur): ?>
         <a class="post__auteur capitales<?= $estMoi ? ' post__auteur--moi' : '' ?>"
-            href="/?filtre=user-<?= (int) $post['user_id'] ?>"
-            title="Voir les publications de <?php $this->e($post['username']) ?>">
+            href="<?= $lienAuteur ?>"
+            title="<?= $estMoi || $estAdmin ? 'Voir l\'espace de ' : 'Voir les publications de ' ?><?php $this->e($post['username']) ?>">
             <?php if ($estMoi): ?>IT's YOU !!!<?php else: ?><?php $this->e($post['username']) ?><?php endif ?>
         </a>
     <?php endif ?>
