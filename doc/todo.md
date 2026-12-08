@@ -41,9 +41,9 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] `PRAGMA foreign_keys = ON` à la connexion (`services.php`)
 - [x] Charger `schema.sql` + `seed.sql` dans `db/miniblog.sqlite`
 - [x] `PdoWrapper` (déprécié depuis Flight 3.18) → `SimplePdo` dans `services.php` et les modèles
-- [ ] Config session (cookie `httponly`, durée de vie, `session_regenerate_id` au login) ; secrets hors du code (`config.php` non versionné)
-- [ ] Supprimer `ApiExampleController`, la route `/hello-world` et `welcome.php`
-- [ ] Layout commun : header « miniblog » + menu selon le rôle (invité : Login, Sign up · user : Accueil, Mon espace, Profil, Logout · admin : + Tableau de bord, Corbeille)
+- [x] Config session (cookie `httponly`, durée de vie, `session_regenerate_id` au login) ; secrets hors du code (`config.php` non versionné)
+- [x] Supprimer `ApiExampleController`, la route `/hello-world` et `welcome.php`
+- [x] Layout commun : header « miniblog » + menu selon le rôle (invité : Login, Sign up · user : Accueil, Mon espace, Profil, Logout · admin : + Tableau de bord, Corbeille)
 - [x] Fil d'Ariane (`modules/fil-ariane.ts`, chargé par `global.ts`) : « Accueil › page », lien Accueil qui garde les filtres du fil ; une page en plus = une ligne dans `PAGES`
 
 ### Transversal (toutes les pages)
@@ -52,7 +52,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Validation serveur, erreur précise sous chaque champ, saisie conservée après erreur
 - [x] Confirmation avant toute suppression
 - [x] Messages flash succès / erreur (affichés une fois, fermables), icône + texte
-- [ ] Tracy désactivé hors dev : jamais d'erreur technique brute
+- [x] Tracy désactivé hors dev : jamais d'erreur technique brute
 
 ### Corrections du schéma (schema.png)
 - [x] `user.password` : `varchar(50)` → `varchar(255)` (hash bcrypt = 60 caractères)
@@ -87,9 +87,9 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ### `detailPost` — `/publication/@id`
 - [x] Auteur, texte, date
-- [ ] Commentaires `publié` d'auteurs `actif` (auteur + contenu + date)
-- [ ] Formulaire d'ajout de commentaire (connecté seulement)
-- [ ] « delete? » sur un commentaire pour son auteur ou l'admin
+- [x] Commentaires `publié` d'auteurs `actif` (auteur + contenu + date)
+- [x] Formulaire d'ajout de commentaire (connecté seulement)
+- [x] « delete? » sur un commentaire pour son auteur ou l'admin
 - [x] Retour vers la liste (en gardant les filtres) → lien « Accueil » du fil d'Ariane
 - [x] 404 si id inexistant, publication supprimée ou auteur suspendu ; l'admin la voit quand même (avec la mention « supprimée » ou « auteur suspendu »)
 - [x] Une seule requête avec jointures (pas de N+1)
@@ -133,14 +133,14 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ### Autres écrans
 - [x] Profil et paramètres `/profil` : username, email, changement de mot de passe (ancien exigé), changement d'e-mail (mot de passe exigé), rôle non modifiable
-- [ ] Tableau de bord admin `/admin` :
-  - [ ] KPI : nombre de users · users connectés dans les dernières 24 h · users suspendus (avec la date du calcul)
-  - [ ] Alerte visible si tous les users sont suspendus
-  - [ ] Liste des users, suspendus compris (username, email, date, statut, nb publications, lien vers son espace) + bouton « Suspendre » ou « Réactiver »
-  - [ ] Liste des publications (auteur, extrait, date, statut, supprimer)
-  - [ ] Filtre par période
+- [x] Tableau de bord admin `/admin` :
+  - [x] KPI : nombre de users · users connectés dans les dernières 24 h · users suspendus (avec la date du calcul)
+  - [x] Alerte visible si tous les users sont suspendus
+  - [x] Liste des users, suspendus compris (username, email, date, statut, nb publications, lien vers son espace) + bouton « Suspendre » ou « Réactiver »
+  - [x] Liste des publications (auteur, extrait, date, statut, supprimer)
+  - [x] Filtre par période
 - [x] Mot de passe oublié `/password/forgot` : page « To be continued » + lien retour vers la connexion
-- [ ] Corbeille `/admin/corbeille` : publications supprimées, restaurer ou supprimer définitivement
+- [x] Corbeille `/admin/corbeille` : publications supprimées, restaurer ou supprimer définitivement
 - [x] Page 404 (et 403)
 
 ---
@@ -157,11 +157,11 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] `UserActiviteModel`
   - [x] ajouter, listerParUser
   - [x] `ajouter` : remplir `admin_id` (quel admin a suspendu / réactivé)
-- [ ] `PublicationModel`
+- [x] `PublicationModel`
   - [x] trouverParId, lister (sans filtre), listerParUser, creer, modifierStatut
   - [x] Renommer `modiferStatut` → `modifierStatut` (faute de frappe)
   - [x] lister : filtre date/user, recherche user ou contenu, tri, pagination, masquer `supprimé` et auteurs `suspendu`
-  - [ ] compter, supprimerDefinitivement
+  - [x] compter, supprimerDefinitivement
 - [x] `StatutPublicationModel` : ajouter, listerParPublication
 - [x] `CommentModel` : trouverParId, listerParPublication, creer (avec `userId`), modifierStatut
   - [x] listerParPublication : jointure auteur + masquer `supprimé` et auteurs `suspendu`
@@ -181,7 +181,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 
 - [x] `AuthService` : register, login (refusé si compte suspendu), logout, limite de tentatives (5 / minute par couple email-IP)
 - [ ] `UserService` : creerUser, changerActivite (+ historique), historiqueActivite, suspendreUser / reactiverUser (réservé admin, + historique), changerMotDePasse (ancien exigé)
-- [ ] `DashboardService` : kpi(), alerteTousSuspendus()
+- [x] `DashboardService` : kpi(), alerteTousSuspendus()
 - [ ] `PublicationService` : publier, changerStatut (+ historique), historiqueStatut, supprimer, restaurer, supprimerDefinitivement
 - [x] `CommentService` : commenter, changerStatut (+ historique), historiqueStatut
 - [x] Publications et commentaires d'un user suspendu : masqués par filtre SQL sur `user.activite_id` (aucune donnée modifiée, tout revient à la réactivation)
@@ -191,8 +191,8 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 ## 5. Exigences du sujet non remplies
 
 ### Encore à trancher
-- [ ] Besoin 8 — Graphiques. Options : a) publications par jour · b) justifier
-- [ ] Besoin 8 — Raccourcis vers les actions. Options : a) liens vers corbeille / espace d'un user · b) suffisant tel quel
+- [x] Besoin 8 — Graphiques. Options : a) publications par jour · b) justifier
+- [x] Besoin 8 — Raccourcis vers les actions. Options : a) liens vers corbeille / espace d'un user · b) suffisant tel quel
 - [ ] Besoin 9 — Langue (choisir la langue d'affichage du site, ex. FR/EN). Options : a) FR/EN en base · b) justifier
 
 ### À justifier dans le rapport

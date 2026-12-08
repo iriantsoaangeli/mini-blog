@@ -1,0 +1,107 @@
+/* KPI : 3 cartes côte à côte */
+.kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--espace-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kpi__carte {
+    display: grid;
+    gap: var(--espace-xs);
+    padding: var(--espace-m);
+    border: 1px solid var(--couleur-filet);
+    border-radius: var(--rayon);
+}
+
+.kpi__valeur {
+    font-family: var(--police-titre);
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.kpi__source {
+    margin-top: var(--espace-s);
+    color: var(--couleur-secondaire);
+}
+
+.admin__section {
+    margin-top: var(--espace-xl);
+}
+
+/* Graphique en barres, sans librairie : nombre au-dessus, date en dessous */
+.barres {
+    display: flex;
+    gap: var(--espace-s);
+    height: 10rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.barres__jour {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-xs);
+}
+
+/* La zone prend la hauteur restante : une barre à 100 % ne déborde jamais */
+.barres__zone {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.barres__barre {
+    width: 100%;
+    min-height: 2px;
+    background: var(--couleur-accent);
+}
+
+.barres__nb,
+.barres__date {
+    color: var(--couleur-secondaire);
+}
+
+/* Tableaux users / publications / corbeille */
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableau th,
+.tableau td {
+    padding: var(--espace-xs) var(--espace-s);
+    border-bottom: 1px solid var(--couleur-filet);
+    text-align: left;
+}
+
+.tableau th {
+    font-size: var(--taille-petite);
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--couleur-secondaire);
+}
+
+/* Restaurer + Supprimer définitivement sur la même ligne */
+.corbeille__actions {
+    display: flex;
+    gap: var(--espace-m);
+}
+
+.raccourcis {
+    margin-top: var(--espace-xl);
+}
+
+/* Petits écrans : le tableau défile au lieu de déborder */
+@media (max-width: 760px) {
+    .tableau {
+        display: block;
+        overflow-x: auto;
+    }
+}
