@@ -51,7 +51,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [x] Jeton CSRF sur tous les formulaires POST + bouton désactivé à l'envoi
 - [x] Validation serveur, erreur précise sous chaque champ, saisie conservée après erreur
 - [x] Confirmation avant toute suppression
-- [ ] Messages flash succès / erreur (affichés une fois, fermables), icône + texte
+- [x] Messages flash succès / erreur (affichés une fois, fermables), icône + texte
 - [ ] Tracy désactivé hors dev : jamais d'erreur technique brute
 
 ### Corrections du schéma (schema.png)
@@ -91,7 +91,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [ ] Formulaire d'ajout de commentaire (connecté seulement)
 - [ ] « delete? » sur un commentaire pour son auteur ou l'admin
 - [x] Retour vers la liste (en gardant les filtres) → lien « Accueil » du fil d'Ariane
-- [ ] 404 si id inexistant, publication supprimée ou auteur suspendu ; l'admin la voit quand même (avec la mention « supprimée » ou « auteur suspendu »)
+- [x] 404 si id inexistant, publication supprimée ou auteur suspendu ; l'admin la voit quand même (avec la mention « supprimée » ou « auteur suspendu »)
 - [x] Une seule requête avec jointures (pas de N+1)
 
 ### `userspace` — `/user/@id` (ou `/mon-espace` pour soi)
@@ -116,7 +116,7 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 - [ ] Tentative ratée : incrémenter `nb_tentatives` du couple (email, IP) ; remise à zéro si la première tentative date de plus d'1 minute
 - [ ] Plus de 5 tentatives en 1 minute → `bloque_jusqua` = maintenant + 15 minutes ; tant que bloqué, connexion refusée avec « Trop de tentatives, réessayez dans 15 minutes »
 - [ ] Succès : supprimer la ligne du couple (email, IP) et mettre à jour `date_derniere_connexion`
-- [ ] Succès : `session_regenerate_id`, user en session, redirection vers `/` + message « Connecté »
+- [x] Succès : `session_regenerate_id`, user en session, redirection vers `/` + message « Connecté »
 - [x] Déjà connecté → redirection vers `/`
 - [x] Jeton CSRF + bouton désactivé à l'envoi
 

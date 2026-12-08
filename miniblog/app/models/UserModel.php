@@ -45,10 +45,8 @@ class UserModel
 
     public function modifierActivite(int $userId, int $activiteId, $adminId): void
     {
-        // On lit l'ancienne activité AVANT de la modifier, pour l'historique
         $ancienne = $this->getActiviteId($userId);
         $this->db->runQuery('UPDATE user SET activite_id = ? WHERE id = ?', [$activiteId, $userId]);
-        // date_changement : valeur par défaut du schéma (datetime('now'))
         $this->db->runQuery(
             'INSERT INTO user_activite (user_id, ancien_activite, admin_id) VALUES (?, ?, ?)',
             [$userId, $ancienne, $adminId]
