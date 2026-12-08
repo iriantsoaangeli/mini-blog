@@ -4,16 +4,19 @@ namespace app\services;
 
 use app\models\PublicationModel;
 use app\models\StatutPublicationModel;
+use flight\database\SimplePdo;
 
 class PublicationService
 {
     private PublicationModel $publicationModel;
     private StatutPublicationModel $statutPublicationModel;
+    private SimplePdo $db;
 
-    public function __construct(PublicationModel $publicationModel, StatutPublicationModel $statutPublicationModel)
+    public function __construct(PublicationModel $publicationModel, StatutPublicationModel $statutPublicationModel, SimplePdo $db)
     {
         $this->publicationModel = $publicationModel;
         $this->statutPublicationModel = $statutPublicationModel;
+        $this->db = $db;
     }
 
     public function publier(int $userId, string $texte): array
@@ -23,13 +26,14 @@ class PublicationService
 
     public function changerStatut(int $publicationId, int $nouveauStatutId, ?int $adminId): void
     {
-        $publication = $this->publicationModel->trouverParId($publicationId);
-        if ($publication === null) {
-            return;
-        }
-
-        $this->statutPublicationModel->ajouter($publicationId, (int) $publication['status_id'], $adminId);
-        $this->publicationModel->modifierStatut($publicationId, $nouveauStatutId);
+        $this->db->transaction(function () use ($publicationId, $nouveauStatutId, $adminId) {
+            $publication = $this->publicationModel->trouverParId($publicationId);
+            if ($publication === null || (int) $publication['status_id'] === $nouveauStatutId) {
+                return;
+            }
+            $this->statutPublicationModel->ajouter($publicationId, (int) $publication['status_id'], $adminId);
+            $this->publicationModel->modifierStatut($publicationId, $nouveauStatutId);
+        });
     }
 
     public function historiqueStatut(int $publicationId): array
