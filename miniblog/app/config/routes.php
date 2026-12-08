@@ -2,6 +2,7 @@
 
 use app\controllers\AuthController;
 use app\controllers\CommentController;
+use app\controllers\DashboardController;
 use app\controllers\PublicationController;
 use app\controllers\UserController;
 use app\middlewares\AdminMiddleware;
@@ -20,6 +21,7 @@ use Tracy\Debugger;
 $publication = new PublicationController($app);
 $comment = new CommentController($app);
 $user = new UserController($app);
+$dashboard = new DashboardController($app);
 $users = new UserModel($app->db());
 $auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db())));
 
@@ -45,9 +47,14 @@ $router->group('', function (Router $router) use ($publication, $user, $comment)
     $router->post('/profil/email', [$user, 'changerEmail']);
 }, [$connecte]);
 
-$router->group('', function (Router $router) use ($user) {
+$router->group('', function (Router $router) use ($user, $dashboard) {
     $router->post('/user/@id:[0-9]+/suspendre', [$user, 'suspendre']);
     $router->post('/user/@id:[0-9]+/reactiver', [$user, 'reactiver']);
+
+    $router->get('/admin', [$dashboard, 'index']);
+    $router->get('/admin/corbeille', [$dashboard, 'corbeille']);
+    $router->post('/admin/corbeille/@id:[0-9]+/restaurer', [$dashboard, 'restaurer']);
+    $router->post('/admin/corbeille/@id:[0-9]+/supprimer', [$dashboard, 'supprimerDefinitivement']);
 }, [$admin]);
 
 $router->get('/login', [$auth, 'formLogin']);
