@@ -19,6 +19,11 @@ abstract class BaseController
         return (int) ($this->userConnecte()['role_id'] ?? 0) === 1;
     }
 
+    protected function flash(string $type, string $texte): void
+    {
+        $_SESSION['flash'] = ['type' => $type, 'texte' => $texte];
+    }
+
     protected function csrfValide(): bool
     {
         $recu = (string) ($this->app->request()->data['csrf'] ?? '');
@@ -77,7 +82,6 @@ abstract class BaseController
         $this->rendre('pages/' . $vue, $donnees, $titre, $css, $ts, $vue);
     }
 
-    /** Affiche errors/erreur.php avec le bon code HTTP (403, 404…) */
     protected function afficherErreur(int $code, string $message): void
     {
         $this->app->response()->status($code);
@@ -90,6 +94,8 @@ abstract class BaseController
 
         $this->app->view()->set('userConnecte', $this->userConnecte());
         $this->app->view()->set('csrf', $_SESSION['csrf']);
+        $this->app->view()->set('flash', $_SESSION['flash'] ?? null);
+        unset($_SESSION['flash']);
 
         $this->app->render($fichier, $donnees, 'contenu');
         $this->app->render('common/layout', [
