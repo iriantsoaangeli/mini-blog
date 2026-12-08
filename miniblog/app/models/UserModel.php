@@ -93,7 +93,7 @@ class UserModel
     {
         $this->db->runQuery("UPDATE user SET date_derniere_connexion = datetime('now') WHERE id = ?", [$id]);
     }
-    
+
     public function modifierActivite(int $userId, int $activiteId, ?int $adminId): void
     {
         $this->db->transaction(function () use ($userId, $activiteId, $adminId) {
@@ -117,5 +117,10 @@ class UserModel
     function getAllUsers(): array
     {
         return $this->db->runQuery('SELECT * FROM user')->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function getByPage(int $numeroPage): array
+    {
+        return $this->db->runQuery('SELECT * FROM user LIMIT 10 OFFSET ?', [$numeroPage])->fetchAll(\PDO::FETCH_ASSOC);
     }
 }
