@@ -3,8 +3,11 @@
 namespace app\services;
 
 use flight\database\PdoWrapper;
+use app\models\LoginTentativeModel;
 use app\models\UserModel;
+use app\services\exceptions\CompteSuspenduException;
 use app\services\exceptions\CredentialsException;
+use app\services\exceptions\TropDeTentativesException;
 use app\services\exceptions\SessionException;
 use app\utils\ToucheurDeSession;
 use Exception;
@@ -13,18 +16,33 @@ use PDOException;
 class AuthService
 {
     protected UserModel $userModel;
+    private LoginTentativeModel $tentatives;
 
-    public function __construct(UserModel $model)
+    public function __construct(UserModel $model, LoginTentativeModel $tentatives)
     {
         $this->userModel = $model;
+        $this->tentatives = $tentatives;
     }
 
-    public  function login(string $email, string $password): void
+    public function login(string $email, string $password, string $ip): void
     {
-        $user =  $this->userModel->checkUser($email, $password);
-        ToucheurDeSession::start();
-        if ($user === null || isset($user['id']) === false)
+        if ($this->tentatives->estBloque($email, $ip)) {
+            throw new TropDeTentativesException('Trop de tentatives, réessayez dans ' . $this->tentatives->getBloc() . ' minutes.');
+        }
+
+        $user = $this->userModel->checkUser($email, $password);
+        if ($user === null) {
+            $this->tentatives->enregistrerEchec($email, $ip);
             throw new CredentialsException('Identifiants invalides');
+        }
+        if ((int) $user['activite_id'] === 2) {
+            throw new CompteSuspenduException('Ce compte est suspendu.');
+        }
+
+        $this->tentatives->supprimer($email, $ip);
+        $this->userModel->majDerniereConnexion((int) $user['id']);
+        unset($user['password']);
+        ToucheurDeSession::start();
         $_SESSION['user'] = $user;
     }
 
@@ -33,11 +51,11 @@ class AuthService
         ToucheurDeSession::destroy();
     }
 
-    public function signin(string $username, string $mail, string $mdp)
+    public function signin(string $username, string $mail, string $mdp, string $ip)
     {
         try {
             $this->userModel->creer($username, $mail, password_hash($mdp, PASSWORD_BCRYPT));
-            $this->login($mail, $mdp);
+            $this->login($mail, $mdp, $ip);
         } catch (PDOException $e) {
             throw $e;
         } catch (CredentialsException $e) {
