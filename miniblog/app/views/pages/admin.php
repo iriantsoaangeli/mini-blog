@@ -10,7 +10,10 @@ use app\utils\Format;
  * @var array  $options
  * @var string $filtre
  * @var string $tri
- */
+ * @var array  $pagination
+ * @var array  $paginationPublication
+*/
+
 $max = max(1, ...array_values($parJour));
 ?>
 <h1 class="page__titre">Tableau de bord</h1>
@@ -68,6 +71,7 @@ $max = max(1, ...array_values($parJour));
             <?php endforeach ?>
         </tbody>
     </table>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => []]) ?>
 </section>
 
 <section class="admin__section" aria-labelledby="titre-publications">
