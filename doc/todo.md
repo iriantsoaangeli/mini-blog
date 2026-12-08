@@ -231,6 +231,6 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [ ] Ajouter pagination sur la liste des users dans le dashboard (ajax)
 
 ## Tests a faire 
-- [ ] Ajouter 100 users 
-- [ ] Ajouter 100 posts 
+- [x] Ajouter 100 users 
+- [x] Ajouter 100 posts 
 - [ ] tester le timeout avec un script python
