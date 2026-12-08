@@ -11,6 +11,7 @@ $actif = fn(string $chemin): string => $ici === $chemin ? ' aria-current="page"'
         <?php if ($userConnecte): ?>
             <a class="entete__lien" href="/" <?= $actif('/') ?>>Accueil</a>
             <a class="entete__lien" href="/user/<?= (int) $userConnecte['id'] ?>" <?= $actif('/user/' . (int) $userConnecte['id']) ?>>Mon espace</a>
+            <a class="entete__lien" href="/profil" <?= $actif('/profil') ?>>Profil</a>
             <form class="entete__form" method="post" action="/logout">
                 <?php $this->render('partials/csrf') ?>
                 <button class="entete__lien" type="submit">Logout</button>
