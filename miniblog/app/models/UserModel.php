@@ -6,6 +6,8 @@ use flight\database\SimplePdo;
 
 class UserModel
 {
+    public const PAR_PAGE = 10;
+
     protected SimplePdo $db;
 
     public function __construct(SimplePdo $db)
@@ -53,7 +55,6 @@ class UserModel
         $this->db->runQuery('UPDATE user SET email = ? WHERE id = ?', [$email, $id]);
     }
 
-    /* Tableau de bord : role_id = 2 partout, KPI et liste comptent les mêmes users */
     public function compter(): int
     {
         return (int) $this->db->runQuery('SELECT COUNT(*) FROM user WHERE role_id = 2')->fetchColumn();
@@ -75,9 +76,9 @@ class UserModel
         )->fetchColumn();
     }
 
-    public function listerPourAdmin(int $pageNumber): array
+    public function listerPourAdmin(int $page = 1): array
     {
-        $offset = ($pageNumber - 1) * 10;
+        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
         return $this->db->runQuery(
             'SELECT u.id, u.username, u.email, u.date_creation, u.activite_id, a.libelle AS activite,
                     COUNT(p.id) AS nb_publications
@@ -87,10 +88,8 @@ class UserModel
              WHERE u.role_id = 2
              GROUP BY u.id
              ORDER BY u.username
-             LIMIT 10 
-             OFFSET ?
-             '
-        ,[$offset])->fetchAll(\PDO::FETCH_ASSOC);
+             LIMIT ' . self::PAR_PAGE . ' OFFSET ' . $offset
+        )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public function majDerniereConnexion(int $id): void
