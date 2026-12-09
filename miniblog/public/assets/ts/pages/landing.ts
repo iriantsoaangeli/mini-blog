@@ -21,6 +21,11 @@ function montrer(cote: Cote, focus = false): void {
     const url = carte.dataset[cote === 'login' ? 'urlLogin' : 'urlSignup'];
     if (url && location.pathname !== url) history.replaceState(null, '', url);
 
+    document.querySelectorAll<HTMLElement>('.entete__lien[data-montrer]').forEach((lien) => {
+        if (lien.dataset.montrer === cote) lien.setAttribute('aria-current', 'page');
+        else lien.removeAttribute('aria-current');
+    });
+    
     if (focus) {
         carte.querySelector<HTMLInputElement>(`[data-face="${cote}"] input:not([type="hidden"])`)
             ?.focus({ preventScroll: true });

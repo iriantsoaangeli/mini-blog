@@ -21,8 +21,8 @@ $actif = fn(string $chemin): string => $ici === $chemin ? ' aria-current="page"'
                 <button class="entete__lien" type="submit">Logout</button>
             </form>
         <?php else: ?>
-            <a class="entete__lien" href="/login" <?= $actif('/login') ?>>Login</a>
-            <a class="entete__lien" href="/signup" <?= $actif('/signup') ?>>Sign Up</a>
+            <a class="entete__lien" href="/login" data-montrer="login" <?= $actif('/login') ?>>Login</a>
+            <a class="entete__lien" href="/signup" data-montrer="signup" <?= $actif('/signup') ?>>Sign Up</a>
         <?php endif ?>
     </nav>
 </header>
