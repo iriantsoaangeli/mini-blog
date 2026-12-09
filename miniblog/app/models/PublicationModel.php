@@ -116,22 +116,38 @@ class PublicationModel
         $this->db->runQuery('UPDATE publication SET status_id = ? WHERE id = ?', [$statutId, $id]);
     }
 
-    public function listerPourAdmin(?int $jours,int $pageNumber): array
-    
+    private function filtresAdmin(?int $jours): array
     {
-        $offset = (max(1, $pageNumber) - 1) * 10;
-        $sql = 'SELECT p.id, p.texte, p.date_publication, p.status_id, u.username, s.libelle AS statut
-                FROM publication p
-                JOIN user u ON u.id = p.user_id
-                JOIN statut s ON s.id = p.status_id
-                ';
+        $from   = ' FROM publication p
+                    JOIN user u ON u.id = p.user_id
+                    JOIN statut s ON s.id = p.status_id';
         $params = [];
         if ($jours !== null) {
-            $sql .= " WHERE p.date_publication >= datetime('now', ?)";
+            $from    .= " WHERE p.date_publication >= datetime('now', ?)";
             $params[] = "-{$jours} days";
         }
-        return $this->db->runQuery($sql . ' ORDER BY p.date_publication DESC LIMIT 50 OFFSET ?', [...$params, $offset])
-            ->fetchAll(\PDO::FETCH_ASSOC);
+        return [$from, $params];
+    }
+
+    public function listerPourAdmin(?int $jours, int $page = 1, string $tri = 'desc'): array
+    {
+        [$from, $params] = $this->filtresAdmin($jours);
+        $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
+        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
+
+        return $this->db->runQuery(
+            'SELECT p.id, p.texte, p.date_publication, p.status_id, u.username, s.libelle AS statut'
+            . $from
+            . " ORDER BY p.date_publication {$ordre}, p.id {$ordre}
+               LIMIT " . self::PAR_PAGE . ' OFFSET ' . $offset,
+            $params
+        )->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function compterPourAdmin(?int $jours): int
+    {
+        [$from, $params] = $this->filtresAdmin($jours);
+        return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 
     public function compterParJour(int $jours, int $decalage): array
