@@ -1,0 +1,265 @@
+/* ==========================================================================
+   Lightqi UI — Connexion / Inscription à deux faces (volet coulissant)
+   Même principe que l'« auth-slider » de Gestion Med : deux formulaires côte
+   à côte, un volet noir encre glisse et recouvre celui qui n'est pas actif.
+   À charger APRÈS lightqi.css (utilise ses variables, .champ, .bouton, .formulaire…)
+   Comportement : lightqi-auth.js
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Réglages : change ici
+   -------------------------------------------------------------------------- */
+.auth {
+    --auth-hauteur:        32rem;                     /* hauteur mini de la carte */
+    --auth-largeur:        960px;                     /* largeur max de la carte */
+    --auth-padding:        3rem clamp(1.5rem, 4vw, 3.5rem);
+    --auth-largeur-form:   22rem;                     /* largeur max des formulaires */
+    --auth-fond:           #fff;                      /* fond des faces */
+    --auth-bord:           var(--couleur-filet);
+    --auth-ombre:          0 24px 60px -30px rgba(26, 26, 26, .25);
+    --auth-volet-fond:     var(--couleur-texte);      /* volet noir encre */
+    --auth-volet-texte:    var(--couleur-fond);
+    --auth-volet-discret:  rgba(250, 247, 242, .68);
+    --auth-volet-accent:   var(--couleur-accent);     /* filet et bouton or */
+    --auth-duree:          .8s;                       /* glissement du volet */
+    --auth-courbe:         cubic-bezier(.7, 0, .2, 1);
+    --auth-decalage:       2.5rem;                    /* glissement du texte du volet */
+}
+
+/* --------------------------------------------------------------------------
+   Carte
+   data-cote="login" | "signup" sur .auth (posé par le serveur, puis par le JS)
+   -------------------------------------------------------------------------- */
+.auth {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: var(--auth-largeur);
+    min-height: var(--auth-hauteur);
+    margin: 0 auto;
+    background: var(--auth-fond);
+    border: 1px solid var(--auth-bord);
+    border-radius: var(--rayon);
+    box-shadow: var(--auth-ombre);
+    overflow: hidden;
+}
+
+.auth__face {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espace-s);
+    padding: var(--auth-padding);
+    transition: opacity .5s ease .3s, transform .6s var(--auth-courbe) .2s;
+}
+
+.auth__face .formulaire {
+    max-width: var(--auth-largeur-form);
+    margin-top: var(--espace-xs);
+}
+
+.auth__titre {
+    font-size: 2rem;
+}
+
+/* Petit filet or sous le titre, comme .page__titre */
+.auth__titre::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    margin-top: var(--espace-s);
+    background: var(--couleur-accent);
+}
+
+.auth__aide {
+    color: var(--couleur-secondaire);
+    font-size: .875rem;
+}
+
+.auth__face .message {
+    margin-bottom: 0;
+}
+
+/* Le formulaire qui part s'efface vite */
+.auth[data-cote="login"] [data-face="signup"],
+.auth[data-cote="signup"] [data-face="login"] {
+    opacity: 0;
+    transform: scale(.97);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Volet
+   -------------------------------------------------------------------------- */
+.auth__volet {
+    position: absolute;
+    inset: 0 0 0 50%;
+    background: var(--auth-volet-fond);
+    color: var(--auth-volet-texte);
+    transition: transform var(--auth-duree) var(--auth-courbe);
+    will-change: transform;
+}
+
+.auth[data-cote="signup"] .auth__volet {
+    transform: translateX(-100%);
+}
+
+/* Filet or vertical, à l'intérieur du volet */
+.auth__volet::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    left: 1.5rem;
+    width: 1px;
+    background: var(--auth-volet-accent);
+    opacity: .6;
+}
+
+.auth__panneau {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--espace-s);
+    padding: var(--auth-padding);
+    padding-left: calc(1.5rem + clamp(1.5rem, 4vw, 3.5rem));
+    transition: opacity .5s ease .35s, transform .7s var(--auth-courbe) .25s, visibility 0s linear .25s;
+}
+
+.auth__panneau-surtitre {
+    color: var(--auth-volet-accent);
+}
+
+.auth__panneau-titre {
+    font-family: var(--police-titre);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: var(--interlettrage-titre);
+}
+
+.auth__panneau p:not([class]) {
+    max-width: 22rem;
+    color: var(--auth-volet-discret);
+    margin-bottom: var(--espace-xs);
+}
+
+/* Bouton du volet : contour or, plein or au survol */
+.auth__volet .bouton {
+    background: transparent;
+    border-color: var(--auth-volet-accent);
+    color: var(--auth-volet-texte);
+}
+
+.auth__volet .bouton:hover {
+    background: var(--auth-volet-accent);
+    color: var(--auth-volet-fond);
+}
+
+.auth__volet :focus-visible {
+    outline-color: var(--auth-volet-accent);
+}
+
+/* Le texte du volet glisse dans le sens du mouvement */
+.auth[data-cote="login"]  [data-panneau="vers-login"]  { transform: translateX(calc(var(--auth-decalage) * -1)); }
+.auth[data-cote="signup"] [data-panneau="vers-signup"] { transform: translateX(var(--auth-decalage)); }
+
+.auth[data-cote="login"]  [data-panneau="vers-login"],
+.auth[data-cote="signup"] [data-panneau="vers-signup"] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, transform .4s ease, visibility 0s linear .25s;
+}
+
+/* --------------------------------------------------------------------------
+   Mot de passe : bouton « Afficher » dans le champ (aussi utilisé par le slider)
+   <div class="formulaire__groupe mdp"> … <button class="mdp__voir" data-voir-mdp aria-controls="id">
+   -------------------------------------------------------------------------- */
+.mdp {
+    position: relative;
+}
+
+.mdp .champ {
+    padding-right: 4.5rem;
+}
+
+.mdp__voir {
+    position: absolute;
+    right: 0;
+    bottom: .55rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--couleur-secondaire);
+    font: inherit;
+    font-size: var(--taille-petite);
+    font-weight: 500;
+    letter-spacing: var(--interlettrage-capitales);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--duree) var(--courbe);
+}
+
+.mdp__voir:hover,
+.mdp__voir:focus-visible {
+    color: var(--couleur-accent);
+}
+
+/* Bouton d'envoi pleine largeur dans les cartes d'authentification */
+.auth .formulaire .bouton,
+.onglets-auth .formulaire .bouton {
+    justify-content: center;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Petits écrans : une face à la fois, le volet devient un bandeau
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+    .auth {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .auth[data-cote="login"] [data-face="signup"],
+    .auth[data-cote="signup"] [data-face="login"],
+    .auth[data-cote="login"] [data-panneau="vers-login"],
+    .auth[data-cote="signup"] [data-panneau="vers-signup"] {
+        display: none;
+    }
+
+    .auth__volet,
+    .auth[data-cote="signup"] .auth__volet {
+        position: relative;
+        inset: auto;
+        transform: none;
+    }
+
+    .auth[data-cote="signup"] .auth__volet {
+        order: -1;
+    }
+
+    .auth__volet::before {
+        display: none;
+    }
+
+    .auth__face,
+    .auth__panneau {
+        position: relative;
+        transform: none !important;
+        padding: 2rem 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth *,
+    .auth *::before,
+    .auth *::after {
+        transition: none !important;
+    }
+}
