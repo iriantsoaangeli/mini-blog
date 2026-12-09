@@ -10,7 +10,7 @@
  *   erreur            message sous le champ, ou null
  *   autocomplete      'email', 'username', 'new-password', 'current-password'…
  *   min, max          minlength / maxlength (absents = pas de limite)
- *   voir              true = bouton « Afficher » (mot de passe seulement)
+ *   voir              true = bouton œil afficher / masquer (mot de passe seulement)
  *   requis            true par défaut ; false = champ facultatif
  *
  * Tout ce qui est affiché passe par e().
@@ -22,7 +22,7 @@ $erreurChamp = $champ['erreur'] ?? null;
 $estMdp      = $typeChamp === 'password';
 $voirMdp     = $estMdp && !empty($champ['voir']);
 ?>
-<div class="formulaire__groupe<?= $voirMdp ? ' duel__mdp' : '' ?>">
+<div class="formulaire__groupe<?= $voirMdp ? ' mdp' : '' ?>">
     <label class="formulaire__libelle capitales" for="<?php $this->e($champ['id']) ?>"><?php $this->e($champ['libelle']) ?></label>
     <input class="champ<?= $erreurChamp ? ' champ--erreur' : '' ?>" type="<?php $this->e($typeChamp) ?>"
         id="<?php $this->e($champ['id']) ?>" name="<?php $this->e($champ['nom']) ?>"
@@ -32,8 +32,7 @@ $voirMdp     = $estMdp && !empty($champ['voir']);
         <?php if (isset($champ['autocomplete'])): ?>autocomplete="<?php $this->e($champ['autocomplete']) ?>"<?php endif ?>
         <?php if ($champ['requis'] ?? true): ?>required<?php endif ?>>
     <?php if ($voirMdp): ?>
-        <button class="duel__voir" type="button" data-voir-mdp aria-controls="<?php $this->e($champ['id']) ?>"
-            aria-pressed="false">Afficher</button>
+        <?php $this->render('partials/voir-mdp', ['cible' => $champ['id']]) ?>
     <?php endif ?>
     <?php if ($erreurChamp): ?>
         <p class="formulaire__erreur"><?php $this->e($erreurChamp) ?></p>
