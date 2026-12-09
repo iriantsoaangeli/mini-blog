@@ -235,3 +235,4 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] Ajouter 100 users 
 - [x] Ajouter 100 posts 
 - [ ] tester le timeout avec un script python
+- [ ] il faut fixe le dashboard
