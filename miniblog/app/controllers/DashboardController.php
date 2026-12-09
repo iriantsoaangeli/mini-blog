@@ -13,24 +13,37 @@ class DashboardController extends BaseController
 {
     public function index(): void
     {
-        $pageNumber = (int) ($this->app->request()->query['page'] ?? 1);
         $db = $this->app->db();
-        $dashboard = new DashboardService(new UserModel($db), new PublicationModel($db));
+        $users = new UserModel($db);
+        $publications = new PublicationModel($db);
+        $dashboard = new DashboardService($users, $publications);
         $f = $this->lireFiltres();
         $kpi = $dashboard->kpi();
-        $pagePublication = (int) ($this->app->request()->query['pagePublication'] ?? 1);
+
+        $paginationUsers = $this->paginer($users->compter(), $f['page'], UserModel::PAR_PAGE);
+        $pagePublication = max(1, (int) ($this->app->request()->query['pagePublication'] ?? 1));
+        $paginationPublication = $this->paginer(
+            $publications->compterPourAdmin($f['jours']),
+            $pagePublication,
+            PublicationModel::PAR_PAGE
+        );
+
+        $filtre = $f['userId'] !== null ? '' : $f['filtre'];   // seule la période a du sens ici
 
         $this->afficher('admin', [
             'kpi' => $kpi,
             'alerte' => $dashboard->alerteTousSuspendus($kpi),
             'parJour' => $dashboard->publicationsParJour(7),
-            'users' => (new UserModel($db))->listerPourAdmin($pageNumber),
-            'publications' => (new PublicationModel($db))->listerPourAdmin($f['jours'],$pagePublication = 1, 10, $f['tri']),
+            'users' => $users->listerPourAdmin($paginationUsers['page']),
+            'publications' => $publications->listerPourAdmin($f['jours'], $paginationPublication['page'], $f['tri']),
             'options' => ['Période' => self::PERIODES],
-            'filtre' => $f['userId'] !== null ? '' : $f['filtre'],   // seule la période a du sens ici
+            'filtre' => $filtre,
             'tri' => $f['tri'],
-            'pagination' => $this->paginer((new UserModel($db))->compter(), $pageNumber, 10),
-            'paginationPublication' => $this->paginer((new PublicationModel($db))->compter($f['jours']), 1, 50),
+            'pagination' => $paginationUsers,
+            'paginationPublication' => $paginationPublication,
+            // Chaque pagination garde la page de l'autre liste et le filtre dans ses liens
+            'parametresUsers' => ['filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page']],
+            'parametresPublications' => ['filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page']],
         ], 'Tableau de bord', ['admin']);
     }
 
