@@ -12,21 +12,13 @@
     <p class="capitales landing__surtitre">miniblog</p>
     <h1 class="page__titre">Écrire peu, lire mieux.</h1>
     <p class="landing__intro">Des textes courts, publiés par les membres. Connecte-toi pour lire le fil et publier.</p>
-    <div class="landing__actions">
-        <a class="bouton" href="/login" data-montrer="login">Se connecter</a>
-        <a class="lien-discret" href="/signup" data-montrer="signup">Créer un compte</a>
-        <?php if ($comptesTest): ?>
-            <a class="lien-discret" href="#comptes-test" data-ouvrir-tests>Compte de test</a>
-        <?php endif ?>
-    </div>
 </header>
 
-<div class="duel" data-duel data-cote="<?php $this->e($cote) ?>" data-url-login="/login" data-url-signup="/signup">
+<div class="auth" data-auth data-cote="<?php $this->e($cote) ?>" data-url-login="/login" data-url-signup="/signup">
 
-    <!-- Face gauche : Connexion (rouge) -->
-    <section class="duel__face palette-demon" data-face="login" aria-labelledby="titre-login">
-        <span class="ds-badge"><ds-icon name="demon-crown"></ds-icon></span>
-        <h2 class="duel__titre" id="titre-login">Connexion</h2>
+    <!-- Face gauche : Connexion -->
+    <section class="auth__face" data-face="login" aria-labelledby="titre-login">
+        <h2 class="auth__titre" id="titre-login">Connexion</h2>
 
         <?php if ($erreur): ?>
             <div class="message message--erreur" role="alert">
@@ -42,22 +34,20 @@
                 <input class="champ" type="email" id="login-email" name="email" value="<?php $this->e($email) ?>"
                     required autocomplete="email">
             </div>
-            <div class="formulaire__groupe duel__mdp">
+            <div class="formulaire__groupe mdp">
                 <label class="formulaire__libelle capitales" for="login-password">Mot de passe</label>
                 <input class="champ" type="password" id="login-password" name="password" required
                     autocomplete="current-password">
-                <button class="duel__voir" type="button" data-voir-mdp aria-controls="login-password"
-                    aria-pressed="false">Afficher</button>
+                <?php $this->render('partials/voir-mdp', ['cible' => 'login-password']) ?>
             </div>
-            <button class="ds-btn ds-btn--primary" type="submit">Se connecter <ds-icon name="arrow"></ds-icon></button>
-            <a class="duel__aide" href="/password/forgot">Mot de passe oublié ?</a>
+            <button class="bouton" type="submit">Se connecter</button>
+            <a class="lien-discret auth__aide" href="/password/forgot">Mot de passe oublié&nbsp;?</a>
         </form>
     </section>
-    <!-- Face droite : Inscription (bleu nuit) -->
-    <section class="duel__face palette-sword" data-face="signup" aria-labelledby="titre-signup">
-        <span class="ds-badge"><ds-icon name="sword"></ds-icon></span>
-        <h2 class="duel__titre" id="titre-signup">Inscription</h2>
-        <!-- champ username -->
+
+    <!-- Face droite : Inscription -->
+    <section class="auth__face" data-face="signup" aria-labelledby="titre-signup">
+        <h2 class="auth__titre" id="titre-signup">Inscription</h2>
         <form class="formulaire" method="post" action="/signup">
             <?php $this->render('partials/csrf') ?>
             <?php $this->render('partials/champ', [
@@ -71,7 +61,6 @@
                     'autocomplete' => 'username',
                 ]
             ]) ?>
-            <!-- champ email -->
             <?php $this->render('partials/champ', [
                 'champ' => [
                     'id' => 'signup-email',
@@ -83,7 +72,6 @@
                     'autocomplete' => 'email',
                 ]
             ]) ?>
-            <!-- champ mot de passe et confirmation -->
             <?php $this->render('partials/champ', [
                 'champ' => [
                     'id' => 'signup-password',
@@ -96,7 +84,6 @@
                     'voir' => true,
                 ]
             ]) ?>
-            <!-- champ confirmation -->
             <?php $this->render('partials/champ', [
                 'champ' => [
                     'id' => 'signup-confirmation',
@@ -108,24 +95,22 @@
                     'autocomplete' => 'new-password',
                 ]
             ]) ?>
-
-            <button class="ds-btn ds-btn--primary" type="submit">Créer mon compte <ds-icon
-                    name="arrow"></ds-icon></button>
+            <button class="bouton" type="submit">Créer mon compte</button>
         </form>
     </section>
 
-    <div class="duel__volet" aria-hidden="false">
-        <div class="duel__panneau palette-sword" data-panneau="vers-signup">
-            <p class="duel__panneau-titre">Pas encore de compte ?</p>
+    <div class="auth__volet">
+        <div class="auth__panneau" data-panneau="vers-signup">
+            <span class="auth__panneau-surtitre capitales">Nouveau&nbsp;?</span>
+            <p class="auth__panneau-titre">Pas encore de compte&nbsp;?</p>
             <p>Choisis un username, ton email et un mot de passe d'au moins 8 caractères.</p>
-            <a class="ds-btn ds-btn--ghost" href="/signup" data-montrer="signup"><ds-icon name="sword"></ds-icon> Créer
-                un compte</a>
+            <a class="bouton" href="/signup" data-montrer="signup">Créer un compte</a>
         </div>
-        <div class="duel__panneau palette-demon" data-panneau="vers-login">
-            <p class="duel__panneau-titre">Déjà membre ?</p>
+        <div class="auth__panneau" data-panneau="vers-login">
+            <span class="auth__panneau-surtitre capitales">Déjà membre&nbsp;?</span>
+            <p class="auth__panneau-titre">Bon retour parmi nous</p>
             <p>Connecte-toi avec ton email et ton mot de passe.</p>
-            <a class="ds-btn ds-btn--ghost" href="/login" data-montrer="login"><ds-icon name="demon-crown"></ds-icon> Se
-                connecter</a>
+            <a class="bouton" href="/login" data-montrer="login">Se connecter</a>
         </div>
     </div>
 </div>
