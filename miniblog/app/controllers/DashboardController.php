@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\models\PublicationModel;
 use app\models\StatutPublicationModel;
+use app\models\UserActiviteModel;
 use app\models\UserModel;
 use app\services\DashboardService;
 use app\services\PublicationService;
@@ -16,7 +17,7 @@ class DashboardController extends BaseController
         $db = $this->app->db();
         $users = new UserModel($db);
         $publications = new PublicationModel($db);
-        $dashboard = new DashboardService($users, $publications);
+        $dashboard = new DashboardService($users, $publications, new UserActiviteModel($db));
         $f = $this->lireFiltres();
         $kpi = $dashboard->kpi();
 
