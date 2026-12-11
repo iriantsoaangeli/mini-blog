@@ -32,8 +32,9 @@ class UserController extends BaseController
         }
         $publications = new PublicationModel($this->app->db());
         $total = $publications->compterParUser((int) $proprietaire['id'], $f['jours']);
-        $pagination = $this->paginer($total, $f['page'], PublicationModel::PAR_PAGE);
-        $posts = $publications->listerParUser((int) $proprietaire['id'], $f['jours'], $f['tri'], $pagination['page']);
+        $parPage = $this->lireParPage();
+        $pagination = $this->paginer($total, $f['page'], $parPage);
+        $posts = $publications->listerParUser((int) $proprietaire['id'], $f['jours'], $f['tri'], $pagination['page'], $parPage);
 
         $this->afficher('espace', [
             'proprietaire' => $proprietaire,
@@ -48,7 +49,7 @@ class UserController extends BaseController
                 ? (new UserActiviteModel($this->app->db()))->listerParUser((int) $proprietaire['id'])
                 : [],
             'pagination' => $pagination,
-            'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri']]),
+            'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri'], 'parPage' => $parPage]),
         ], "Espace de {$proprietaire['username']}", ['espace']); // pas de script propre
     }
 

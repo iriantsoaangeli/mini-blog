@@ -23,12 +23,14 @@ class DashboardController extends BaseController
         $kpi = $dashboard->kpi();
         $periode = Periode::depuisRequete($this->app->request()->query->getData());
 
-        $paginationUsers = $this->paginer($users->compter(), $f['page'], UserModel::PAR_PAGE);
+        $parPageUsers = $this->lireParPage();
+        $parPagePublication = $this->lireParPage('parPagePublication');
+        $paginationUsers = $this->paginer($users->compter(), $f['page'], $parPageUsers);
         $pagePublication = max(1, (int) ($this->app->request()->query['pagePublication'] ?? 1));
         $paginationPublication = $this->paginer(
             $publications->compterPourAdmin($f['jours']),
             $pagePublication,
-            PublicationModel::PAR_PAGE
+            $parPagePublication
         );
 
         $filtre = $f['userId'] !== null ? '' : $f['filtre'];   // seule la période a du sens ici
@@ -40,22 +42,24 @@ class DashboardController extends BaseController
             'cartes' => $dashboard->cartes($periode),
             'calendrier' => $dashboard->calendrier($periode),
             'heures' => $dashboard->heures($periode),
-            'users' => $users->listerPourAdmin($paginationUsers['page']),
-            'publications' => $publications->listerPourAdmin($f['jours'], $paginationPublication['page'], $f['tri']),
+            'users' => $users->listerPourAdmin($paginationUsers['page'], $parPageUsers),
+            'publications' => $publications->listerPourAdmin($f['jours'], $paginationPublication['page'], $f['tri'], $parPagePublication),
             'options' => ['Période' => self::PERIODES],
             'filtre' => $filtre,
             'tri' => $f['tri'],
             'pagination' => $paginationUsers,
             'paginationPublication' => $paginationPublication,
             // Chaque pagination garde la page de l'autre liste et le filtre dans ses liens
-            'parametresUsers' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page']],
-            'parametresPublications' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page']],
+            'parametresUsers' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page'], 'parPagePublication' => $parPagePublication],
+            'parametresPublications' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page'], 'parPage' => $parPageUsers],
             // Valeurs par défaut (tri desc, page 1) retirées : l'URL reste courte
             'parametresPeriode' => array_filter([
                 'filtre' => $filtre,
                 'tri' => $f['tri'] === 'asc' ? 'asc' : '',
                 'page' => $paginationUsers['page'] > 1 ? $paginationUsers['page'] : 0,
                 'pagePublication' => $paginationPublication['page'] > 1 ? $paginationPublication['page'] : 0,
+                'parPage' => $parPageUsers !== self::PAR_PAGE_DEFAUT ? $parPageUsers : 0,
+                'parPagePublication' => $parPagePublication !== self::PAR_PAGE_DEFAUT ? $parPagePublication : 0,
             ]),
         ], 'Tableau de bord', ['admin'], ['admin']);
     }
@@ -63,12 +67,13 @@ class DashboardController extends BaseController
     public function corbeille(): void
     {
         $publications = new PublicationModel($this->app->db());
+        $parPage = $this->lireParPage();
         $pagination = $this->paginer(
-            $publications->compteSupprimees(), 
-            max(1, (int) ($this->app->request()->query['page'] ?? 1)), 
-            PublicationModel::PAR_PAGE);
+            $publications->compteSupprimees(),
+            max(1, (int) ($this->app->request()->query['page'] ?? 1)),
+            $parPage);
         $this->afficher('corbeille', [
-            'publications' => (new PublicationModel($this->app->db()))->listerSupprimees($pagination['page']),
+            'publications' => $publications->listerSupprimees($pagination['page'], $parPage),
             'pagination' => $pagination,
         ], 'Corbeille', ['admin']);
     }

@@ -206,8 +206,9 @@ class PublicationController extends BaseController
 
         $publications = new PublicationModel($this->app->db());
         $total = $publications->compter($f['jours'], $f['userId'], $f['q'], $f['dans']);
-        $pagination = $this->paginer($total, $f['page'], PublicationModel::PAR_PAGE);
-        $posts = $publications->lister($f['jours'], $f['userId'], $f['tri'], $f['q'], $f['dans'], $pagination['page']);
+        $parPage = $this->lireParPage();
+        $pagination = $this->paginer($total, $f['page'], $parPage);
+        $posts = $publications->lister($f['jours'], $f['userId'], $f['tri'], $f['q'], $f['dans'], $pagination['page'], $parPage);
 
         $this->afficher('accueil', [
             'posts' => $posts,
@@ -224,7 +225,8 @@ class PublicationController extends BaseController
                 'filtre' => $f['filtre'],
                 'tri' => $f['tri'],
                 'q' => $f['q'],
-                'dans' => $f['q'] !== '' ? $f['dans'] : ''
+                'dans' => $f['q'] !== '' ? $f['dans'] : '',
+                'parPage' => $parPage,
             ]),
         ], 'Accueil', ['accueil'], ['accueil']);
     }
