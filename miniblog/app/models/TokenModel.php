@@ -25,4 +25,14 @@ class TokenModel
         if( $this->db->runQuery($sql, $params)->rowCount() > 0)
         throw new \Exception("Erreur lors de la création du token");
     }
+
+    public function getToken(string $token): ?array
+    {
+        $hashedToken = hash('sha256', $token);
+        $sql = "SELECT * FROM tokens WHERE token = :token AND expiration > NOW()";
+        $params = [':token' => $hashedToken];
+        $result = $this->db->runQuery($sql, $params)->fetch();
+
+        return $result ?: null;
+    }
 }
