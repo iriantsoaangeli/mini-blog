@@ -55,12 +55,12 @@ use app\utils\Format;
 ]) ?>
 
 <?php if ($posts): ?>
-    <ul class="posts">
+    <ul class="posts" id="publications">
         <?php foreach ($posts as $post): ?>
             <?php $this->render('partials/post', ['post' => $post, 'afficherAuteur' => false]) ?>
         <?php endforeach ?>
     </ul>
-    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres]) ?>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres, 'ancre' => 'publications']) ?>
 <?php else: ?>
     <p class="vide">Aucune publication</p>
 <?php endif ?>

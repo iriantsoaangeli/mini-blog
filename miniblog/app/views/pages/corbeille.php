@@ -6,7 +6,7 @@ use app\utils\Format;
 <h1 class="page__titre">Corbeille</h1>
 
 <?php if ($publications): ?>
-    <table class="tableau">
+    <table class="tableau" id="corbeille">
         <thead>
             <tr>
                 <th>Auteur</th>
@@ -40,7 +40,7 @@ use app\utils\Format;
             <?php endforeach ?>
         </tbody>
     </table>
-    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => []]) ?>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => [], 'ancre' => 'corbeille']) ?>
 <?php else: ?>
     <p class="vide">La corbeille est vide</p>
 <?php endif ?>

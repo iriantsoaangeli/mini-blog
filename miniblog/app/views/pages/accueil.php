@@ -65,12 +65,12 @@
 ]) ?>
 
 <?php if ($posts): ?>
-    <ul class="posts">
+    <ul class="posts" id="fil">
         <?php foreach ($posts as $post): ?>
             <?php $this->render('partials/post', ['post' => $post]) ?>
         <?php endforeach ?>
     </ul>
-    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres]) ?>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres, 'ancre' => 'fil']) ?>
 <?php else: ?>
     <p class="vide">Aucune publication</p>
 <?php endif ?>

@@ -142,7 +142,7 @@ $donneesGraphiques = json_encode([
             <?php endforeach ?>
         </tbody>
     </table>
-    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametresUsers]) ?>
+    <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametresUsers, 'ancre' => 'titre-users']) ?>
 </section>
 
 <section class="admin__section" aria-labelledby="titre-publications">
@@ -173,7 +173,7 @@ $donneesGraphiques = json_encode([
     <?php else: ?>
         <p class="vide">Aucune publication sur cette période</p>
     <?php endif ?>
-    <?php $this->render('partials/pagination', ['pagination' => $paginationPublication, 'parametres' => $parametresPublications, 'pageVariable' => 'pagePublication']) ?>
+    <?php $this->render('partials/pagination', ['pagination' => $paginationPublication, 'parametres' => $parametresPublications, 'pageVariable' => 'pagePublication', 'ancre' => 'titre-publications']) ?>
 </section>
 
 <p class="raccourcis">

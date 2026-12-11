@@ -1,7 +1,7 @@
 <?php
 /**
  * @var array $pagination ['page' => int, 'pages' => int]
- * @var ?string $ancre 
+ * @var ?string $ancre id du bloc où revenir
  * @var array $parametres filtre, tri, q… à garder dans les liens
  * @var ?string pageVariable
  */
@@ -9,7 +9,8 @@
 if ($pages <= 1)
     return;
 $pageVariable ??= 'page';
-$lien = fn(int $n): string => '?' . http_build_query($parametres + [$pageVariable => $n]);
+$ancre ??= null;
+$lien = fn(int $n): string => '?' . http_build_query($parametres + [$pageVariable => $n]) . ($ancre ? '#' . $ancre : '');
 $fenetre = 2; // nbr page a afficher
 $numeros = array_unique([
     1,
