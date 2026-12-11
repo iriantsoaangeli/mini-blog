@@ -49,8 +49,10 @@ class DashboardController extends BaseController
 
     public function corbeille(): void
     {
+        $publications = new PublicationModel($this->app->db());
+        $pagination = $this->paginer($publications->compteSupprimees(), max(1, (int) ($this->app->request()->query['page'] ?? 1)), PublicationModel::PAR_PAGE);
         $this->afficher('corbeille', [
-            'publications' => (new PublicationModel($this->app->db()))->listerSupprimees(),
+            'publications' => (new PublicationModel($this->app->db()))->listerSupprimees($pagination['page']),
         ], 'Corbeille', ['admin']);
     }
 
