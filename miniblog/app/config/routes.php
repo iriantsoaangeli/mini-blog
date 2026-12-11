@@ -4,6 +4,7 @@ use app\controllers\AuthController;
 use app\controllers\CertifierController;
 use app\controllers\CommentController;
 use app\controllers\DashboardController;
+use app\controllers\MotDePasseController;
 use app\controllers\PublicationController;
 use app\controllers\UserController;
 use app\middlewares\AdminMiddleware;
@@ -27,6 +28,7 @@ $users = new UserModel($app->db());
 $auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db())));
 
 $certifier = new CertifierController($app);
+$motDePasse = new MotDePasseController($app);
 
 $connecte = new AuthMiddleware($app);
 $admin = new AdminMiddleware($app);
