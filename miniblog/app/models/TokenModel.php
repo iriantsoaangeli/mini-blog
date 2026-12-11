@@ -25,8 +25,8 @@ class TokenModel
     public function getToken(string $token,int $id): ?array
     {
         $hashedToken = hash('sha256', $token);
-        $sql = "SELECT * FROM tokens WHERE token = :token AND expiration > NOW() AND user_id = :user_id";
-        $params = [':token' => $hashedToken, ':user_id' => $id];
+        $sql = "SELECT * FROM tokens WHERE token = ? AND expiration > datetime('now') AND user_id = ?";
+        $params = [$hashedToken, $id];
         $result = $this->db->runQuery($sql, $params)->fetch();
 
         return $result ?: null;
