@@ -21,6 +21,9 @@ class Periode
     public const MODES = ['glissant', 'calendaire'];
     private const MAX_RECUL = 520;   // garde-fou : 520 périodes en arrière au plus
 
+    /** Format strftime() de SQLite pour chaque unité : mêmes clés que tranches() */
+    public const FORMATS_SQL = ['jour' => '%Y-%m-%d', 'heure' => '%Y-%m-%d %H'];
+
     private const JOURS_GLISSANTS = ['jour' => 1, 'semaine' => 7, 'mois' => 30];
     private const MOIS_COURT = [1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
     private const MOIS_LONG = [1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -171,6 +174,15 @@ class Periode
             $cles[] = $t->format($format);
         }
         return $cles;
+    }
+
+    /**
+     * Date locale → chaîne UTC pour un WHERE (la base stocke en UTC).
+     * Inverse de Format::date(), qui passe de l'UTC à l'heure locale.
+     */
+    public static function enUtc(\DateTimeImmutable $date): string
+    {
+        return $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
     }
 
     private function jourMois(\DateTimeImmutable $d): string
