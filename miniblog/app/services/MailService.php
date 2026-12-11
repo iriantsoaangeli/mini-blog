@@ -11,11 +11,15 @@ use flight\template\View;
 class MailService
 {
     /**
-     * $expediteur : 'mail.expediteur' dans app/config/config.php.
+     * $expediteur, $smtpHost, $smtpPass : 'mail.expediteur', 'smtp.host', 'smtp.pass' dans app/config/config.php.
      * Gmail impose que l'expéditeur soit le compte authentifié, d'où son usage aussi comme Username SMTP.
      */
-    public function __construct(private View $vues, private string $expediteur)
-    {
+    public function __construct(
+        private View $vues,
+        private string $expediteur,
+        private string $smtpHost,
+        private string $smtpPass
+    ) {
     }
 
     /** Rend un gabarit de app/views (ex. 'mails/mail') en HTML pour le corps d'un mail */
@@ -28,10 +32,10 @@ class MailService
     {
         try {
             $mail->isSMTP();
-            $mail->Host       = getenv('SMTP_HOST');      // ex. smtp.gmail.com
+            $mail->Host       = $this->smtpHost;      // ex. smtp.gmail.com
             $mail->SMTPAuth   = true;
             $mail->Username   = $this->expediteur;
-            $mail->Password   = getenv('SMTP_PASS');
+            $mail->Password   = $this->smtpPass;
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
             $mail->CharSet    = 'UTF-8';
