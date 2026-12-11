@@ -12,3 +12,6 @@
 
 - [ ] Modifier les routes 
   - [ ] routes vers le lien temporaire 
+- [ ] Modifier la base 
+  - [ ]  Modifier la table user 
+    - [ ] Ajouter une colonne verified bool ss
