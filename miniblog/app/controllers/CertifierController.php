@@ -19,11 +19,14 @@ class CertifierController extends BaseController
     {
         parent::__construct($app);
         $this->certifierService = new CertifierService(
-            // View à part : les variables des pages (csrf, userConnecte) n'entrent pas dans les mails.
-            // 'flight.views.path' = dossier app/views, défini dans app/config/config.php ;
-            // la View y cherche les gabarits, ex. 'mails/mail' → app/views/mails/mail.php
-            new MailService(new View($app->get('flight.views.path'))),
-            new TokenModel($app->db()), new UserModel($app->db())
+            new MailService(
+                new View($app->get('flight.views.path')),
+                $app->get('mail.expediteur'),
+                $app->get('smtp.host'),
+                $app->get('smtp.pass')
+            ),
+            new TokenModel($app->db()), new UserModel($app->db()),
+            $app->get('miniblog.url')
         );
     }
 

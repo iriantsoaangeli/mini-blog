@@ -12,7 +12,17 @@ use app\utils\Format;
 
 <dl class="profil__infos">
     <dt class="capitales">Username</dt>
-    <dd><?php $this->e($moi['username']) ?></dd>
+    <dd>
+        <?php $this->e($moi['username']) ?>
+        <?php if ($moi['email_certifie']) { ?>
+            <!-- Badge façon « compte vérifié » : rosette + coche ; role/aria-label pour les lecteurs d'écran -->
+            <svg class="badge-certifie" viewBox="0 0 24 24" role="img" aria-label="Compte certifié">
+                <title>Compte certifié</title>
+                <path class="badge-certifie__fond" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                <path class="badge-certifie__coche" d="M9 12l2 2 4-4"/>
+            </svg>
+        <?php } ?>
+    </dd>
     <dt class="capitales">Email</dt>
     <dd><?php $this->e($moi['email']) ?></dd>
     <dt class="capitales">Rôle</dt>
@@ -21,12 +31,13 @@ use app\utils\Format;
     <dd><?= Format::date($moi['date_creation']) ?></dd>
 </dl>
 
-<section class="profil__bloc" aria-labelledby="titre-email">
-    <h2 class="section__titre" id="titre-email">Certifier mon compte</h2>
-   <a href="/certifier/envoyer"><button class="bouton">CERTIFIER</button></a> 
-    </div>
-</section>
-
+<?php if (!$moi['email_certifie']) { ?>
+    <section class="profil__bloc" aria-labelledby="titre-email">
+        <h2 class="section__titre" id="titre-email">Certifier mon compte</h2>
+        <a href="/certifier/envoyer"><button class="bouton">CERTIFIER</button></a>
+        </div>
+    </section>
+<?php } ?>
 <section class="profil__bloc" aria-labelledby="titre-mdp">
     <h2 class="section__titre" id="titre-mdp">Changer de mot de passe</h2>
     <form class="formulaire" method="post" action="/profil/mot-de-passe">

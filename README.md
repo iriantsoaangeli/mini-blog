@@ -25,13 +25,13 @@
 
 ## Mails (certification d'email)
 
-Les mails partent par Gmail. L'expéditeur est fixé dans `MailService::EXPEDITEUR`.
+Les mails partent par Gmail. L'expéditeur est fixé dans `app\config\config_sample.php:41-45`.
 
 1. Sur le compte Google de l'expéditeur : activer la validation en 2 étapes, puis créer un mot de passe d'application sur https://myaccount.google.com/apppasswords
 2. Lancer depuis `miniblog/public/` :
 
 ```bash
-SMTP_HOST=smtp.gmail.com SMTP_PASS='mot-de-passe-application' php -S localhost:8000
+ php -S localhost:8000
 ```
 
 **Ne jamais mettre le mot de passe dans le code.**
