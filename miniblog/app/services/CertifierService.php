@@ -32,14 +32,20 @@ class CertifierService
 
     public function envoyerEmailCertification(string $email,string $token): void
     {
-        $uid =
-            $subject = "Certifier votre adresse email";
-        $html = "<p>Bonjour,</p>
-<p>Veuillez cliquer sur le lien ci-dessous pour certifier votre adresse email : <a href='http://localhost/certifier/" . $token . "'>Certifier</a></p>";
+        $subject = "Certifier votre adresse email";
+        $html = $this->mailService->rendre('mails/mail', [
+            'titre' => 'Certifiez votre adresse email',
+            'paragraphes' => [
+                'Bonjour,',
+                'Cliquez sur le bouton ci-dessous pour certifier votre adresse email.',
+            ],
+            'bouton' => ['texte' => 'Certifier mon email', 'url' => 'http://localhost/certifier/' . $token],
+            'note' => "Ce lien expire bientôt. Si vous n'avez rien demandé, ignorez ce mail.",
+        ]);
         try {
             $this->mailService->setupMail($this->mailer, $email, $subject, $html);
         } catch (PHPMailerException $e) {
-            throw new Exception('Erreur lors de l\'envoi de l\'email : ' . $e->getMessage());
+            throw new Exception('Erreur lors de l\'envoi de l\'email : ' . $e->getMessage().'au mail '.$email);
         }
     }
 
