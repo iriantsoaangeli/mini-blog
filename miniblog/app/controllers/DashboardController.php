@@ -8,6 +8,7 @@ use app\models\UserActiviteModel;
 use app\models\UserModel;
 use app\services\DashboardService;
 use app\services\PublicationService;
+use app\utils\Periode;
 use Tracy\Debugger;
 
 class DashboardController extends BaseController
@@ -20,6 +21,7 @@ class DashboardController extends BaseController
         $dashboard = new DashboardService($users, $publications, new UserActiviteModel($db));
         $f = $this->lireFiltres();
         $kpi = $dashboard->kpi();
+        $periode = Periode::depuisRequete($this->app->request()->query->getData());
 
         $paginationUsers = $this->paginer($users->compter(), $f['page'], UserModel::PAR_PAGE);
         $pagePublication = max(1, (int) ($this->app->request()->query['pagePublication'] ?? 1));
@@ -34,7 +36,10 @@ class DashboardController extends BaseController
         $this->afficher('admin', [
             'kpi' => $kpi,
             'alerte' => $dashboard->alerteTousSuspendus($kpi),
-            'parJour' => $dashboard->publicationsParJour(7),
+            'periode' => $periode,
+            'cartes' => $dashboard->cartes($periode),
+            'calendrier' => $dashboard->calendrier($periode),
+            'heures' => $dashboard->heures($periode),
             'users' => $users->listerPourAdmin($paginationUsers['page']),
             'publications' => $publications->listerPourAdmin($f['jours'], $paginationPublication['page'], $f['tri']),
             'options' => ['Période' => self::PERIODES],

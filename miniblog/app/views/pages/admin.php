@@ -1,10 +1,14 @@
 <?php
 use app\utils\Format;
+use app\utils\Periode;
 
 /**
  * @var array  $kpi
  * @var bool   $alerte
- * @var array  $parJour
+ * @var Periode $periode
+ * @var array  $cartes
+ * @var array  $calendrier
+ * @var array  $heures
  * @var array  $users
  * @var array  $publications
  * @var array  $options
@@ -16,7 +20,14 @@ use app\utils\Format;
  * @var array  $parametresPublications
 */
 
-$max = max(1, ...array_values($parJour));
+$donneesGraphiques = json_encode([
+    'aujourdhui' => $periode->maintenant->format('Y-m-d'),
+    'debut' => $periode->debut->format('Y-m-d H:i:s'),
+    'fin' => $periode->finReelle->format('Y-m-d H:i:s'),
+    'courbes' => array_column($cartes, 'serie'),
+    'calendrier' => ['fin' => $calendrier['fin'], 'semaines' => $calendrier['semaines'], 'jours' => (object) $calendrier['jours']],
+    'heures' => $heures,
+], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 ?>
 <h1 class="page__titre">Tableau de bord</h1>
 
@@ -27,27 +38,84 @@ $max = max(1, ...array_values($parJour));
     </div>
 <?php endif ?>
 
-<ul class="kpi">
-    <li class="kpi__carte"><span class="kpi__valeur"><?= $kpi['users'] ?></span><span class="capitales">utilisateurs</span></li>
-    <li class="kpi__carte"><span class="kpi__valeur"><?= $kpi['connectes'] ?></span><span class="capitales">connectés (24 h)</span></li>
-    <li class="kpi__carte"><span class="kpi__valeur"><?= $kpi['suspendus'] ?></span><span class="capitales">suspendus</span></li>
+<nav class="periode" aria-label="Période affichée">
+    <div class="periode__groupes">
+        <div class="periode__groupe" role="group" aria-label="Durée">
+            <?php foreach (Periode::DUREES as $duree => $libelle): ?>
+                <a class="pilule__texte" href="<?php $this->e($periode->url(['periode' => $duree, 'decalage' => 0])) ?>"
+                    <?= $periode->duree === $duree ? 'aria-current="true"' : '' ?>><?php $this->e($libelle) ?></a>
+            <?php endforeach ?>
+        </div>
+        <div class="periode__groupe" role="group" aria-label="Point de départ">
+            <?php foreach ($periode->libellesModes() as $mode => $libelle): ?>
+                <a class="pilule__texte" href="<?php $this->e($periode->url(['mode' => $mode, 'decalage' => 0])) ?>"
+                    <?= $periode->mode === $mode ? 'aria-current="true"' : '' ?>><?php $this->e($libelle) ?></a>
+            <?php endforeach ?>
+        </div>
+    </div>
+    <div class="periode__nav">
+        <a class="periode__fleche" href="<?php $this->e($periode->url(['decalage' => $periode->decalage - 1])) ?>" aria-label="Période précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <p class="periode__libelle" aria-live="polite"><?php $this->e($periode->libelle()) ?></p>
+        <?php if ($periode->decalage < 0): ?>
+            <a class="periode__fleche" href="<?php $this->e($periode->url(['decalage' => $periode->decalage + 1])) ?>" aria-label="Période suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="periode__maintenant" href="<?php $this->e($periode->url(['decalage' => 0])) ?>">Revenir à maintenant</a>
+        <?php else: ?>
+            <span class="periode__fleche" aria-disabled="true" title="Pas de données dans le futur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        <?php endif ?>
+    </div>
+</nav>
+
+<ul class="kpi kpi--4">
+    <?php foreach ($cartes as $i => $carte): ?>
+        <li class="kpi__carte">
+            <span class="capitales"><?php $this->e($carte['libelle']) ?></span>
+            <div class="kpi__ligne">
+                <span class="kpi__valeur"><?= (int) $carte['valeur'] ?></span>
+                <svg class="kpi__courbe" viewBox="0 0 96 32" aria-hidden="true" data-courbe="<?= $i ?>"></svg>
+            </div>
+            <p class="kpi__variation">
+                <?php if ($carte['variation'] !== ''): ?>
+                    <b class="est-<?php $this->e($carte['tendance']) ?>"><?php $this->e($carte['variation']) ?></b>
+                <?php endif ?>
+                <?php $this->e($carte['note']) ?>
+            </p>
+        </li>
+    <?php endforeach ?>
 </ul>
 <p class="kpi__source capitales">Calculé le <?= $kpi['calcule_le'] ?> · base miniblog</p>
 
-<section class="admin__section" aria-labelledby="titre-graphique">
-    <h2 class="section__titre" id="titre-graphique">Publications des 7 derniers jours</h2>
-    <ol class="barres">
-        <?php foreach ($parJour as $jour => $nb): ?>
-            <li class="barres__jour">
-                <span class="barres__nb"><?= $nb ?></span>
-                <span class="barres__zone">
-                    <span class="barres__barre" style="height: <?= round($nb / $max * 100) ?>%"></span>
-                </span>
-                <span class="barres__date capitales"><?= date('d/m', strtotime($jour)) ?></span>
-            </li>
-        <?php endforeach ?>
-    </ol>
+<section class="admin__section" aria-labelledby="titre-calendrier">
+    <div class="graphique__entete">
+        <div>
+            <h2 class="section__titre" id="titre-calendrier">Calendrier des publications</h2>
+            <p class="graphique__sous-titre"><?= (int) $calendrier['semaines'] ?> semaines · les cases pâles sont hors de la période</p>
+        </div>
+        <div class="legende" aria-hidden="true">
+            <span>Moins</span>
+            <?php for ($niveau = 0; $niveau <= 4; $niveau++): ?>
+                <i style="background: var(--niveau-<?= $niveau ?>)"></i>
+            <?php endfor ?>
+            <span>Plus</span>
+        </div>
+    </div>
+    <div class="calendrier__defilement">
+        <div class="calendrier" data-calendrier></div>
+    </div>
+    <p class="graphique__legende" data-calendrier-legende aria-live="polite"></p>
 </section>
+
+<section class="admin__section" aria-labelledby="titre-heures">
+    <div class="graphique__entete">
+        <div>
+            <h2 class="section__titre" id="titre-heures">À quelle heure écrit-on ?</h2>
+            <p class="graphique__sous-titre">Publications par heure · <?php $this->e($periode->libelleCourt()) ?></p>
+        </div>
+    </div>
+    <svg class="heures" viewBox="0 0 640 200" role="img" aria-label="Publications par heure" data-heures></svg>
+    <p class="graphique__legende" data-heures-legende aria-live="polite"></p>
+</section>
+
+<script type="application/json" id="donnees-tableau-de-bord"><?= $donneesGraphiques ?></script>
 
 <section class="admin__section" aria-labelledby="titre-users">
     <h2 class="section__titre" id="titre-users">Utilisateurs</h2>
