@@ -60,6 +60,22 @@ class UserModel
         $this->db->runQuery('UPDATE user SET email_certifie = 1 WHERE id = ?', [$id]);
     }
 
+    /**
+     * Remplace l'email par une adresse confirmée par lien (donc certifiée)
+     * et garde l'ancienne dans historique_mail, en une seule transaction.
+     */
+    public function remplacerEmailCertifie(int $id, string $nouvelEmail): void
+    {
+        $this->db->transaction(function () use ($id, $nouvelEmail) {
+            $ancien = $this->trouverParId($id)['email'];
+            $this->db->runQuery('UPDATE user SET email = ?, email_certifie = 1 WHERE id = ?', [$nouvelEmail, $id]);
+            $this->db->runQuery(
+                'INSERT INTO historique_mail (user_id, ancien_email, nouvel_email) VALUES (?, ?, ?)',
+                [$id, $ancien, $nouvelEmail]
+            );
+        });
+    }
+
     public function compter(): int
     {
         return (int) $this->db->runQuery('SELECT COUNT(*) FROM user WHERE role_id = 2')->fetchColumn();
