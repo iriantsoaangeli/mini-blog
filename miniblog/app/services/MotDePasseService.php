@@ -29,4 +29,43 @@ class MotDePasseService
         private string $urlSite
     ) {
     }
+
+    /**
+     * Envoie le lien si l'email correspond à un compte actif.
+     * Sinon ne fait rien et ne lève rien : le contrôleur affiche le même message dans tous les cas,
+     * pour ne pas révéler quels emails sont inscrits.
+     */
+    public function demanderReinitialisation(string $email, int $minutes): void
+    {
+        $user = $this->userModel->trouverParEmail($email);
+        if ($user === null || (int) $user['activite_id'] === 2) {   // 2 = suspendu
+            return;
+        }
+
+        $token = Uuid::uuid4()->toString();
+        $expiration = new \DateTime('now', new \DateTimeZone('UTC'));
+        $expiration->add(new \DateInterval('PT' . $minutes . 'M'));
+        $this->tokenModel->createToken(
+            (int) $user['id'], $token, $expiration->format('Y-m-d H:i:s'), null, TokenModel::TYPE_REINITIALISATION
+        );
+        $this->envoyerEmailReinitialisation($user['email'], $token);
+    }
+
+    private function envoyerEmailReinitialisation(string $email, string $token): void
+    {
+        $html = $this->mailService->rendre('mails/mail', [
+            'titre' => 'Réinitialisez votre mot de passe',
+            'paragraphes' => [
+                'Bonjour,',
+                'Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.',
+            ],
+            'bouton' => ['texte' => 'Choisir un mot de passe', 'url' => rtrim($this->urlSite, '/') . '/password/reset/' . $token],
+            'note' => "Ce lien expire bientôt et ne sert qu'une fois. Si vous n'avez rien demandé, ignorez ce mail : votre mot de passe ne change pas.",
+        ]);
+        try {
+            $this->mailService->setupMail(new PHPMailer(true), $email, 'Réinitialiser votre mot de passe', $html);
+        } catch (PHPMailerException $e) {
+            throw new Exception("Erreur lors de l'envoi de l'email : " . $e->getMessage() . ' au mail ' . $email);
+        }
+    }
 }
