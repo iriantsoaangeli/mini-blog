@@ -32,10 +32,9 @@ use app\utils\Format;
 </dl>
 
 <?php if (!$moi['email_certifie']) { ?>
-    <section class="profil__bloc" aria-labelledby="titre-email">
-        <h2 class="section__titre" id="titre-email">Certifier mon compte</h2>
-        <a href="/certifier/envoyer"><button class="bouton">CERTIFIER</button></a>
-        </div>
+    <section class="profil__bloc" aria-labelledby="titre-certifier">
+        <h2 class="section__titre" id="titre-certifier">Certifier mon compte</h2>
+        <a class="bouton" href="/certifier/envoyer">Certifier</a>
     </section>
 <?php } ?>
 <section class="profil__bloc" aria-labelledby="titre-mdp">
