@@ -16,13 +16,9 @@ class TokenModel
     public function createToken(int $userId, string $token, string $expiration):void
     {
         $token =  hash('sha256', $token);
-        $sql = "INSERT INTO tokens (user_id, token, expiration) VALUES (:user_id, :token, :expiration)";
-        $params = [
-            ':user_id' => $userId,
-            ':token' => $token,
-            ':expiration' => $expiration
-        ];
-        if( $this->db->runQuery($sql, $params)->rowCount() > 0)
+        $sql = "INSERT INTO tokens (user_id, token, expiration) VALUES (?, ?, ?)";
+        $params = [$userId, $token, $expiration];
+        if ($this->db->runQuery($sql, $params)->rowCount() === 0)
         throw new \Exception("Erreur lors de la création du token");
     }
 
