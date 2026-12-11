@@ -26,11 +26,11 @@ class TokenModel
         throw new \Exception("Erreur lors de la création du token");
     }
 
-    public function getToken(string $token): ?array
+    public function getToken(string $token,int $id): ?array
     {
         $hashedToken = hash('sha256', $token);
-        $sql = "SELECT * FROM tokens WHERE token = :token AND expiration > NOW()";
-        $params = [':token' => $hashedToken];
+        $sql = "SELECT * FROM tokens WHERE token = :token AND expiration > NOW() AND user_id = :user_id";
+        $params = [':token' => $hashedToken, ':user_id' => $id];
         $result = $this->db->runQuery($sql, $params)->fetch();
 
         return $result ?: null;
