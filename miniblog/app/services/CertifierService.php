@@ -19,7 +19,8 @@ class CertifierService
 
     private PHPMailer $mailer;
 
-    public function __construct(private MailService $mailService, private TokenModel $tokenModel, private UserModel $userModel)
+    /** $urlSite : 'miniblog.url' dans app/config/config.php, ex. http://localhost:8000 (sert au lien du mail) */
+    public function __construct(private MailService $mailService, private TokenModel $tokenModel, private UserModel $userModel, private string $urlSite)
     {
         $this->mailer = new PHPMailer(true);
         $this->mailService = $mailService;
@@ -40,7 +41,7 @@ class CertifierService
                 'Bonjour,',
                 'Cliquez sur le bouton ci-dessous pour certifier votre adresse email.',
             ],
-            'bouton' => ['texte' => 'Certifier mon email', 'url' => 'http://localhost/certifier/' . $token],
+            'bouton' => ['texte' => 'Certifier mon email', 'url' => rtrim($this->urlSite, '/') . '/certifier/' . $token],
             'note' => "Ce lien expire bientôt. Si vous n'avez rien demandé, ignorez ce mail.",
         ]);
         try {

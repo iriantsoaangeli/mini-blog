@@ -10,10 +10,11 @@ use flight\template\View;
 
 class MailService
 {
-    // Gmail impose que l'expéditeur soit le compte authentifié
-    private const EXPEDITEUR = 'iriantsoaangeli@gmail.com';
-
-    public function __construct(private View $vues)
+    /**
+     * $expediteur : 'mail.expediteur' dans app/config/config.php.
+     * Gmail impose que l'expéditeur soit le compte authentifié, d'où son usage aussi comme Username SMTP.
+     */
+    public function __construct(private View $vues, private string $expediteur)
     {
     }
 
@@ -29,13 +30,13 @@ class MailService
             $mail->isSMTP();
             $mail->Host       = getenv('SMTP_HOST');      // ex. smtp.gmail.com
             $mail->SMTPAuth   = true;
-            $mail->Username   = self::EXPEDITEUR;
+            $mail->Username   = $this->expediteur;
             $mail->Password   = getenv('SMTP_PASS');
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
             $mail->CharSet    = 'UTF-8';
 
-            $mail->setFrom(self::EXPEDITEUR, 'Miniblog');
+            $mail->setFrom($this->expediteur, 'Miniblog');
             $mail->addAddress($destinataire);
 
             $mail->isHTML(true);
