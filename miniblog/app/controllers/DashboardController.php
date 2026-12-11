@@ -48,8 +48,15 @@ class DashboardController extends BaseController
             'pagination' => $paginationUsers,
             'paginationPublication' => $paginationPublication,
             // Chaque pagination garde la page de l'autre liste et le filtre dans ses liens
-            'parametresUsers' => ['filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page']],
-            'parametresPublications' => ['filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page']],
+            'parametresUsers' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page']],
+            'parametresPublications' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page']],
+            // Valeurs par défaut (tri desc, page 1) retirées : l'URL reste courte
+            'parametresPeriode' => array_filter([
+                'filtre' => $filtre,
+                'tri' => $f['tri'] === 'asc' ? 'asc' : '',
+                'page' => $paginationUsers['page'] > 1 ? $paginationUsers['page'] : 0,
+                'pagePublication' => $paginationPublication['page'] > 1 ? $paginationPublication['page'] : 0,
+            ]),
         ], 'Tableau de bord', ['admin'], ['admin']);
     }
 
