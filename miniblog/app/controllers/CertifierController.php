@@ -54,7 +54,15 @@ class CertifierController extends BaseController
             $this->sendCertificationEmail();
         }
 
+
         $this->app->redirect('/');
+    }
+
+    public function sendCertificationNouvelEmail(string $nouvelEmail){
+        // utilisateur connecté garanti par le middleware (à brancher)
+        $user = $this->userConnecte();
+
+        $this->sendCertification((int) $user['id'], $nouvelEmail);
     }
 
     public function sendCertificationEmail()
@@ -65,13 +73,19 @@ class CertifierController extends BaseController
 
         try {
             $this->certifierService->verifierPasDejaCertifie((int) $user['id']);
-            $token = $this->certifierService->genToken();
-            // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
-            $this->certifierService->createToken((int) $user['id'], $token, self::DUREE_TOKEN_MINUTES);
-            $this->certifierService->envoyerEmailCertification($user['email'], $token);
-            $this->flash('succes', 'Un email de certification a été envoyé à ' . $user['email'] . '.');
+            $this->sendCertification((int) $user['id'], $user['email']);
         } catch (EmailDejaCertifieException $e) {
             $this->flash('erreur', $e->getMessage());
         }
+    }
+
+    /** Partie commune : crée un token pour $userId et envoie le lien de certification à $email */
+    private function sendCertification(int $userId, string $email): void
+    {
+        $token = $this->certifierService->genToken();
+        // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
+        $this->certifierService->createToken($userId, $token, self::DUREE_TOKEN_MINUTES);
+        $this->certifierService->envoyerEmailCertification($email, $token);
+        $this->flash('succes', 'Un email de certification a été envoyé à ' . $email . '.');
     }
 }
