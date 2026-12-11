@@ -238,8 +238,22 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
   
 
 ## Dashboard 
-- [ ] Changer le graphe 
-- [ ] changement de page va a la div  [tsy maika]
+- [ ] Changer le design
+- [x] changement corbeille :
+  - [x] fonction:
+    - [x] compteSupprimees: compter le nombre de compte avec un status = 2
+    - [x] listeSupprimees: ajouter un offset
+  - [x] design:
+    - [x] couleur lien discret
+      - [x] changer
+      - [x] alignement de la table
+- [x] pagination:
+  - [x] fenetre la pagination dans partials
+  - [x] applique changement dans:
+    - [x] accueil
+    - [x] dashboard
+  - [ ] retour a l'envoyeur
+    - [ ] un call a une pagination renvoye vers le meme div d'ou ca vient grace a #
 
 ## Verification par mail :
 - [ ] Verifier mail 
