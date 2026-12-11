@@ -68,6 +68,297 @@
     color: var(--couleur-secondaire);
 }
 
+/* ==========================================================================
+   Tableau de bord (idées du template « Original », guide §16)
+   Le template est pensé pour 1200px ; ici la colonne fait 632px utiles
+   (--largeur-contenu 680px − 2 × --espace-m). Les tailles sont recalculées
+   pour tenir dans cette colonne, avec les variables du site.
+   ========================================================================== */
+
+/* Rampe du calendrier et des barres d'heures : du vide à « très actif »,
+   mélangée à partir de l'or champagne du site */
+.admin {
+    --niveau-0: color-mix(in srgb, var(--couleur-accent) 12%, var(--couleur-fond));
+    --niveau-1: color-mix(in srgb, var(--couleur-accent) 35%, var(--couleur-fond));
+    --niveau-2: color-mix(in srgb, var(--couleur-accent) 60%, var(--couleur-fond));
+    --niveau-3: var(--couleur-accent);
+    --niveau-4: color-mix(in srgb, var(--couleur-accent) 65%, var(--couleur-texte));
+}
+
+/* --- Filtre de période : liens en pilules (même look que asc / desc) --- */
+.periode {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xs);
+    margin-bottom: var(--espace-l);
+}
+
+.periode__groupes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-xs);
+}
+
+.periode__groupe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+.periode .pilule__texte {
+    text-decoration: none;
+}
+
+.periode .pilule__texte:hover {
+    border-color: var(--couleur-accent);
+}
+
+/* Lien de la période choisie = pilule pleine, comme un radio coché */
+.periode .pilule__texte[aria-current="true"] {
+    background: var(--couleur-texte);
+    border-color: var(--couleur-texte);
+    color: var(--couleur-fond);
+}
+
+.periode__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-xs);
+}
+
+/* Template : cercles de 40px → 2rem */
+.periode__fleche {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--couleur-filet);
+    border-radius: 50%;
+    color: var(--couleur-texte);
+    transition: border-color var(--duree) var(--courbe);
+}
+
+.periode__fleche:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-texte);
+}
+
+.periode__fleche svg {
+    width: .875rem;
+    height: .875rem;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+}
+
+/* Pas de données dans le futur : même rendu que « Suivant » sur la dernière page */
+.periode__fleche[aria-disabled="true"] {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* Template : serif 18px → police-titre 1.125rem */
+.periode__libelle {
+    font-family: var(--police-titre);
+    font-size: 1.125rem;
+}
+
+.periode__maintenant {
+    font-size: .875rem;
+}
+
+/* --- Cartes : 4 cartes → grille 2 × 2 (template : minmax(220px) sur 1200px) --- */
+.kpi--4 {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--espace-s);
+}
+
+.kpi__ligne {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espace-s);
+}
+
+/* Mini-courbe dessinée par le TS (viewBox 96 × 32, même taille que le template) */
+.kpi__courbe {
+    flex: none;
+    width: 96px;
+    height: 32px;
+}
+
+.kpi__courbe path {
+    fill: none;
+    stroke: var(--couleur-accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kpi__courbe circle {
+    fill: var(--couleur-accent);
+}
+
+.kpi__variation {
+    font-size: .8125rem;
+    color: var(--couleur-secondaire);
+}
+
+.kpi__variation b {
+    font-weight: 500;
+}
+
+.kpi__variation .est-hausse { color: var(--couleur-succes); }
+.kpi__variation .est-baisse { color: var(--couleur-danger); }
+
+/* --- En-tête d'un graphique : titre à gauche, légende à droite --- */
+.graphique__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espace-xs) var(--espace-s);
+    margin-bottom: var(--espace-s);
+}
+
+.graphique__entete .section__titre {
+    margin: 0;
+}
+
+.graphique__sous-titre {
+    margin-top: .25rem;
+    font-size: .875rem;
+    color: var(--couleur-secondaire);
+}
+
+/* Texte qui change au survol (une case, une barre) */
+.graphique__legende {
+    min-height: 1.6em;
+    margin-top: var(--espace-xs);
+    font-size: .875rem;
+    color: var(--couleur-secondaire);
+}
+
+.legende {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    font-size: var(--taille-petite);
+    color: var(--couleur-secondaire);
+}
+
+.legende i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* --- Calendrier : 26 semaines dans 632px ---
+   template : cases 32px + écart 5px  → 40 + 26 × 37 = 1002px (trop large)
+   ici      : cases 18px + écart 4px  → 32 + 26 × 22 =  604px (tient) */
+.calendrier__defilement {
+    overflow-x: auto;
+    padding: 2px;   /* laisse la place au contour de survol */
+}
+
+.calendrier {
+    --case: 18px;
+    display: grid;
+    grid-template-columns: 2rem repeat(var(--semaines, 26), var(--case));
+    gap: 4px;
+    width: max-content;
+}
+
+.calendrier__mois {
+    height: 1rem;
+    font-size: .625rem;
+    font-weight: 500;
+    letter-spacing: var(--interlettrage-capitales);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--couleur-secondaire);
+}
+
+.calendrier__jour {
+    align-self: center;
+    font-size: .6875rem;
+    color: var(--couleur-secondaire);
+}
+
+.calendrier__case {
+    width: var(--case);
+    height: var(--case);
+    border-radius: 3px;
+    background: var(--niveau-0);
+}
+
+.calendrier__case[data-niveau="1"] { background: var(--niveau-1); }
+.calendrier__case[data-niveau="2"] { background: var(--niveau-2); }
+.calendrier__case[data-niveau="3"] { background: var(--niveau-3); }
+.calendrier__case[data-niveau="4"] { background: var(--niveau-4); }
+
+.calendrier__case.est-futur {
+    background: transparent;
+    border: 1px dashed var(--couleur-filet);
+}
+
+/* Jour hors de la période choisie */
+.calendrier__case.est-hors {
+    opacity: .3;
+}
+
+.calendrier__case:not(.est-futur):hover {
+    outline: 1px solid var(--couleur-texte);
+    outline-offset: 1px;
+}
+
+/* --- Heures : SVG en viewBox 640 × 200 (≈ la largeur affichée),
+   pour que le texte à 12px reste à 12px à l'écran.
+   Le template (viewBox 1000) affiché dans 632px ramenait le texte à ~7.5px --- */
+.heures {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.heures text {
+    font-family: var(--police-texte);
+    font-size: 12px;
+    fill: var(--couleur-secondaire);
+}
+
+.heures__grille {
+    stroke: var(--couleur-filet);
+    stroke-width: 1;
+}
+
+.heures__barre {
+    fill: var(--niveau-2);
+    transition: fill var(--duree) var(--courbe);
+}
+
+.heures__barre.est-pic {
+    fill: var(--niveau-4);
+}
+
+.heures__barre.est-active {
+    fill: var(--couleur-texte);
+}
+
+/* Petits écrans : cases plus petites, le calendrier défile s'il le faut */
+@media (max-width: 600px) {
+    .calendrier {
+        --case: 14px;
+        gap: 3px;
+    }
+
+    .periode__libelle {
+        font-size: 1rem;
+    }
+}
+
 /* Tableaux users / publications / corbeille */
 .tableau {
     width: 100%;
