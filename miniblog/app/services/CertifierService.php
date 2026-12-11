@@ -3,11 +3,13 @@
 namespace app\services;
 
 use app\models\TokenModel;
+use app\models\UserModel;
 use Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 
 use app\services\exceptions\SessionException;
+use app\services\exceptions\TokenInvalideException;
 use Ramsey\Uuid\Uuid;
 
 
@@ -16,7 +18,7 @@ class CertifierService
 
     private PHPMailer $mailer;
 
-    public function __construct(private MailService $mailService, private TokenModel $tokenModel)
+    public function __construct(private MailService $mailService, private TokenModel $tokenModel, private UserModel $userModel)
     {
         $this->mailer = new PHPMailer(true);
         $this->mailService = $mailService;
@@ -45,6 +47,15 @@ class CertifierService
     {
         // getToken ne renvoie que les tokens non expirés (filtre SQL)
         return $this->tokenModel->getToken($token, $id) !== null;
+    }
+
+    /** Passe email_certifie à 1 si le token est valide pour cet utilisateur */
+    public function certifier(string $token, int $id): void
+    {
+        if (!$this->verify($token, $id)) {
+            throw new TokenInvalideException('Lien de certification invalide ou expiré.');
+        }
+        $this->userModel->marquerEmailCertifie($id);
     }
 
     public function createToken(int $userId, string $token, int $minutes): void
