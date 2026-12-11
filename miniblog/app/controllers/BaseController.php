@@ -37,6 +37,16 @@ abstract class BaseController
         'periode-365' => '12 derniers mois',
     ];
 
+    protected const PAR_PAGE_CHOIX = [3, 5, 10];
+    protected const PAR_PAGE_DEFAUT = 5;
+
+    /** ?parPage=… validé : hors des choix → 5 */
+    protected function lireParPage(string $variable = 'parPage'): int
+    {
+        $parPage = (int) ($this->app->request()->query[$variable] ?? self::PAR_PAGE_DEFAUT);
+        return in_array($parPage, self::PAR_PAGE_CHOIX, true) ? $parPage : self::PAR_PAGE_DEFAUT;
+    }
+
     /**
      * Lit ?filtre=...&tri=... dans l'URL.
      * filtre : 'periode-N' (N jours) ou 'user-N' (id du user) ; toute autre valeur est ignorée.
@@ -69,7 +79,7 @@ abstract class BaseController
     protected function paginer(int $total, int $pageDemandee, int $parPage): array
     {
         $pages = max(1, (int) ceil($total / $parPage));
-        return ['page' => min($pageDemandee, $pages), 'pages' => $pages];
+        return ['page' => min($pageDemandee, $pages), 'pages' => $pages, 'parPage' => $parPage, 'total' => $total];
     }
 
     /**
@@ -94,6 +104,7 @@ abstract class BaseController
 
         $this->app->view()->set('userConnecte', $this->userConnecte());
         $this->app->view()->set('csrf', $_SESSION['csrf']);
+        $this->app->view()->set('parPageChoix', self::PAR_PAGE_CHOIX);
         $this->app->view()->set('flash', $_SESSION['flash'] ?? null);
         unset($_SESSION['flash']);
 
