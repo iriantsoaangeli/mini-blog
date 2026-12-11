@@ -2,6 +2,7 @@
 
 namespace app\models;
 
+use app\utils\Periode;
 use flight\database\SimplePdo;
 
 class UserModel
@@ -71,6 +72,37 @@ class UserModel
             'SELECT COUNT(*) FROM user WHERE role_id = 2 AND activite_id = ?',
             [$activiteId]
         )->fetchColumn();
+    }
+    // Compter les utilisateurs inscrits avant une date
+    public function compterInscritsAvant(string $avant): int
+    {
+        return (int) $this->db->runQuery(
+            'SELECT COUNT(*) FROM user WHERE role_id = 2 AND date_creation < ?',
+            [$avant]
+        )->fetchColumn();
+    }
+
+    /** Bornes en UTC, clés en heure locale */
+    public function compterInscritsParTranche(string $debut, string $fin, string $unite, int $decalage): array
+    {
+        return $this->compterParTranche('date_creation', $debut, $fin, $unite, $decalage);
+    }
+
+    public function compterConnectesParTranche(string $debut, string $fin, string $unite, int $decalage): array
+    {
+        return $this->compterParTranche('date_derniere_connexion', $debut, $fin, $unite, $decalage);
+    }
+
+    /** $colonne vient du code ci-dessus, jamais de l'URL */
+    private function compterParTranche(string $colonne, string $debut, string $fin, string $unite, int $decalage): array
+    {
+        return $this->db->runQuery(
+            "SELECT strftime(?, {$colonne}, ?) AS tranche, COUNT(*) AS nb
+             FROM user
+             WHERE role_id = 2 AND {$colonne} >= ? AND {$colonne} < ?
+             GROUP BY tranche",
+            [Periode::FORMATS_SQL[$unite], "{$decalage} seconds", $debut, $fin]
+        )->fetchAll(\PDO::FETCH_KEY_PAIR);
     }
 
     public function compterConnectesDepuis(int $heures): int
