@@ -3,7 +3,7 @@
 - [x] ajouter les dependance 
   - [x] PHP MAiler
 - [ ] Creer CertifierController 
-  - [ ]  Fonction genUrl() : genere un lien temporaire qui donnera le token 
+  - [ ]  Fonction checkUrl() 
 - [ ] Creer  CertifierService 
   - [ ] createToken(int user,double minutes)
 
