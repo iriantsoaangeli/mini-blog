@@ -43,19 +43,8 @@ class CertifierService
 
     public function verify(string $token,int $id): bool
     {
-        $result = $this->tokenModel->getToken($token, $id);
-
-        return ($result == null || !$result || !$this->checkDate($result)) ? false : true;
-    }
-
-    public function checkDate(array $tokenData): bool
-    {
-        // expiration stockée en UTC, comme datetime('now') de SQLite
-        $utc = new \DateTimeZone('UTC');
-        $expiration = new \DateTime($tokenData['expiration'], $utc);
-        $now = new \DateTime('now', $utc);
-
-        return $now < $expiration;
+        // getToken ne renvoie que les tokens non expirés (filtre SQL)
+        return $this->tokenModel->getToken($token, $id) !== null;
     }
 
     public function createToken(int $userId, string $token, int $minutes): void
