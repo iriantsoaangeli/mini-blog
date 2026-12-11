@@ -77,8 +77,13 @@ use app\utils\Format;
 
 <section class="profil__bloc" aria-labelledby="titre-email">
     <h2 class="section__titre" id="titre-email">Changer d'adresse email</h2>
+    <?php if (!$moi['email_certifie']) { ?>
+        <p class="profil__alerte">Certifiez votre adresse email d'abord.</p>
+    <?php } ?>
     <form class="formulaire" method="post" action="/profil/email">
         <?php $this->render('partials/csrf') ?>
+        <!-- fieldset disabled : désactive d'un coup tous les champs et boutons du formulaire -->
+        <fieldset class="profil__verrou" <?= $moi['email_certifie'] ? '' : 'disabled' ?>>
         <?php $this->render('partials/champ', ['champ' => [
             'id' => 'email',
             'nom' => 'email',
@@ -100,5 +105,6 @@ use app\utils\Format;
             <button class="bouton bouton--contour" type="reset">Annuler</button>
             <button class="bouton" type="submit">Enregistrer</button>
         </div>
+        </fieldset>
     </form>
 </section>
