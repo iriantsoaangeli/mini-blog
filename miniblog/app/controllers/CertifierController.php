@@ -9,6 +9,7 @@ use app\services\MailService;
 use app\services\exceptions\EmailDejaCertifieException;
 use app\services\exceptions\EmailDejaUtiliseException;
 use app\services\exceptions\TokenInvalideException;
+use app\utils\ToucheurDeSession;
 use flight\template\View;
 
 class CertifierController extends BaseController
@@ -38,7 +39,14 @@ class CertifierController extends BaseController
         $userId = (int) $this->userConnecte()['id'];
 
         try {
-            $this->certifierService->certifier($token, $userId);
+            $nouvelEmail = $this->certifierService->certifier($token, $userId);
+            if ($nouvelEmail !== null) {
+                ToucheurDeSession::destroy();
+                ToucheurDeSession::start();   // session détruite : on la rouvre pour le message
+                $this->flash('succes', 'Adresse email modifiée. Reconnectez-vous avec ' . $nouvelEmail . '.');
+                $this->app->redirect('/');
+                return;
+            }
             $_SESSION['user']['email_certifie'] = 1;
             $this->flash('succes', 'Adresse email certifiée.');
         } catch (TokenInvalideException | EmailDejaCertifieException | EmailDejaUtiliseException $e) {
