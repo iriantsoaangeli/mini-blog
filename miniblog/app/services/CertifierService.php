@@ -2,6 +2,7 @@
 
 namespace app\services;
 
+use app\models\TokenModel;
 use Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
@@ -19,6 +20,7 @@ class CertifierService
     {
         $this->mailer = new PHPMailer(true);
         $this->mailService = $mailService;
+        $this->tokenModel = $tokenModel;
     }
 
     public function genToken(): string
@@ -38,5 +40,17 @@ class CertifierService
         } catch (PHPMailerException $e) {
             throw new Exception('Erreur lors de l\'envoi de l\'email : ' . $e->getMessage());
         }
+    }
+
+    public function verify(string $token): bool
+    {
+        $hashedToken = hash('sha256', $token);
+        $result = $this->tokenModel->getToken($hashedToken);
+
+        if (!$result || $result == null) {
+            throw new SessionException("Token invalide ou expiré");
+        }
+
+        return true;
     }
 }
