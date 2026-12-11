@@ -19,7 +19,12 @@ class CertifierController extends BaseController
     {
         parent::__construct($app);
         $this->certifierService = new CertifierService(
-            new MailService(new View($app->get('flight.views.path')), $app->get('mail.expediteur')),
+            new MailService(
+                new View($app->get('flight.views.path')),
+                $app->get('mail.expediteur'),
+                $app->get('smtp.host'),
+                $app->get('smtp.pass')
+            ),
             new TokenModel($app->db()), new UserModel($app->db()),
             $app->get('miniblog.url')
         );
