@@ -148,3 +148,5 @@ CREATE TABLE tokens(
 );
 
 CREATE INDEX idx_tokens_user ON tokens(user_id);
+
+ALTER TABLE user ADD COLUMN email_certifie BOOLEAN NOT NULL DEFAULT 0;
