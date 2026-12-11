@@ -25,7 +25,8 @@ class CertifierController extends BaseController
                 $app->get('smtp.host'),
                 $app->get('smtp.pass')
             ),
-            new TokenModel($app->db()), new UserModel($app->db()),
+            new TokenModel($app->db()),
+            new UserModel($app->db()),
             $app->get('miniblog.url')
         );
     }
@@ -47,8 +48,18 @@ class CertifierController extends BaseController
         $this->app->redirect('/');
     }
 
-    public function sendEmail(): void
+    public function sendEmail(string $nouvelEmail = null): void
     {
+        if (!$nouvelEmail || $nouvelEmail == null) {
+            $this->sendCertificationEmail();
+        }
+
+        $this->app->redirect('/');
+    }
+
+    public function sendCertificationEmail()
+    {
+
         // utilisateur connecté garanti par le middleware (à brancher)
         $user = $this->userConnecte();
 
@@ -62,7 +73,5 @@ class CertifierController extends BaseController
         } catch (EmailDejaCertifieException $e) {
             $this->flash('erreur', $e->getMessage());
         }
-
-        $this->app->redirect('/');
     }
 }
