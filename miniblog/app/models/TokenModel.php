@@ -13,8 +13,14 @@ class TokenModel
         $this->db = $db;
     }
 
-    /** $nouvelEmail : null = certifier l'email actuel ; sinon adresse à mettre en place au clic sur le lien */
-    public function createToken(int $userId, string $token, string $expiration, ?string $nouvelEmail = null):void
+    public const TYPE_CERTIFICATION = 'certification';
+    public const TYPE_REINITIALISATION = 'reinitialisation';
+
+    /**
+     * $nouvelEmail : null = certifier l'email actuel ; sinon adresse à mettre en place au clic sur le lien
+     * $type        : TYPE_CERTIFICATION (email) ou TYPE_REINITIALISATION (mot de passe oublié)
+     */
+    public function createToken(int $userId, string $token, string $expiration, ?string $nouvelEmail = null, string $type = self::TYPE_CERTIFICATION):void
     {
         $token =  hash('sha256', $token);
         $sql = "INSERT INTO tokens (user_id, token, expiration, nouvel_email) VALUES (?, ?, ?, ?)";
