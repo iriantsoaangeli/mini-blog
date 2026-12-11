@@ -27,6 +27,8 @@ DROP TABLE IF EXISTS statut;
 DROP TABLE IF EXISTS activite;
 DROP TABLE IF EXISTS role;
 
+DROP TABLE IF EXISTS tokens;
+
 -- ---------------------------------------------------------------------------
 -- Référentiels
 -- ---------------------------------------------------------------------------
@@ -134,3 +136,15 @@ CREATE TABLE comment_statut (
     admin_id         INTEGER REFERENCES user(id) ON DELETE SET NULL
 );
 CREATE INDEX idx_comment_statut_comment ON comment_statut(comment_id);
+
+-- Certification et token 
+
+CREATE TABLE tokens(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES user(id) ,
+    token TEXT NOT NULL UNIQUE,
+    creation DATETIME NOT NULL DEFAULT (datetime('now')),
+    expiration DATETIME NOT NULL
+);
+
+CREATE INDEX idx_tokens_user ON tokens(user_id);
