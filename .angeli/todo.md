@@ -13,5 +13,8 @@
 - [ ] Modifier les routes 
   - [ ] routes vers le lien temporaire 
 - [ ] Modifier la base 
-  - [ ]  Modifier la table user 
-    - [ ] Ajouter une colonne verified bool ss
+  - [ ]  Creer une table token 
+    - [ ]  Id de l'user 
+    - [ ]  duree de vie 
+    - [ ]  Le token 
+    - [ ]  dateCreation
