@@ -175,7 +175,7 @@ class PublicationModel
              JOIN user u ON u.id = p.user_id
              WHERE p.status_id = 2
              ORDER BY supprimee_le DESC, p.id DESC
-             LIMIT' . self::PAR_PAGE . ' OFFSET ' . $offset
+             LIMIT ' . self::PAR_PAGE . ' OFFSET ' . $offset
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
