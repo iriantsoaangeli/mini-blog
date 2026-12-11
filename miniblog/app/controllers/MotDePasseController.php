@@ -71,6 +71,35 @@ class MotDePasseController extends BaseController
         $this->afficherReinitialisation($token, null);
     }
 
+    /** POST /password/reset/@token */
+    public function reinitialiser(string $token): void
+    {
+        if (!$this->csrfValide()) {
+            $this->app->halt(403, 'Formulaire expiré, rechargez la page.');
+            return;
+        }
+        $data = $this->app->request()->data;
+
+        try {
+            $this->motDePasseService->reinitialiser(
+                $token,
+                (string) ($data['nouveau'] ?? ''),
+                (string) ($data['confirmation'] ?? '')
+            );
+        } catch (MotDePasseInvalideException $e) {
+            // le lien reste valable : on réaffiche le formulaire avec l'erreur
+            $this->afficherReinitialisation($token, $e->getMessage());
+            return;
+        } catch (TokenInvalideException $e) {
+            $this->flash('erreur', $e->getMessage());
+            $this->app->redirect('/password/forgot');
+            return;
+        }
+
+        $this->flash('succes', 'Mot de passe modifié, connectez-vous.');
+        $this->app->redirect('/login');
+    }
+
     private function afficherReinitialisation(string $token, ?string $erreur): void
     {
         $this->afficher('reset', ['token' => $token, 'erreur' => $erreur], 'Nouveau mot de passe', ['auth']);
