@@ -146,7 +146,10 @@ CREATE TABLE tokens(
     token TEXT NOT NULL UNIQUE,
     creation DATETIME NOT NULL DEFAULT (datetime('now')),
     expiration DATETIME NOT NULL,
-    nouvel_email TEXT              -- NULL = certification de l'email actuel ; rempli = changement d'email à confirmer
+    nouvel_email TEXT,             -- NULL = certification de l'email actuel ; rempli = changement d'email à confirmer
+    -- 'certification' (email) ou 'reinitialisation' (mot de passe oublié) : chaque page n'accepte que son type
+    type TEXT NOT NULL DEFAULT 'certification' CHECK (type IN ('certification', 'reinitialisation')),
+    date_utilisation DATETIME      -- NULL = lien pas encore utilisé ; jamais supprimé (traçabilité)
 );
 
 CREATE INDEX idx_tokens_user ON tokens(user_id);
