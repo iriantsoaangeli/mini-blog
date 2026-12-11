@@ -5,11 +5,13 @@ namespace app\services;
 use app\models\TokenModel;
 use app\models\UserModel;
 use Exception;
+use PDOException;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 
 use app\services\exceptions\SessionException;
 use app\services\exceptions\EmailDejaCertifieException;
+use app\services\exceptions\EmailDejaUtiliseException;
 use app\services\exceptions\TokenInvalideException;
 use Ramsey\Uuid\Uuid;
 
@@ -66,14 +68,33 @@ class CertifierService
         }
     }
 
-    /** Passe email_certifie à 1 si le token est valide pour cet utilisateur */
+    /**
+     *   - sans nouvel_email : certifie l'email actuel (refusé s'il l'est déjà)
+     *   - avec nouvel_email : remplace l'email par la nouvelle adresse, certifiée, et l'historise
+     */
     public function certifier(string $token, int $id): void
     {
-        $this->verifierPasDejaCertifie($id);
-        if (!$this->verify($token, $id)) {
+        // getToken ne renvoie que les tokens non expirés (filtre SQL)
+        $ligne = $this->tokenModel->getToken($token, $id);
+        if ($ligne === null) {
             throw new TokenInvalideException('Lien de certification invalide ou expiré.');
         }
-        $this->userModel->marquerEmailCertifie($id);
+
+        if ($ligne['nouvel_email'] === null) {
+            $this->verifierPasDejaCertifie($id);
+            $this->userModel->marquerEmailCertifie($id);
+        } else {
+            // l'adresse a pu être prise par un autre compte depuis la demande :
+            try {
+                $this->userModel->remplacerEmailCertifie($id, $ligne['nouvel_email']);
+            } catch (PDOException $e) {
+                if ($e->getCode() !== '23000') {
+                    throw $e;   // erreur dans la base 
+                }
+                throw new EmailDejaUtiliseException('Cette adresse email est déjà utilisée.');
+            }
+        }
+
     }
 
     public function createToken(int $userId, string $token, int $minutes, ?string $nouvelEmail = null): void
