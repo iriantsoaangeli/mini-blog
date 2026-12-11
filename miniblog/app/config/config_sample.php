@@ -39,6 +39,10 @@ $app->set('flight.views.path', __DIR__ . $ds . '..' . $ds . 'views'); // set the
 $app->set('flight.views.extension', '.php'); // set the file extension for your view/template/ui files
 $app->set('flight.content_length', true); // if flight should send a content length header
 $app->set('miniblog.comptes_test', false); // if you want to enable test accounts, set this to true
+$app->set('miniblog.url', 'http://localhost:8000'); // adresse du site, sans / final (sert aux liens des mails)
+$app->set('mail.expediteur', 'ton-adresse@gmail.com'); // compte Gmail qui envoie les mails (aussi login SMTP)
+$app->set('smtp.host', 'smtp.gmail.com'); // serveur SMTP
+$app->set('smtp.pass', 'ton-mot-de-passe-application'); // mot de passe d'application Gmail, jamais le vrai mot de passe du compte
 
 /* 
  * Get Tracy up and running
