@@ -57,4 +57,11 @@ class CertifierService
 
         return $now < $expiration;
     }
+
+    public function createToken(int $userId, string $token, int $minutes): void
+    {
+        $expiration = new \DateTime();
+        $expiration->add(new \DateInterval("PT" . $minutes . "M"));
+        $this->tokenModel->createToken($userId, $token, $expiration->format('Y-m-d H:i:s'));
+    }
 }
