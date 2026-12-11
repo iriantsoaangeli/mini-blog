@@ -42,6 +42,7 @@ Légende : **PK** clé primaire · **FK** clé étrangère · **U** unique · Ob
 | role_id | INTEGER | oui | FK `role`, défaut 2 | Admin ou user ; jamais modifiable depuis le profil |
 | date_creation | TEXT | oui | défaut maintenant | Date d'inscription |
 | date_derniere_connexion | TEXT | non | | Dernière connexion réussie ; NULL = jamais connecté (KPI « connectés 24 h ») |
+| email_certifie | BOOLEAN | oui | défaut 0 | Passe à 1 quand le user ouvre à temps le lien reçu par mail |
 
 ### `user_activite` — historique des changements d'état d'un compte
 
@@ -64,6 +65,18 @@ Légende : **PK** clé primaire · **FK** clé étrangère · **U** unique · Ob
 | bloque_jusqua | TEXT | non | | Fin du blocage ; NULL = pas bloqué |
 
 Règle : plus de 5 échecs en 1 minute → bloqué 15 minutes ; une connexion réussie supprime la ligne.
+
+### `tokens` — liens de certification de l'e-mail
+
+| Colonne | Type | Oblig. | Contrainte | Description |
+|---|---|---|---|---|
+| id | INTEGER | oui | PK | Identifiant |
+| user_id | INTEGER | oui | FK `user` | Compte à certifier |
+| token | TEXT | oui | U | Empreinte SHA-256 de l'UUID v4 envoyé dans le lien (l'UUID lui-même n'est jamais stocké) |
+| creation | DATETIME | oui | défaut maintenant | Date de création du lien |
+| expiration | DATETIME | oui | | Après cette date, le lien est refusé |
+
+Règle : un lien n'est valable que pour son user et avant `expiration`. Une fois l'e-mail certifié, tout autre lien est refusé.
 
 ## Publications et commentaires
 
@@ -119,3 +132,4 @@ Règle : plus de 5 échecs en 1 minute → bloqué 15 minutes ; une connexion r�
 | idx_user_activite_user | user_activite(user_id) | Historique d'un compte |
 | idx_statut_publication_pub | statut_publication(publication_id) | Historique d'une publication, corbeille |
 | idx_comment_statut_comment | comment_statut(comment_id) | Historique d'un commentaire |
+| idx_tokens_user | tokens(user_id) | Tokens d'un user (vérification d'un lien de certification) |

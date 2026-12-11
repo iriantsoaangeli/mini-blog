@@ -16,6 +16,7 @@ Architecture en couches (FlightPHP) :
 | Publications | `/`, `/publication…` | PublicationController | PublicationService | PublicationModel, StatutPublicationModel, CommentModel |
 | Commentaires | `/publication/ID/commentaire`, `/commentaire/ID/supprimer` | CommentController | CommentService | CommentModel, StatutCommentModel |
 | Utilisateurs | `/user/ID`, `/profil…`, `/user/ID/suspendre`, `/user/ID/reactiver` | UserController | — | UserModel, UserActiviteModel, PublicationModel |
+| Certification de l'e-mail | `/certifier/envoyer`, `/certifier/<uuid>` | CertifierController | CertifierService, MailService | TokenModel, UserModel |
 | Administration | `/admin`, `/admin/corbeille…` | DashboardController | DashboardService, PublicationService | UserModel, PublicationModel, StatutPublicationModel, UserActiviteModel |
 | Transverse | toutes | BaseController | — | — (utilitaires : Format, Periode, Upload, ToucheurDeSession) |
 
@@ -24,7 +25,7 @@ Protection des routes (`app/config/routes.php`) :
 | Groupe | Middleware | Routes |
 |---|---|---|
 | Public | aucun | `/` (landing ou fil), `/login`, `/signup`, `/logout`, `/password/forgot` |
-| Connecté | AuthMiddleware | publications, commentaires, espace, profil |
+| Connecté | AuthMiddleware | publications, commentaires, espace, profil, certification de l'e-mail |
 | Admin | AdminMiddleware | suspendre / réactiver, tableau de bord, corbeille |
 
 ## Diagramme de classes
@@ -41,6 +42,7 @@ classDiagram
         #csrfValide() bool
         #flash(type, texte)
         #lireFiltres() array
+        #lireParPage(variable) int
         #paginer(total, page, parPage) array
         #afficher(vue, donnees, titre, css, ts)
         #afficherErreur(code, message)
@@ -53,6 +55,8 @@ classDiagram
         +inscrire()
         +logout()
         +motDePasseOublie()
+        +afficherLogin(erreur, email)
+        +afficherInscription(erreurs, valeurs)
     }
     class PublicationController {
         +accueil()
@@ -61,10 +65,12 @@ classDiagram
         +supprimer(id)
         +formModifier(id)
         +modifier(id)
+        +afficherDetail(post, erreurCom, ancienCom)
     }
     class CommentController {
         +commenter(id)
         +supprimer(id)
+        +service() CommentService
     }
     class UserController {
         +espace(id)
@@ -85,6 +91,11 @@ classDiagram
     BaseController <|-- CommentController
     BaseController <|-- UserController
     BaseController <|-- DashboardController
+    class CertifierController {
+        +sendEmail()
+        +certifierEmail(token)
+    }
+    BaseController <|-- CertifierController
 
     class AuthMiddleware {
         +before(params)
@@ -102,10 +113,28 @@ classDiagram
     class PublicationService {
         +changerStatut(id, statut, adminId)
         +historiqueStatut(id) array
+        +getPublications() array
     }
     class CommentService {
         +commenter(publicationId, userId, contenu)
         +changerStatut(id, statut, adminId)
+    }
+    class CertifierService {
+        +genToken() string
+        +createToken(userId, token, minutes)
+        +envoyerEmailCertification(email, token)
+        +verify(token, id) bool
+        +verifierPasDejaCertifie(id)
+        +certifier(token, id)
+    }
+    class MailService {
+        +rendre(vue, donnees) string
+    }
+    class UserService {
+        +creerUser(username, email, password)
+        +changerActivite(userId, activiteId, adminId)
+        +historiqueActivite(userId) array
+        +getUsers() array
     }
     class DashboardService {
         +kpi() array
@@ -123,18 +152,20 @@ classDiagram
         +modifierActivite(id, activite, adminId)
         +modifierMotDePasse(id, hash)
         +modifierEmail(id, email)
+        +marquerEmailCertifie(id)
         +majDerniereConnexion(id)
         +compter()
         +compterParActivite(a)
         +compterInscritsAvant(date)
         +compterInscritsParTranche(debut, fin, unite, decalage)
         +compterConnectesParTranche(debut, fin, unite, decalage)
-        +listerPourAdmin()
+        +listerPourAdmin(page, parPage)
     }
     class LoginTentativeModel {
         +estBloque(email, ip)
         +enregistrerEchec(email, ip)
         +supprimer(email, ip)
+        +getBloc() int
     }
     class UserActiviteModel {
         +listerParUser(userId)
@@ -143,18 +174,20 @@ classDiagram
     }
     class PublicationModel {
         +trouverParId(id)
-        +lister(...)
+        +lister(..., page, parPage)
         +compter(...)
-        +listerParUser(...)
+        +listerParUser(..., page, parPage)
         +compterParUser(...)
         +creer(userId, texte, fichier)
         +modifierTexte(id, texte)
         +modifierStatut(id, statut)
-        +listerPourAdmin(jours)
+        +listerPourAdmin(jours, page, tri, parPage)
+        +compterPourAdmin(jours)
         +compterEntre(debut, fin)
         +compterParTranche(debut, fin, unite, decalage)
         +compterParHeure(debut, fin, decalage)
-        +listerSupprimees()
+        +listerSupprimees(page, parPage)
+        +compteSupprimees()
         +supprimerDefinitivement(id)
     }
     class StatutPublicationModel {
@@ -170,6 +203,15 @@ classDiagram
     class StatutCommentModel {
         +ajouter(id, ancien, adminId)
         +listerParComment(id)
+    }
+    class TokenModel {
+        +createToken(userId, token, expiration)
+        +getToken(token, id) array
+    }
+    class ReferentielModel {
+        +listerRoles() array
+        +listerActivites() array
+        +listerStatuts() array
     }
 
     AuthController --> AuthService
@@ -193,7 +235,15 @@ classDiagram
     DashboardService --> UserActiviteModel
     DashboardController --> Periode
     AuthMiddleware --> UserModel
+    CertifierController --> CertifierService
+    CertifierService --> MailService
+    CertifierService --> TokenModel
+    CertifierService --> UserModel
+    UserService --> UserModel
+    UserService --> UserActiviteModel
 ```
+
+> `UserService` existe mais aucun contrôleur ne l'appelle encore.
 
 ## Modèles → tables
 
@@ -206,6 +256,7 @@ classDiagram
 | StatutPublicationModel | `statut_publication` |
 | CommentModel | `comment` |
 | StatutCommentModel | `comment_statut` |
+| TokenModel | `tokens` |
 | ReferentielModel | `role`, `activite`, `statut` |
 
 ## Utilitaires (`app/utils/`)
@@ -216,3 +267,16 @@ classDiagram
 | Periode | période du tableau de bord lue dans l'URL (`?periode=…&mode=…&decalage=…`) ; `enUtc()` : date locale → UTC pour un `WHERE` |
 | Upload | `image()` : vérifie le type réel et la taille, enregistre sous un nom aléatoire |
 | ToucheurDeSession | démarre / détruit la session |
+
+## Exceptions métier (`app/services/exceptions/`)
+
+Lancées surtout par les services (et par `ToucheurDeSession`), attrapées par les contrôleurs pour afficher un message.
+
+| Exception | Lancée quand |
+|---|---|
+| CompteSuspenduException | connexion à un compte suspendu |
+| CredentialsException | email ou mot de passe incorrect, ou inscription refusée |
+| TropDeTentativesException | trop d'échecs de connexion (voir `login_tentative`) |
+| SessionException | la session ne peut pas être démarrée ou détruite |
+| EmailDejaCertifieException | demande de certification alors que l'e-mail est déjà certifié |
+| TokenInvalideException | lien de certification inconnu, expiré ou d'un autre user |
