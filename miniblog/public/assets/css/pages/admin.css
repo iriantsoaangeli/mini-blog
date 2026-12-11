@@ -94,6 +94,21 @@
     gap: var(--espace-m);
 }
 
+/* Corbeille : actions de la même couleur que les liens (extrait) */
+.corbeille__actions .lien-discret,
+.corbeille__actions .lien-supprimer {
+    color: var(--couleur-accent);
+}
+
+.corbeille__actions .lien-discret:hover {
+    color: var(--couleur-texte);          /* même survol que les <a> */
+}
+
+.corbeille__actions .lien-supprimer:hover,
+.corbeille__actions .lien-supprimer:focus-visible {
+    color: var(--couleur-danger);         /* garde le rouge : c'est irréversible */
+}
+
 .raccourcis {
     margin-top: var(--espace-xl);
 }
