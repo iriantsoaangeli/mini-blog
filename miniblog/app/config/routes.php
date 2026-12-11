@@ -92,4 +92,6 @@ $app->map('error', function (Throwable $e) use ($app): void {
 
 // Verification par token 
 
-$router->get('/certifier',[$certifier,'sendEmail']);
+// envoie le mail ; le lien du mail mène à /certifier/<uuid>
+$router->get('/certifier/envoyer', [$certifier, 'sendEmail']);
+$router->get('/certifier/@token:[0-9a-f-]{36}', [$certifier, 'certifierEmail']);
