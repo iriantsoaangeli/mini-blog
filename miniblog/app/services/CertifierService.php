@@ -43,8 +43,7 @@ class CertifierService
 
     public function verify(string $token,int $id): bool
     {
-        $hashedToken = hash('sha256', $token);
-        $result = $this->tokenModel->getToken($hashedToken, $id);
+        $result = $this->tokenModel->getToken($token, $id);
 
         return ($result == null || !$result || !$this->checkDate($result)) ? false : true;
     }
