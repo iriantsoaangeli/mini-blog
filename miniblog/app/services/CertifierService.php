@@ -21,17 +21,17 @@ class CertifierService
         $this->mailService = $mailService;
     }
 
-    public function generateCertifierToken(): string
+    public function genToken(): string
     {
         return Uuid::uuid4()->toString();
     }
 
-    public function sendCertifierEmail(string $email)
+    public function envoyerEmailCertification(string $email)
     {
         $uid =
             $subject = "Certifier votre adresse email";
         $html = "<p>Bonjour,</p>
-<p>Veuillez cliquer sur le lien ci-dessous pour certifier votre adresse email : <a href='http://localhost/certifier?token=" . $this->generateCertifierToken() . "'>Certifier</a></p>";
+<p>Veuillez cliquer sur le lien ci-dessous pour certifier votre adresse email : <a href='http://localhost/certifier?token=" . $this->genToken() . "'>Certifier</a></p>";
 
         try {
             $this->mailService->setupMail($this->mailer, $email, $subject, $html);
