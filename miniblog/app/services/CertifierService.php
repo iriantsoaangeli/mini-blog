@@ -16,7 +16,7 @@ class CertifierService
 
     private PHPMailer $mailer;
 
-    public function __construct(private MailService $mailService)
+    public function __construct(private MailService $mailService, private TokenModel $tokenModel)
     {
         $this->mailer = new PHPMailer(true);
         $this->mailService = $mailService;
