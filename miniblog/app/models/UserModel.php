@@ -7,7 +7,6 @@ use flight\database\SimplePdo;
 
 class UserModel
 {
-    public const PAR_PAGE = 10;
 
     protected SimplePdo $db;
 
@@ -105,9 +104,9 @@ class UserModel
         )->fetchAll(\PDO::FETCH_KEY_PAIR);
     }
 
-    public function listerPourAdmin(int $page = 1): array
+    public function listerPourAdmin(int $page, int $parPage): array
     {
-        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
+        $offset = (max(1, $page) - 1) * $parPage;
         return $this->db->runQuery(
             'SELECT u.id, u.username, u.email, u.date_creation, u.activite_id, a.libelle AS activite,
                     COUNT(p.id) AS nb_publications
@@ -117,7 +116,7 @@ class UserModel
              WHERE u.role_id = 2
              GROUP BY u.id
              ORDER BY u.username
-             LIMIT ' . self::PAR_PAGE . ' OFFSET ' . $offset
+             LIMIT ' . $parPage . ' OFFSET ' . $offset
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 

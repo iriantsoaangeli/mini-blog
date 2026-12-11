@@ -8,7 +8,6 @@ use flight\database\SimplePdo;
 class PublicationModel
 {
     protected SimplePdo $db;
-    public const PAR_PAGE = 10;
 
     public function __construct(SimplePdo $db)
     {
@@ -49,15 +48,15 @@ class PublicationModel
     }
 
     public function lister(?int $jours = null, ?int $userId = null, string $tri = 'desc',
-                           string $recherche = '', string $dans = 'contenu', int $page = 1): array
+                           string $recherche = '', string $dans = 'contenu', int $page = 1, int $parPage = 5): array
     {
         [$from, $params] = $this->filtresFil($jours, $userId, $recherche, $dans);
         $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
-        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
+        $offset = (max(1, $page) - 1) * $parPage;
 
         return $this->db->runQuery(
             "SELECT p.*, u.username{$from} ORDER BY p.date_publication {$ordre}, p.id {$ordre}
-             LIMIT " . self::PAR_PAGE . ' OFFSET ' . $offset,
+             LIMIT " . $parPage . ' OFFSET ' . $offset,
             $params
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -79,15 +78,15 @@ class PublicationModel
         return [$sql, $params];
     }
 
-    public function listerParUser(int $userId, ?int $jours = null, string $tri = 'desc', int $page = 1): array
+    public function listerParUser(int $userId, ?int $jours = null, string $tri = 'desc', int $page = 1, int $parPage = 5): array
     {
         [$from, $params] = $this->filtresUser($userId, $jours);
         $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
-        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
+        $offset = (max(1, $page) - 1) * $parPage;
 
         return $this->db->runQuery(
             "SELECT *{$from} ORDER BY date_publication {$ordre}, id {$ordre}
-             LIMIT " . self::PAR_PAGE . ' OFFSET ' . $offset,
+             LIMIT " . $parPage . ' OFFSET ' . $offset,
             $params
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -130,17 +129,17 @@ class PublicationModel
         return [$from, $params];
     }
 
-    public function listerPourAdmin(?int $jours, int $page = 1, string $tri = 'desc'): array
+    public function listerPourAdmin(?int $jours, int $page, string $tri, int $parPage): array
     {
         [$from, $params] = $this->filtresAdmin($jours);
         $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
-        $offset = (max(1, $page) - 1) * self::PAR_PAGE;
+        $offset = (max(1, $page) - 1) * $parPage;
 
         return $this->db->runQuery(
             'SELECT p.id, p.texte, p.date_publication, p.status_id, u.username, s.libelle AS statut'
             . $from
             . " ORDER BY p.date_publication {$ordre}, p.id {$ordre}
-               LIMIT " . self::PAR_PAGE . ' OFFSET ' . $offset,
+               LIMIT " . $parPage . ' OFFSET ' . $offset,
             $params
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -189,9 +188,9 @@ class PublicationModel
         return (int) $this->db->runQuery('SELECT COUNT(*) FROM publication WHERE status_id = 2')->fetchColumn();
     }
 
-    public function listerSupprimees(int $page = 1): array
+    public function listerSupprimees(int $page, int $parPage): array
     {
-        $offset = (max(1, $page) -1) * self::PAR_PAGE;
+        $offset = (max(1, $page) -1) * $parPage;
         return $this->db->runQuery(
             'SELECT p.id, p.texte, p.date_publication, u.username,
                     (SELECT MAX(sp.date_changement) FROM statut_publication sp WHERE sp.publication_id = p.id) AS supprimee_le
@@ -199,7 +198,7 @@ class PublicationModel
              JOIN user u ON u.id = p.user_id
              WHERE p.status_id = 2
              ORDER BY supprimee_le DESC, p.id DESC
-             LIMIT ' . self::PAR_PAGE . ' OFFSET ' . $offset
+             LIMIT ' . $parPage . ' OFFSET ' . $offset
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
