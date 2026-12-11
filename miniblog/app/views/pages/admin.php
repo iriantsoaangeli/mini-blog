@@ -11,7 +11,6 @@ use app\utils\Periode;
  * @var array  $heures
  * @var array  $users
  * @var array  $publications
- * @var array  $options
  * @var string $filtre
  * @var string $tri
  * @var array  $pagination
@@ -149,7 +148,14 @@ $donneesGraphiques = json_encode([
 
 <section class="admin__section" aria-labelledby="titre-publications">
     <h2 class="section__titre" id="titre-publications">Publications</h2>
-    <?php $this->render('partials/filtres', ['options' => $options, 'filtre' => $filtre, 'tri' => $tri, 'ordreTri' => [], 'caches' => [...$periode->parametres(), ...array_intersect_key($parametresPeriode, ['parPage' => 0, 'parPagePublication' => 0])]]) ?>
+    <?php $this->render('partials/filtre-pilules', [
+        'filtre' => $filtre,
+        'tri' => $tri,
+        'parametres' => $parametresPublications,
+        'pageVariable' => 'pagePublication',
+        'ancre' => 'titre-publications',
+        'total' => $paginationPublication['total'],
+    ]) ?>
     <?php if ($publications): ?>
         <div class="tableau-cadre">
             <table class="tableau">

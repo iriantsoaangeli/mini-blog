@@ -31,10 +31,10 @@ abstract class BaseController
     }
 
     protected const PERIODES = [
-        'periode-1' => 'Dernières 24 h',
-        'periode-7' => '7 derniers jours',
-        'periode-30' => '30 derniers jours',
-        'periode-365' => '12 derniers mois',
+        'periode-1' => '24 h',
+        'periode-7' => '7 jours',
+        'periode-30' => '30 jours',
+        'periode-365' => '12 mois',
     ];
 
     protected const PAR_PAGE_CHOIX = [3, 5, 10];
@@ -105,6 +105,7 @@ abstract class BaseController
         $this->app->view()->set('userConnecte', $this->userConnecte());
         $this->app->view()->set('csrf', $_SESSION['csrf']);
         $this->app->view()->set('parPageChoix', self::PAR_PAGE_CHOIX);
+        $this->app->view()->set('periodes', self::PERIODES);
         $this->app->view()->set('flash', $_SESSION['flash'] ?? null);
         unset($_SESSION['flash']);
 

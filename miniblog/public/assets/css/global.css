@@ -535,6 +535,39 @@ textarea.champ {
     outline-offset: 3px;
 }
 
+/* Filtre en une ligne (guide §23) : des liens en forme de pilule */
+.filtre-pilules {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-xs);
+    margin: var(--espace-l) 0 var(--espace-xs);
+}
+
+.filtre-pilules .pilule__texte {
+    text-decoration: none;
+}
+
+.filtre-pilules .pilule__texte:hover {
+    border-color: var(--couleur-accent);
+}
+
+.filtre-pilules .pilule__texte[aria-current="true"] {
+    background: var(--couleur-texte);
+    border-color: var(--couleur-texte);
+    color: var(--couleur-fond);
+}
+
+.filtre-pilules__tri {
+    margin-left: auto;   /* le tri à droite */
+}
+
+.filtre-pilules__note {
+    margin-bottom: var(--espace-m);
+    font-size: .875rem;
+    color: var(--couleur-secondaire);
+}
+
 /* --------------------------------------------------------------------------
    8. Posts (bloc éditorial)
    -------------------------------------------------------------------------- */

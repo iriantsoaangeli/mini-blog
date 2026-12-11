@@ -39,9 +39,7 @@ class UserController extends BaseController
         $this->afficher('espace', [
             'proprietaire' => $proprietaire,
             'posts' => $posts,
-            'options' => [
-                'Période' => self::PERIODES,
-            ],
+            'total' => $total,
             'filtre' => $f['filtre'],
             'tri' => $f['tri'],
             'estAdmin' => $this->estAdmin(),

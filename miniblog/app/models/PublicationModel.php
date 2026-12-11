@@ -116,22 +116,23 @@ class PublicationModel
         $this->db->runQuery('UPDATE publication SET status_id = ? WHERE id = ?', [$statutId, $id]);
     }
 
-    private function filtresAdmin(?int $jours): array
+    /** $depuis : date UTC de début, ou null = toutes */
+    private function filtresAdmin(?string $depuis): array
     {
         $from   = ' FROM publication p
                     JOIN user u ON u.id = p.user_id
                     JOIN statut s ON s.id = p.status_id';
         $params = [];
-        if ($jours !== null) {
-            $from    .= " WHERE p.date_publication >= datetime('now', ?)";
-            $params[] = "-{$jours} days";
+        if ($depuis !== null) {
+            $from    .= ' WHERE p.date_publication >= ?';
+            $params[] = $depuis;
         }
         return [$from, $params];
     }
 
-    public function listerPourAdmin(?int $jours, int $page, string $tri, int $parPage): array
+    public function listerPourAdmin(?string $depuis, int $page, string $tri, int $parPage): array
     {
-        [$from, $params] = $this->filtresAdmin($jours);
+        [$from, $params] = $this->filtresAdmin($depuis);
         $ordre  = $tri === 'asc' ? 'ASC' : 'DESC';
         $offset = (max(1, $page) - 1) * $parPage;
 
@@ -144,9 +145,9 @@ class PublicationModel
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function compterPourAdmin(?int $jours): int
+    public function compterPourAdmin(?string $depuis): int
     {
-        [$from, $params] = $this->filtresAdmin($jours);
+        [$from, $params] = $this->filtresAdmin($depuis);
         return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 

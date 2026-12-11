@@ -2,7 +2,8 @@
 /**
  * @var ?array  $userConnecte
  * @var array   $posts
- * @var array   $options
+ * @var ?array  $auteur
+ * @var int     $total
  * @var ?string $erreur
  * @var string  $ancienTexte
  * @var string  $filtre
@@ -56,14 +57,13 @@
     <button class="bouton" type="submit">Rechercher</button>
 </form>
 
-<?php $this->render('partials/filtres', [
-    'options'  => $options,
-    'filtre'   => $filtre,
-    'tri'      => $tri,
-    'ordreTri' => ['desc', 'asc'],
-    'q'        => $q,
-    'dans'     => $dans,
-    'caches'   => ['parPage' => $parametres['parPage']],
+<?php $this->render('partials/filtre-pilules', [
+    'filtre'     => $filtre,
+    'tri'        => $tri,
+    'parametres' => $parametres,
+    'ancre'      => 'fil',
+    'auteur'     => $auteur,
+    'total'      => $total,
 ]) ?>
 
 <?php if ($posts): ?>

@@ -4,7 +4,7 @@ use app\utils\Format;
 /**
  * @var array $proprietaire
  * @var array $posts
- * @var array $options
+ * @var int $total
  * @var array $pagination
  * @var array $parametres
  * @var bool  $estAdmin
@@ -47,12 +47,12 @@ use app\utils\Format;
     </section>
 <?php endif ?>
 
-<?php $this->render('partials/filtres', [
-    'options'  => $options,
-    'filtre'   => $filtre,
-    'tri'      => $tri,
-    'ordreTri' => ['asc', 'desc'],
-    'caches'   => ['parPage' => $parametres['parPage']],
+<?php $this->render('partials/filtre-pilules', [
+    'filtre'     => $filtre,
+    'tri'        => $tri,
+    'parametres' => $parametres,
+    'ancre'      => 'publications',
+    'total'      => $total,
 ]) ?>
 
 <?php if ($posts): ?>

@@ -192,11 +192,11 @@ class PublicationController extends BaseController
     private function afficherAccueil(?string $erreur = null, string $ancienTexte = ''): void
     {
         $f = $this->lireFiltres();
-        $options = ['Période' => self::PERIODES];
+        $auteur = null;
         if ($f['userId'] !== null) {
-            $auteur = (new UserModel($this->app->db()))->trouverParId($f['userId']);
-            if ($auteur !== null) {
-                $options['Utilisateur'] = ['user-' . $auteur['id'] => $auteur['username']];
+            $trouve = (new UserModel($this->app->db()))->trouverParId($f['userId']);
+            if ($trouve !== null) {
+                $auteur = ['valeur' => 'user-' . $trouve['id'], 'libelle' => $trouve['username']];
             } else {
                 // pas d'user pas de filtre
                 $f['filtre'] = '';
@@ -212,7 +212,8 @@ class PublicationController extends BaseController
 
         $this->afficher('accueil', [
             'posts' => $posts,
-            'options' => $options,
+            'auteur' => $auteur,
+            'total' => $total,
             'filtre' => $f['filtre'],
             'tri' => $f['tri'],
             'erreur' => $erreur,

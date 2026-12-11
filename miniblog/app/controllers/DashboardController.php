@@ -22,18 +22,18 @@ class DashboardController extends BaseController
         $f = $this->lireFiltres();
         $kpi = $dashboard->kpi();
         $periode = Periode::depuisRequete($this->app->request()->query->getData());
+        $filtre = $f['jours'] !== null ? $f['filtre'] : '';   // seule une durée a du sens ici
+        $depuis = $f['jours'] !== null ? Periode::enUtc(new \DateTimeImmutable("-{$f['jours']} days")) : null;
 
         $parPageUsers = $this->lireParPage();
         $parPagePublication = $this->lireParPage('parPagePublication');
         $paginationUsers = $this->paginer($users->compter(), $f['page'], $parPageUsers);
         $pagePublication = max(1, (int) ($this->app->request()->query['pagePublication'] ?? 1));
         $paginationPublication = $this->paginer(
-            $publications->compterPourAdmin($f['jours']),
+            $publications->compterPourAdmin($depuis),
             $pagePublication,
             $parPagePublication
         );
-
-        $filtre = $f['userId'] !== null ? '' : $f['filtre'];   // seule la période a du sens ici
 
         $this->afficher('admin', [
             'kpi' => $kpi,
@@ -43,15 +43,14 @@ class DashboardController extends BaseController
             'calendrier' => $dashboard->calendrier($periode),
             'heures' => $dashboard->heures($periode),
             'users' => $users->listerPourAdmin($paginationUsers['page'], $parPageUsers),
-            'publications' => $publications->listerPourAdmin($f['jours'], $paginationPublication['page'], $f['tri'], $parPagePublication),
-            'options' => ['Période' => self::PERIODES],
+            'publications' => $publications->listerPourAdmin($depuis, $paginationPublication['page'], $f['tri'], $parPagePublication),
             'filtre' => $filtre,
             'tri' => $f['tri'],
             'pagination' => $paginationUsers,
             'paginationPublication' => $paginationPublication,
             // Chaque pagination garde la page de l'autre liste et le filtre dans ses liens
-            'parametresUsers' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page'], 'parPagePublication' => $parPagePublication],
-            'parametresPublications' => [...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page'], 'parPage' => $parPageUsers],
+            'parametresUsers' => array_filter([...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page'], 'parPagePublication' => $parPagePublication]),
+            'parametresPublications' => array_filter([...$periode->parametres(), 'filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page'], 'parPage' => $parPageUsers]),
             // Valeurs par défaut (tri desc, page 1) retirées : l'URL reste courte
             'parametresPeriode' => array_filter([
                 'filtre' => $filtre,
