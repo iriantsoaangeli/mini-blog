@@ -55,6 +55,11 @@ class UserModel
         $this->db->runQuery('UPDATE user SET email = ? WHERE id = ?', [$email, $id]);
     }
 
+    public function marquerEmailCertifie(int $id): void
+    {
+        $this->db->runQuery('UPDATE user SET email_certifie = 1 WHERE id = ?', [$id]);
+    }
+
     public function compter(): int
     {
         return (int) $this->db->runQuery('SELECT COUNT(*) FROM user WHERE role_id = 2')->fetchColumn();
