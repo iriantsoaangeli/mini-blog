@@ -147,7 +147,7 @@ $donneesGraphiques = json_encode([
 
 <section class="admin__section" aria-labelledby="titre-publications">
     <h2 class="section__titre" id="titre-publications">Publications</h2>
-    <?php $this->render('partials/filtres', ['options' => $options, 'filtre' => $filtre, 'tri' => $tri, 'ordreTri' => [], 'caches' => $periode->parametres()]) ?>
+    <?php $this->render('partials/filtres', ['options' => $options, 'filtre' => $filtre, 'tri' => $tri, 'ordreTri' => [], 'caches' => [...$periode->parametres(), ...array_intersect_key($parametresPeriode, ['parPage' => 0, 'parPagePublication' => 0])]]) ?>
     <?php if ($publications): ?>
         <table class="tableau">
             <thead><tr><th>Auteur</th><th>Extrait</th><th>Date</th><th>Statut</th><th></th></tr></thead>
@@ -173,7 +173,7 @@ $donneesGraphiques = json_encode([
     <?php else: ?>
         <p class="vide">Aucune publication sur cette période</p>
     <?php endif ?>
-    <?php $this->render('partials/pagination', ['pagination' => $paginationPublication, 'parametres' => $parametresPublications, 'pageVariable' => 'pagePublication', 'ancre' => 'titre-publications']) ?>
+    <?php $this->render('partials/pagination', ['pagination' => $paginationPublication, 'parametres' => $parametresPublications, 'pageVariable' => 'pagePublication', 'parPageVariable' => 'parPagePublication', 'ancre' => 'titre-publications']) ?>
 </section>
 
 <p class="raccourcis">

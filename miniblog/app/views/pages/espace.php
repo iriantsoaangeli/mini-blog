@@ -52,6 +52,7 @@ use app\utils\Format;
     'filtre'   => $filtre,
     'tri'      => $tri,
     'ordreTri' => ['asc', 'desc'],
+    'caches'   => ['parPage' => $parametres['parPage']],
 ]) ?>
 
 <?php if ($posts): ?>

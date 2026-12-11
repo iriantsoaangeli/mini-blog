@@ -44,6 +44,7 @@
 <form class="recherche" method="get" role="search">
     <?php if ($filtre !== ''): ?><input type="hidden" name="filtre" value="<?php $this->e($filtre) ?>"><?php endif ?>
     <input type="hidden" name="tri" value="<?php $this->e($tri) ?>">
+    <input type="hidden" name="parPage" value="<?= $parametres['parPage'] ?>">
     <label class="visuellement-cache" for="q">Rechercher</label>
     <input class="champ recherche__champ" type="search" id="q" name="q" value="<?php $this->e($q) ?>"
         maxlength="100" placeholder="Rechercher…">
@@ -62,6 +63,7 @@
     'ordreTri' => ['desc', 'asc'],
     'q'        => $q,
     'dans'     => $dans,
+    'caches'   => ['parPage' => $parametres['parPage']],
 ]) ?>
 
 <?php if ($posts): ?>
