@@ -811,3 +811,8 @@ a.post__auteur--moi:focus-visible {
         padding-top: var(--espace-m);
     }
 }
+
+/* Ancre (#…) : la cible ne colle pas au bord de l'écran */
+:target {
+    scroll-margin-top: var(--espace-m);
+}
