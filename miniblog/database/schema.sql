@@ -145,7 +145,8 @@ CREATE TABLE tokens(
     user_id INTEGER NOT NULL REFERENCES user(id) ,
     token TEXT NOT NULL UNIQUE,
     creation DATETIME NOT NULL DEFAULT (datetime('now')),
-    expiration DATETIME NOT NULL
+    expiration DATETIME NOT NULL,
+    nouvel_email TEXT              -- NULL = certification de l'email actuel ; rempli = changement d'email à confirmer
 );
 
 CREATE INDEX idx_tokens_user ON tokens(user_id);
