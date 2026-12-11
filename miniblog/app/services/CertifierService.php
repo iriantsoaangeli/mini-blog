@@ -50,15 +50,17 @@ class CertifierService
 
     public function checkDate(array $tokenData): bool
     {
-        $expiration = new \DateTime($tokenData['expiration']);
-        $now = new \DateTime();
+        // expiration stockée en UTC, comme datetime('now') de SQLite
+        $utc = new \DateTimeZone('UTC');
+        $expiration = new \DateTime($tokenData['expiration'], $utc);
+        $now = new \DateTime('now', $utc);
 
         return $now < $expiration;
     }
 
     public function createToken(int $userId, string $token, int $minutes): void
     {
-        $expiration = new \DateTime();
+        $expiration = new \DateTime('now', new \DateTimeZone('UTC'));
         $expiration->add(new \DateInterval("PT" . $minutes . "M"));
         $this->tokenModel->createToken($userId, $token, $expiration->format('Y-m-d H:i:s'));
     }
