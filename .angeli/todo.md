@@ -10,4 +10,5 @@
 - [ ] Modifier UserModel
   - [ ] Ajouter une fonction verifyEmail(string token , int id) throws credentialsException
 
-
+- [ ] Modifier les routes 
+  - [ ] routes vers le lien temporaire 
