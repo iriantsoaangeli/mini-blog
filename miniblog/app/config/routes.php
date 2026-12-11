@@ -72,7 +72,11 @@ $router->post('/login', [$auth, 'login']);
 $router->get('/signup', [$auth, 'formInscription']);
 $router->post('/signup', [$auth, 'inscrire']);
 $router->post('/logout', [$auth, 'logout']);
-$router->get('/password/forgot', [$auth, 'motDePasseOublie']);
+// mot de passe oublié : demande du lien, puis choix du nouveau mot de passe via le lien du mail
+$router->get('/password/forgot', [$motDePasse, 'formOubli']);
+$router->post('/password/forgot', [$motDePasse, 'envoyerLien']);
+$router->get('/password/reset/@token:[0-9a-f-]{36}', [$motDePasse, 'formReinitialisation']);
+$router->post('/password/reset/@token:[0-9a-f-]{36}', [$motDePasse, 'reinitialiser']);
 
 // Pages d'erreur : même layout que le site ; halt() envoie la page et arrête le script
 $app->map('pageErreur', function (int $code, string $message) use ($app): void {
