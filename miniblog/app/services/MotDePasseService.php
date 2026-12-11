@@ -57,6 +57,27 @@ class MotDePasseService
         $this->trouverLien($token);
     }
 
+    /**
+     * Change le mot de passe et marque le lien utilisé, en une seule transaction.
+     * Lien vérifié d'abord : un lien invalide renvoie vers la demande, quel que soit le mot de passe saisi.
+     */
+    public function reinitialiser(string $token, string $nouveau, string $confirmation): void
+    {
+        $lien = $this->trouverLien($token);
+
+        if (mb_strlen($nouveau) < self::LONGUEUR_MIN) {
+            throw new MotDePasseInvalideException('Le mot de passe doit faire au moins ' . self::LONGUEUR_MIN . ' caractères.');
+        }
+        if ($confirmation !== $nouveau) {
+            throw new MotDePasseInvalideException('Les deux mots de passe ne sont pas identiques.');
+        }
+
+        $this->db->transaction(function () use ($lien, $nouveau) {
+            $this->userModel->modifierMotDePasse((int) $lien['user_id'], password_hash($nouveau, PASSWORD_BCRYPT));
+            $this->tokenModel->marquerUtilise((int) $lien['id']);
+        });
+    }
+
     private function trouverLien(string $token): array
     {
         $lien = $this->tokenModel->trouverReinitialisation($token);
