@@ -10,7 +10,7 @@ use Exception;
 class MailService
 {
 
-    function setupMail($mail, $destinataire, $sujet, $html)
+    function setupMail(object $mail, string $destinataire, string $sujet, string $html)
     {
         try {
             $mail->isSMTP();
@@ -22,7 +22,7 @@ class MailService
             $mail->Port       = 587;
             $mail->CharSet    = 'UTF-8';
 
-            $mail->setFrom(getenv('SMTP_USER'), 'Mon Site');
+            $mail->setFrom(getenv('SMTP_USER'), 'Miniblog');
             $mail->addAddress($destinataire);
 
             $mail->isHTML(true);
