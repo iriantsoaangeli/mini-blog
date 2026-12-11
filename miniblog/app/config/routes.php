@@ -1,6 +1,7 @@
 <?php
 
 use app\controllers\AuthController;
+use app\controllers\CertifierController;
 use app\controllers\CommentController;
 use app\controllers\DashboardController;
 use app\controllers\PublicationController;
@@ -24,6 +25,8 @@ $user = new UserController($app);
 $dashboard = new DashboardController($app);
 $users = new UserModel($app->db());
 $auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db())));
+
+$certifier = new CertifierController($app);
 
 $connecte = new AuthMiddleware($app);
 $admin = new AdminMiddleware($app);
@@ -85,3 +88,8 @@ $app->map('error', function (Throwable $e) use ($app): void {
     Debugger::log($e, Debugger::EXCEPTION);
     $app->pageErreur(500, 'Une erreur est survenue. Réessaie plus tard.');
 });
+
+
+// Verification par token 
+
+$router->get('/certifier',[$certifier,'sendEmail']);
