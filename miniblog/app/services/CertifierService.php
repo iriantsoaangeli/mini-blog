@@ -6,7 +6,7 @@ use Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 
-use Exception\app\services\exceptions\SessionException;
+use app\services\exceptions\SessionException;
 use Ramsey\Uuid\Uuid;
 
 
