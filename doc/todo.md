@@ -238,7 +238,7 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
   
 
 ## Dashboard 
-- [ ] Changer le design
+- [x] Changer le design
 - [x] changement corbeille :
   - [x] fonction:
     - [x] compteSupprimees: compter le nombre de compte avec un status = 2
@@ -252,10 +252,24 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
   - [x] applique changement dans:
     - [x] accueil
     - [x] dashboard
-  - [ ] retour a l'envoyeur
-    - [ ] un call a une pagination renvoye vers le meme div d'ou ca vient grace a #
-- [ ] probleme constate:
-  - [ ] fuseau horaire de comparaison entre base et php, pas la meme fuseau horaire ?
+
+## Design
+- [x] amelioration accueil:
+  - [x] pagination assorti
+  - [x] mise d'ancre (retour pagination clean)
+- [x] modification css pour la version mobile
+- [x]
+
+## fuseau horaire
+- [x] probleme constate:
+  - [x] fuseau horaire de comparaison entre base et php, pas la meme fuseau horaire ?
+
+## livrables
+- [x] finitions des livrables
+  - [x] dictionnaire des classes
+    - [x] tableau des classes en vues
+  - [x] dictionnaire des donnees
+    - [x] tableau des tables en modele conceptuelle
 
 ## Verification par mail :
 - [ ] Verifier mail 
