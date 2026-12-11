@@ -22,6 +22,7 @@ DROP TABLE IF EXISTS comment;
 DROP TABLE IF EXISTS statut_publication;
 DROP TABLE IF EXISTS publication;
 DROP TABLE IF EXISTS user_activite;
+DROP TABLE IF EXISTS historique_mail;
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS statut;
 DROP TABLE IF EXISTS activite;
@@ -150,3 +151,13 @@ CREATE TABLE tokens(
 CREATE INDEX idx_tokens_user ON tokens(user_id);
 
 ALTER TABLE user ADD COLUMN email_certifie BOOLEAN NOT NULL DEFAULT 0;
+
+-- Historique des changements d'email (trace seulement, aucun blocage)
+CREATE TABLE historique_mail (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_changement  TEXT NOT NULL DEFAULT (datetime('now')),
+    user_id          INTEGER NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+    ancien_email     TEXT NOT NULL,
+    nouvel_email     TEXT NOT NULL
+);
+CREATE INDEX idx_historique_mail_user ON historique_mail(user_id);
