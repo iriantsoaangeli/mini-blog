@@ -105,14 +105,6 @@ class UserModel
         )->fetchAll(\PDO::FETCH_KEY_PAIR);
     }
 
-    public function compterConnectesDepuis(int $heures): int
-    {
-        return (int) $this->db->runQuery(
-            "SELECT COUNT(*) FROM user WHERE role_id = 2 AND date_derniere_connexion >= datetime('now', ?)",
-            ["-{$heures} hours"]
-        )->fetchColumn();
-    }
-
     public function listerPourAdmin(int $page = 1): array
     {
         $offset = (max(1, $page) - 1) * self::PAR_PAGE;

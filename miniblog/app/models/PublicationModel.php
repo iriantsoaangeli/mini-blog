@@ -151,17 +151,6 @@ class PublicationModel
         return (int) $this->db->runQuery('SELECT COUNT(*)' . $from, $params)->fetchColumn();
     }
 
-    public function compterParJour(int $jours, int $decalage): array
-    {
-        return $this->db->runQuery(
-            "SELECT date(date_publication, ?) AS jour, COUNT(*) AS nb
-             FROM publication
-             WHERE status_id = 1 AND date(date_publication, ?) >= date('now', ?, ?)
-             GROUP BY jour",
-            ["{$decalage} seconds", "{$decalage} seconds", "{$decalage} seconds", '-' . ($jours - 1) . ' days']
-        )->fetchAll(\PDO::FETCH_KEY_PAIR);
-    }
-
     /** Bornes en UTC (Periode::enUtc) */
     public function compterEntre(string $debut, string $fin): int
     {
