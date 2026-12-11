@@ -57,4 +57,22 @@ class MotDePasseController extends BaseController
         $this->flash('succes', 'Si un compte existe avec cette adresse, un email a été envoyé.');
         $this->app->redirect('/login');
     }
+
+    /** GET /password/reset/@token */
+    public function formReinitialisation(string $token): void
+    {
+        try {
+            $this->motDePasseService->verifierLien($token);
+        } catch (TokenInvalideException $e) {
+            $this->flash('erreur', $e->getMessage());
+            $this->app->redirect('/password/forgot');
+            return;
+        }
+        $this->afficherReinitialisation($token, null);
+    }
+
+    private function afficherReinitialisation(string $token, ?string $erreur): void
+    {
+        $this->afficher('reset', ['token' => $token, 'erreur' => $erreur], 'Nouveau mot de passe', ['auth']);
+    }
 }
