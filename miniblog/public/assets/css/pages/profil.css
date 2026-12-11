@@ -39,16 +39,21 @@
     margin-top: var(--espace-xl);
 }
 
-/* Avertissement au-dessus du changement d'email (email non certifié) : volontairement plus vif que --couleur-danger */
+/* Avertissement au-dessus du changement d'email (email non certifié) */
 .profil__alerte {
-    margin: 0 0 var(--espace-s);
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #D0021B;
+    margin: 0 0 var(--espace-m);
+    font-family: var(--police-titre);
+    font-size: 1.5rem;          /* même taille que .section__titre */
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: var(--interlettrage-titre);
+    color: var(--couleur-danger);
 }
 
 /* Fieldset sans cadre : il ne sert qu'à désactiver tout le formulaire (email non certifié) */
 .profil__verrou {
+    display: grid;              /* même écart que .formulaire, qui ne voit pas à travers le fieldset */
+    gap: var(--espace-m);
     border: 0;
     margin: 0;
     padding: 0;

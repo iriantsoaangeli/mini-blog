@@ -320,6 +320,15 @@
     .periode__libelle {
         font-size: 1rem;
     }
+
+    .heures text {
+        font-size: 20px;   /* viewBox 640 affiché vers 340px : 20 → ≈ 11px à l'écran */
+    }
+}
+
+/* Le tableau défile dans son cadre au lieu de dépasser de la colonne */
+.tableau-cadre {
+    overflow-x: auto;
 }
 
 /* Tableaux users / publications / corbeille */
@@ -367,10 +376,3 @@
     margin-top: var(--espace-xl);
 }
 
-/* Petits écrans : le tableau défile au lieu de déborder */
-@media (max-width: 760px) {
-    .tableau {
-        display: block;
-        overflow-x: auto;
-    }
-}

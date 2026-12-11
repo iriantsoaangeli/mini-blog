@@ -808,11 +808,21 @@ a.post__auteur--moi:focus-visible {
    -------------------------------------------------------------------------- */
 @media (max-width: 600px) {
     .entete {
+        flex-wrap: wrap;               /* le menu passe sous le logo */
         padding: var(--espace-s) var(--espace-m);
     }
 
     .entete__nav {
-        gap: var(--espace-m);
+        flex-wrap: wrap;               /* les liens vont à la ligne au lieu de sortir de l'écran */
+        gap: var(--espace-xs) var(--espace-m);
+    }
+
+    .entete__lien {
+        padding-block: var(--espace-xs);   /* cible plus haute au doigt */
+    }
+
+    .entete__lien::after {
+        bottom: 2px;                   /* le filet suit le padding */
     }
 
     .page {
