@@ -28,13 +28,12 @@ class CertifierService
         return Uuid::uuid4()->toString();
     }
 
-    public function envoyerEmailCertification(string $email)
+    public function envoyerEmailCertification(string $email,string $token): void
     {
         $uid =
             $subject = "Certifier votre adresse email";
         $html = "<p>Bonjour,</p>
-<p>Veuillez cliquer sur le lien ci-dessous pour certifier votre adresse email : <a href='http://localhost/certifier?token=" . $this->genToken() . "'>Certifier</a></p>";
-
+<p>Veuillez cliquer sur le lien ci-dessous pour certifier votre adresse email : <a href='http://localhost/certifier?token=" . $token . "'>Certifier</a></p>";
         try {
             $this->mailService->setupMail($this->mailer, $email, $subject, $html);
         } catch (PHPMailerException $e) {
