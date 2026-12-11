@@ -1,7 +1,7 @@
 ## Verification de mail 
 
-- [ ] ajouter les dependance 
-  - [ ] PHP MAiler
+- [x] ajouter les dependance 
+  - [x] PHP MAiler
 - [ ] Creer CertifierController 
   - [ ]  Fonction genUrl() : genere un lien temporaire qui donnera le token 
 - [ ] Creer  CertifierService 
