@@ -1,16 +1,21 @@
 <?php
 /**
- * @var array $pagination ['page' => int, 'pages' => int]
+ * @var array $pagination ['page' => int, 'pages' => int, 'parPage' => int, 'total' => int]
+ * @var int[] $parPageChoix donné à toutes les vues par BaseController
  * @var ?string $ancre id du bloc où revenir
  * @var array $parametres filtre, tri, q… à garder dans les liens
- * @var ?string pageVariable
+ * @var ?string $pageVariable
+ * @var ?string $parPageVariable
  */
-['page' => $page, 'pages' => $pages] = $pagination;
-if ($pages <= 1)
-    return;
+['page' => $page, 'pages' => $pages, 'parPage' => $parPage, 'total' => $total] = $pagination;
+if ($total <= min($parPageChoix))
+    return; // 3 lignes ou moins : ni pages ni choix
 $pageVariable ??= 'page';
+$parPageVariable ??= 'parPage';
 $ancre ??= null;
-$lien = fn(int $n): string => '?' . http_build_query($parametres + [$pageVariable => $n]) . ($ancre ? '#' . $ancre : '');
+$fin = $ancre ? '#' . $ancre : '';
+$lien = fn(int $n): string => '?' . http_build_query(array_merge($parametres, [$parPageVariable => $parPage, $pageVariable => $n])) . $fin;
+$lienLignes = fn(int $choix): string => '?' . http_build_query(array_merge($parametres, [$parPageVariable => $choix, $pageVariable => 1])) . $fin;
 $fenetre = 2; // nbr page a afficher
 $numeros = array_unique([
     1,
@@ -19,6 +24,7 @@ $numeros = array_unique([
 ]);
 ?>
 <nav class="pagination" aria-label="Pagination">
+    <?php if ($pages > 1): ?>
     <?php if ($page > 1): ?>
         <a class="pagination__lien" href="<?php $this->e($lien($page - 1)) ?>" rel="prev">Précédent</a>
     <?php else: ?>
@@ -48,4 +54,16 @@ $numeros = array_unique([
     <?php endif ?>
 
     <span class="pagination__info capitales">page <?= $page ?> sur <?= $pages ?></span>
+    <?php endif ?>
+
+    <span class="pagination__lignes">
+        <span class="capitales">Lignes</span>
+        <?php foreach ($parPageChoix as $choix): ?>
+            <?php if ($choix === $parPage): ?>
+                <span class="pagination__numero" aria-current="true"><?= $choix ?></span>
+            <?php else: ?>
+                <a class="pagination__numero" href="<?php $this->e($lienLignes($choix)) ?>"><?= $choix ?></a>
+            <?php endif ?>
+        <?php endforeach ?>
+    </span>
 </nav>
