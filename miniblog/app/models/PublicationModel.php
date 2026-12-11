@@ -161,15 +161,21 @@ class PublicationModel
         )->fetchAll(\PDO::FETCH_KEY_PAIR);
     }
 
-    public function listerSupprimees(): array
+    public function compteSupprimees(): int {
+        return (int) $this->db->runQuery('SELECT COUNT(*) FROM publication WHERE status_id = 2')->fetchColumn();
+    }
+
+    public function listerSupprimees(int $page = 1): array
     {
+        $offset = (max(1, $page) -1) * self::PAR_PAGE;
         return $this->db->runQuery(
             'SELECT p.id, p.texte, p.date_publication, u.username,
                     (SELECT MAX(sp.date_changement) FROM statut_publication sp WHERE sp.publication_id = p.id) AS supprimee_le
              FROM publication p
              JOIN user u ON u.id = p.user_id
              WHERE p.status_id = 2
-             ORDER BY supprimee_le DESC'
+             ORDER BY supprimee_le DESC, p.id DESC
+             LIMIT' . self::PAR_PAGE . ' OFFSET ' . $offset
         )->fetchAll(\PDO::FETCH_ASSOC);
     }
 
