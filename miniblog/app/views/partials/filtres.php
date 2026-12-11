@@ -6,6 +6,7 @@
  * @var array  $ordreTri
  * @var string $q         recherche en cours (gardée quand on change de filtre)
  * @var string $dans
+ * @var array  $caches    autres paramètres de la page à garder (ex. la période du tableau de bord)
  */
 ?>
 <form class="filtres" method="get" data-auto-submit>
@@ -13,6 +14,9 @@
         <input type="hidden" name="q" value="<?php $this->e($q) ?>">
         <input type="hidden" name="dans" value="<?php $this->e($dans ?? 'contenu') ?>">
     <?php endif ?>
+    <?php foreach ($caches ?? [] as $nom => $valeur): ?>
+        <input type="hidden" name="<?php $this->e($nom) ?>" value="<?php $this->e($valeur) ?>">
+    <?php endforeach ?>
     <label class="filtres__libelle" for="filtre">Filtre :</label>
     <select class="pilule-select" id="filtre" name="filtre">
         <option value="">Choisir…</option>
