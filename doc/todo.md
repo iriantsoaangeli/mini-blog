@@ -6,38 +6,38 @@ Légende : `[ ]` à faire · `[x]` fait · `(?)` à confirmer.
 
 ## Décisions prises
 
-| Sujet | Décision |
-|---|---|
-| Commentaires | Gardés |
-| Pièce jointe | Oui : une image par publication (JPEG, PNG, WebP, 2 Mo max), voir guide §9.5 |
-| Maquettes | Figées : on ne les modifie plus, les écrans manquants sont codés directement |
-| Statuts publication / commentaire | `publié`, `supprimé` (pas de modération a priori) |
-| Activité utilisateur | = statut du compte (`actif`, `suspendu`) ; « supprimer un user » = le suspendre |
-| Filtre des listes | Par date ou par utilisateur, tri asc/desc |
-| Admin | Supprime n'importe quel user (et publication), accède aux espaces perso de tous |
-| E-mails | Aucun envoi (site local) |
-| Tableau de bord | Liste des users + liste des publications |
-| Authentification | Session PHP |
-| Modification d'une publication | Oui : texte seulement, par l'auteur seulement (pas l'admin), voir guide §9.6 |
-| Mot de passe oublié | Bouton présent, mène à une page « To be continued » |
-| Vérification d'e-mail | Non (impossible en local) → justifiée dans le rapport |
-| Limite de tentatives | Couple (email, IP) en clé primaire ; plus de 5 tentatives en 1 minute → bloqué 15 minutes |
-| Recherche | Zone de recherche sur les publications, au choix par utilisateur ou par contenu |
-| Comptes suspendus | L'admin les voit dans sa liste et peut les réactiver (aussi depuis l'espace du user) |
-| KPI tableau de bord | Nb users · nb users connectés dans les dernières 24 h · nb users suspendus |
-| Alerte tableau de bord | Tous les users sont suspendus |
-| Préférences / notifications | Non → justifiées dans le rapport |
-| Publication supprimée | 404 pour tous, sauf l'admin qui la voit encore |
-| User suspendu | Ses publications et commentaires sont masqués (sauf pour l'admin) ; réapparaissent à la réactivation |
-| Rendu | Rien à rendre : pas de MCD Merise obligatoire, pas de date |
-| Graphique (Besoin 8) | Publications par jour sur 7 jours, en barres CSS (sans librairie) |
-| Raccourcis (Besoin 8) | Lien vers la corbeille + lien vers l'espace de chaque user + Suspendre/Réactiver dans la liste |
-| Langue (Besoin 9) | Français seulement → justifiée dans le rapport (textes écrits en dur dans les vues) |
-| Publications par page | 10 (`PublicationModel::PAR_PAGE`) |
-| Mot de passe | 8 caractères minimum (inscription et profil) |
-| Après l'inscription | Connexion automatique + message « Compte créé. Bienvenue ! » |
-| Clic sur un auteur | User : fil filtré sur cet auteur ; son propre nom ou admin : l'espace |
-| `checkUser` | Reste dans `UserModel` (lecture + `password_verify`), appelé par `AuthService::login` |
+| Sujet                             | Décision                                                                                             |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Commentaires                      | Gardés                                                                                               |
+| Pièce jointe                      | Oui : une image par publication (JPEG, PNG, WebP, 2 Mo max), voir guide §9.5                         |
+| Maquettes                         | Figées : on ne les modifie plus, les écrans manquants sont codés directement                         |
+| Statuts publication / commentaire | `publié`, `supprimé` (pas de modération a priori)                                                    |
+| Activité utilisateur              | = statut du compte (`actif`, `suspendu`) ; « supprimer un user » = le suspendre                      |
+| Filtre des listes                 | Par date ou par utilisateur, tri asc/desc                                                            |
+| Admin                             | Supprime n'importe quel user (et publication), accède aux espaces perso de tous                      |
+| E-mails                           | Aucun envoi (site local)                                                                             |
+| Tableau de bord                   | Liste des users + liste des publications                                                             |
+| Authentification                  | Session PHP                                                                                          |
+| Modification d'une publication    | Oui : texte seulement, par l'auteur seulement (pas l'admin), voir guide §9.6                         |
+| Mot de passe oublié               | Bouton présent, mène à une page « To be continued »                                                  |
+| Vérification d'e-mail             | Non (impossible en local) → justifiée dans le rapport                                                |
+| Limite de tentatives              | Couple (email, IP) en clé primaire ; plus de 5 tentatives en 1 minute → bloqué 15 minutes            |
+| Recherche                         | Zone de recherche sur les publications, au choix par utilisateur ou par contenu                      |
+| Comptes suspendus                 | L'admin les voit dans sa liste et peut les réactiver (aussi depuis l'espace du user)                 |
+| KPI tableau de bord               | Nb users · nb users connectés dans les dernières 24 h · nb users suspendus                           |
+| Alerte tableau de bord            | Tous les users sont suspendus                                                                        |
+| Préférences / notifications       | Non → justifiées dans le rapport                                                                     |
+| Publication supprimée             | 404 pour tous, sauf l'admin qui la voit encore                                                       |
+| User suspendu                     | Ses publications et commentaires sont masqués (sauf pour l'admin) ; réapparaissent à la réactivation |
+| Rendu                             | Rien à rendre : pas de MCD Merise obligatoire, pas de date                                           |
+| Graphique (Besoin 8)              | Publications par jour sur 7 jours, en barres CSS (sans librairie)                                    |
+| Raccourcis (Besoin 8)             | Lien vers la corbeille + lien vers l'espace de chaque user + Suspendre/Réactiver dans la liste       |
+| Langue (Besoin 9)                 | Français seulement → justifiée dans le rapport (textes écrits en dur dans les vues)                  |
+| Publications par page             | 10 (`PublicationModel::PAR_PAGE`)                                                                    |
+| Mot de passe                      | 8 caractères minimum (inscription et profil)                                                         |
+| Après l'inscription               | Connexion automatique + message « Compte créé. Bienvenue ! »                                         |
+| Clic sur un auteur                | User : fil filtré sur cet auteur ; son propre nom ou admin : l'espace                                |
+| `checkUser`                       | Reste dans `UserModel` (lecture + `password_verify`), appelé par `AuthService::login`                |
 
 ---
 
@@ -235,4 +235,13 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
 - [x] Ajouter 100 users 
 - [x] Ajouter 100 posts 
 - [ ] tester le timeout avec un script python
-- [ ] il faut fixe le dashboard
+  
+
+## Dashboard 
+- [ ] Changer le graphe 
+- [ ] changement de page va a la div  [tsy maika]
+
+## Verification par mail :
+- [ ] Verifier mail 
+- [ ] Mot de passe oublie
+- [ ] Changement de mail 
