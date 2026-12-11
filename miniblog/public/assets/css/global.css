@@ -761,6 +761,14 @@ a.post__auteur--moi:focus-visible {
     color: var(--couleur-secondaire);
 }
 
+/* Lignes : 3 · 5 · 10 */
+.pagination__lignes {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espace-xs);
+    color: var(--couleur-secondaire);
+}
+
 .pagination__ellipse {
     color: var(--couleur-secondaire);
     user-select: none;   /* évite de le sélectionner en double-cliquant les numéros */
