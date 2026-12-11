@@ -46,7 +46,7 @@ $peutModifier = $estMoi;   // l'admin ne modifie pas le texte des autres
                     <form class="form-supprimer" method="post" action="/publication/<?= (int) $post['id'] ?>/supprimer"
                         data-confirm="Supprimer cette publication ?">
                         <?php $this->render('partials/csrf') ?>
-                        <button class="lien-supprimer" type="submit">delete?</button>
+                        <button class="lien-supprimer" type="submit">delete</button>
                     </form>
                 <?php endif ?>
             </span>
