@@ -47,10 +47,14 @@ class CertifierService
         $hashedToken = hash('sha256', $token);
         $result = $this->tokenModel->getToken($hashedToken);
 
-        if (!$result || $result == null) {
-            throw new SessionException("Token invalide ou expiré");
-        }
+        return ($result == null || !$result || !$this->checkDate($result)) ? false : true;
+    }
 
-        return true;
+    public function checkDate(array $tokenData): bool
+    {
+        $expiration = new \DateTime($tokenData['expiration']);
+        $now = new \DateTime();
+
+        return $now < $expiration;
     }
 }
