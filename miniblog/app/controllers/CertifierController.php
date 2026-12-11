@@ -6,6 +6,7 @@ use app\models\TokenModel;
 use app\models\UserModel;
 use app\services\CertifierService;
 use app\services\MailService;
+use app\services\exceptions\EmailDejaCertifieException;
 use app\services\exceptions\TokenInvalideException;
 use flight\template\View;
 
@@ -35,7 +36,7 @@ class CertifierController extends BaseController
             $this->certifierService->certifier($token, $userId);
             $_SESSION['user']['email_certifie'] = 1;
             $this->flash('succes', 'Adresse email certifiée.');
-        } catch (TokenInvalideException $e) {
+        } catch (TokenInvalideException | EmailDejaCertifieException $e) {
             $this->flash('erreur', $e->getMessage());
         }
 
@@ -48,12 +49,17 @@ class CertifierController extends BaseController
         // utilisateur connecté garanti par le middleware (à brancher)
         $user = $this->userConnecte();
 
-        $token = $this->certifierService->genToken();
-        // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
-        $this->certifierService->createToken((int) $user['id'], $token, self::DUREE_TOKEN_MINUTES);
-        $this->certifierService->envoyerEmailCertification($user['email'], $token);
+        try {
+            $this->certifierService->verifierPasDejaCertifie((int) $user['id']);
+            $token = $this->certifierService->genToken();
+            // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
+            $this->certifierService->createToken((int) $user['id'], $token, self::DUREE_TOKEN_MINUTES);
+            $this->certifierService->envoyerEmailCertification($user['email'], $token);
+            $this->flash('succes', 'Un email de certification a été envoyé à ' . $user['email'] . '.');
+        } catch (EmailDejaCertifieException $e) {
+            $this->flash('erreur', $e->getMessage());
+        }
 
-        $this->flash('succes', 'Un email de certification a été envoyé à ' . $user['email'] . '.');
         $this->app->redirect('/');
     }
 }
