@@ -18,6 +18,7 @@ use app\utils\Periode;
  * @var array  $paginationPublication
  * @var array  $parametresUsers
  * @var array  $parametresPublications
+ * @var array  $parametresPeriode
 */
 
 $donneesGraphiques = json_encode([
@@ -42,23 +43,23 @@ $donneesGraphiques = json_encode([
     <div class="periode__groupes">
         <div class="periode__groupe" role="group" aria-label="Durée">
             <?php foreach (Periode::DUREES as $duree => $libelle): ?>
-                <a class="pilule__texte" href="<?php $this->e($periode->url(['periode' => $duree, 'decalage' => 0])) ?>"
+                <a class="pilule__texte" href="<?php $this->e($periode->url(['periode' => $duree, 'decalage' => 0], $parametresPeriode)) ?>"
                     <?= $periode->duree === $duree ? 'aria-current="true"' : '' ?>><?php $this->e($libelle) ?></a>
             <?php endforeach ?>
         </div>
         <div class="periode__groupe" role="group" aria-label="Point de départ">
             <?php foreach ($periode->libellesModes() as $mode => $libelle): ?>
-                <a class="pilule__texte" href="<?php $this->e($periode->url(['mode' => $mode, 'decalage' => 0])) ?>"
+                <a class="pilule__texte" href="<?php $this->e($periode->url(['mode' => $mode, 'decalage' => 0], $parametresPeriode)) ?>"
                     <?= $periode->mode === $mode ? 'aria-current="true"' : '' ?>><?php $this->e($libelle) ?></a>
             <?php endforeach ?>
         </div>
     </div>
     <div class="periode__nav">
-        <a class="periode__fleche" href="<?php $this->e($periode->url(['decalage' => $periode->decalage - 1])) ?>" aria-label="Période précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <a class="periode__fleche" href="<?php $this->e($periode->url(['decalage' => $periode->decalage - 1], $parametresPeriode)) ?>" aria-label="Période précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
         <p class="periode__libelle" aria-live="polite"><?php $this->e($periode->libelle()) ?></p>
         <?php if ($periode->decalage < 0): ?>
-            <a class="periode__fleche" href="<?php $this->e($periode->url(['decalage' => $periode->decalage + 1])) ?>" aria-label="Période suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-            <a class="periode__maintenant" href="<?php $this->e($periode->url(['decalage' => 0])) ?>">Revenir à maintenant</a>
+            <a class="periode__fleche" href="<?php $this->e($periode->url(['decalage' => $periode->decalage + 1], $parametresPeriode)) ?>" aria-label="Période suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="periode__maintenant" href="<?php $this->e($periode->url(['decalage' => 0], $parametresPeriode)) ?>">Revenir à maintenant</a>
         <?php else: ?>
             <span class="periode__fleche" aria-disabled="true" title="Pas de données dans le futur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         <?php endif ?>
@@ -146,7 +147,7 @@ $donneesGraphiques = json_encode([
 
 <section class="admin__section" aria-labelledby="titre-publications">
     <h2 class="section__titre" id="titre-publications">Publications</h2>
-    <?php $this->render('partials/filtres', ['options' => $options, 'filtre' => $filtre, 'tri' => $tri, 'ordreTri' => []]) ?>
+    <?php $this->render('partials/filtres', ['options' => $options, 'filtre' => $filtre, 'tri' => $tri, 'ordreTri' => [], 'caches' => $periode->parametres()]) ?>
     <?php if ($publications): ?>
         <table class="tableau">
             <thead><tr><th>Auteur</th><th>Extrait</th><th>Date</th><th>Statut</th><th></th></tr></thead>

@@ -86,11 +86,21 @@ class Periode
         return new self($duree, $mode, $decalage, $maintenant ?? new \DateTimeImmutable());
     }
 
-    /** Lien vers la même page avec des paramètres changés (decalage=0 retiré de l'URL) */
-    public function url(array $changements = []): string
+    /** periode, mode et decalage pour un lien (decalage=0 retiré) */
+    public function parametres(): array
     {
-        $query = array_merge(['periode' => $this->duree, 'mode' => $this->mode, 'decalage' => $this->decalage], $changements);
-        if ((int) $query['decalage'] === 0) {
+        $parametres = ['periode' => $this->duree, 'mode' => $this->mode, 'decalage' => $this->decalage];
+        if ($this->decalage === 0) {
+            unset($parametres['decalage']);
+        }
+        return $parametres;
+    }
+
+    /** $autres : paramètres du reste de la page à garder (pages, filtre, tri) */
+    public function url(array $changements = [], array $autres = []): string
+    {
+        $query = array_merge($autres, $this->parametres(), $changements);
+        if ((int) ($query['decalage'] ?? 0) === 0) {
             unset($query['decalage']);
         }
         return '?' . http_build_query($query);
