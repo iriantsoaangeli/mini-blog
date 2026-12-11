@@ -7,6 +7,7 @@ use app\models\UserModel;
 use app\services\CertifierService;
 use app\services\MailService;
 use app\services\exceptions\EmailDejaCertifieException;
+use app\services\exceptions\EmailDejaUtiliseException;
 use app\services\exceptions\TokenInvalideException;
 use flight\template\View;
 
@@ -40,7 +41,7 @@ class CertifierController extends BaseController
             $this->certifierService->certifier($token, $userId);
             $_SESSION['user']['email_certifie'] = 1;
             $this->flash('succes', 'Adresse email certifiée.');
-        } catch (TokenInvalideException | EmailDejaCertifieException $e) {
+        } catch (TokenInvalideException | EmailDejaCertifieException | EmailDejaUtiliseException $e) {
             $this->flash('erreur', $e->getMessage());
         }
 
