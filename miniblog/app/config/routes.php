@@ -33,7 +33,7 @@ $admin = new AdminMiddleware($app);
 // visiteur : landing ; connecté : le fil
 $router->get('/', [$publication, 'accueil']);
 
-$router->group('', function (Router $router) use ($publication, $user, $comment) {
+$router->group('', function (Router $router) use ($publication, $user, $comment, $certifier) {
     $router->post('/publication', [$publication, 'publier']);
     $router->get('/publication/@id:[0-9]+', [$publication, 'detail']);
     $router->post('/publication/@id:[0-9]+/supprimer', [$publication, 'supprimer']);
@@ -48,6 +48,11 @@ $router->group('', function (Router $router) use ($publication, $user, $comment)
     $router->get('/profil', [$user, 'profil']);
     $router->post('/profil/mot-de-passe', [$user, 'changerMotDePasse']);
     $router->post('/profil/email', [$user, 'changerEmail']);
+    // Verification par token 
+
+    // envoie le mail ; le lien du mail mène à /certifier/<uuid>
+    $router->get('/certifier/envoyer', [$certifier, 'sendEmail']);
+    $router->get('/certifier/@token:[0-9a-f-]{36}', [$certifier, 'certifierEmail']);
 }, [$connecte]);
 
 $router->group('', function (Router $router) use ($user, $dashboard) {
@@ -74,11 +79,15 @@ $app->map('pageErreur', function (int $code, string $message) use ($app): void {
     $vue->set('csrf', $_SESSION['csrf'] ?? '');
     $contenu = $vue->fetch('errors/erreur', ['code' => $code, 'message' => $message]);
     $app->halt($code, $vue->fetch('common/layout', [
-        'titre' => (string) $code, 'css' => [], 'ts' => [], 'classePage' => 'erreur', 'contenu' => $contenu,
+        'titre' => (string) $code,
+        'css' => [],
+        'ts' => [],
+        'classePage' => 'erreur',
+        'contenu' => $contenu,
     ]));
 });
 
-$app->map('notFound', fn () => $app->pageErreur(404, "Cette page n'existe pas."));
+$app->map('notFound', fn() => $app->pageErreur(404, "Cette page n'existe pas."));
 $app->map('methodNotFound', function ($route) use ($app): void {
     $app->response()->setHeader('Allow', implode(', ', $route->methods));
     $app->pageErreur(405, "Cette action n'est pas possible depuis cette adresse.");
@@ -88,10 +97,3 @@ $app->map('error', function (Throwable $e) use ($app): void {
     Debugger::log($e, Debugger::EXCEPTION);
     $app->pageErreur(500, 'Une erreur est survenue. Réessaie plus tard.');
 });
-
-
-// Verification par token 
-
-// envoie le mail ; le lien du mail mène à /certifier/<uuid>
-$router->get('/certifier/envoyer', [$certifier, 'sendEmail']);
-$router->get('/certifier/@token:[0-9a-f-]{36}', [$certifier, 'certifierEmail']);
