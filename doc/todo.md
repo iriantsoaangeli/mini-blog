@@ -254,6 +254,8 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
     - [x] dashboard
   - [ ] retour a l'envoyeur
     - [ ] un call a une pagination renvoye vers le meme div d'ou ca vient grace a #
+- [ ] probleme constate:
+  - [ ] fuseau horaire de comparaison entre base et php, pas la meme fuseau horaire ?
 
 ## Verification par mail :
 - [ ] Verifier mail 
