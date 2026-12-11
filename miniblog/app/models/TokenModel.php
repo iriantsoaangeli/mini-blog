@@ -23,17 +23,18 @@ class TokenModel
     public function createToken(int $userId, string $token, string $expiration, ?string $nouvelEmail = null, string $type = self::TYPE_CERTIFICATION):void
     {
         $token =  hash('sha256', $token);
-        $sql = "INSERT INTO tokens (user_id, token, expiration, nouvel_email) VALUES (?, ?, ?, ?)";
-        $params = [$userId, $token, $expiration, $nouvelEmail];
+        $sql = "INSERT INTO tokens (user_id, token, expiration, nouvel_email, type) VALUES (?, ?, ?, ?, ?)";
+        $params = [$userId, $token, $expiration, $nouvelEmail, $type];
         if ($this->db->runQuery($sql, $params)->rowCount() === 0)
         throw new \Exception("Erreur lors de la création du token");
     }
 
+    /** Token de certification seulement : un lien de réinitialisation ne doit pas certifier un email */
     public function getToken(string $token,int $id): ?array
     {
         $hashedToken = hash('sha256', $token);
-        $sql = "SELECT * FROM tokens WHERE token = ? AND expiration > datetime('now') AND user_id = ?";
-        $params = [$hashedToken, $id];
+        $sql = "SELECT * FROM tokens WHERE token = ? AND expiration > datetime('now') AND user_id = ? AND type = ?";
+        $params = [$hashedToken, $id, self::TYPE_CERTIFICATION];
         $result = $this->db->runQuery($sql, $params)->fetch();
 
         return $result ?: null;
