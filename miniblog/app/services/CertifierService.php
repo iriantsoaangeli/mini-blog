@@ -71,8 +71,9 @@ class CertifierService
     /**
      *   - sans nouvel_email : certifie l'email actuel (refusé s'il l'est déjà)
      *   - avec nouvel_email : remplace l'email par la nouvelle adresse, certifiée, et l'historise
+     * Renvoie la nouvelle adresse, ou null pour une simple certification.
      */
-    public function certifier(string $token, int $id): void
+    public function certifier(string $token, int $id): ?string
     {
         // getToken ne renvoie que les tokens non expirés (filtre SQL)
         $ligne = $this->tokenModel->getToken($token, $id);
@@ -95,6 +96,7 @@ class CertifierService
             }
         }
 
+        return $ligne['nouvel_email'];
     }
 
     public function createToken(int $userId, string $token, int $minutes, ?string $nouvelEmail = null): void
