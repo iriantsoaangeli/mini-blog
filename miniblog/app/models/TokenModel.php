@@ -13,11 +13,12 @@ class TokenModel
         $this->db = $db;
     }
 
-    public function createToken(int $userId, string $token, string $expiration):void
+    /** $nouvelEmail : null = certifier l'email actuel ; sinon adresse à mettre en place au clic sur le lien */
+    public function createToken(int $userId, string $token, string $expiration, ?string $nouvelEmail = null):void
     {
         $token =  hash('sha256', $token);
-        $sql = "INSERT INTO tokens (user_id, token, expiration) VALUES (?, ?, ?)";
-        $params = [$userId, $token, $expiration];
+        $sql = "INSERT INTO tokens (user_id, token, expiration, nouvel_email) VALUES (?, ?, ?, ?)";
+        $params = [$userId, $token, $expiration, $nouvelEmail];
         if ($this->db->runQuery($sql, $params)->rowCount() === 0)
         throw new \Exception("Erreur lors de la création du token");
     }
