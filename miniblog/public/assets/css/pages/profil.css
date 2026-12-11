@@ -14,6 +14,26 @@
     margin: 0;
 }
 
+/* Badge « compte certifié » à côté du username (email_certifie = 1) */
+.badge-certifie {
+    width: 2.4em;
+    height: 2.4em;
+    margin-left: .3em;
+    vertical-align: -.8em;
+}
+
+.badge-certifie__fond {
+    fill: var(--couleur-accent);
+}
+
+.badge-certifie__coche {
+    fill: none;
+    stroke: var(--couleur-fond);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* Un bloc par formulaire */
 .profil__bloc + .profil__bloc {
     margin-top: var(--espace-xl);
