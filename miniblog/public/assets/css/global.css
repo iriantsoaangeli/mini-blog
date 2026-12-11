@@ -761,6 +761,11 @@ a.post__auteur--moi:focus-visible {
     color: var(--couleur-secondaire);
 }
 
+.pagination__ellipse {
+    color: var(--couleur-secondaire);
+    user-select: none;   /* évite de le sélectionner en double-cliquant les numéros */
+}
+
 /* Historique (compte, publication) : une ligne par changement */
 .historique__liste {
     display: grid;
