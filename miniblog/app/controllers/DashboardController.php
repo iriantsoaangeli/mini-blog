@@ -50,7 +50,7 @@ class DashboardController extends BaseController
             // Chaque pagination garde la page de l'autre liste et le filtre dans ses liens
             'parametresUsers' => ['filtre' => $filtre, 'tri' => $f['tri'], 'pagePublication' => $paginationPublication['page']],
             'parametresPublications' => ['filtre' => $filtre, 'tri' => $f['tri'], 'page' => $paginationUsers['page']],
-        ], 'Tableau de bord', ['admin']);
+        ], 'Tableau de bord', ['admin'], ['admin']);
     }
 
     public function corbeille(): void
