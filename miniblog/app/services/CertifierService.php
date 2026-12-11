@@ -76,10 +76,10 @@ class CertifierService
         $this->userModel->marquerEmailCertifie($id);
     }
 
-    public function createToken(int $userId, string $token, int $minutes): void
+    public function createToken(int $userId, string $token, int $minutes, ?string $nouvelEmail = null): void
     {
         $expiration = new \DateTime('now', new \DateTimeZone('UTC'));
         $expiration->add(new \DateInterval("PT" . $minutes . "M"));
-        $this->tokenModel->createToken($userId, $token, $expiration->format('Y-m-d H:i:s'));
+        $this->tokenModel->createToken($userId, $token, $expiration->format('Y-m-d H:i:s'), $nouvelEmail);
     }
 }

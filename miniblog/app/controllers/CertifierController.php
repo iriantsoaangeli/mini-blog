@@ -50,10 +50,10 @@ class CertifierController extends BaseController
 
     public function sendEmail(string $nouvelEmail = null): void
     {
-        if (!$nouvelEmail || $nouvelEmail == null) {
+        if (!$nouvelEmail || $nouvelEmail == null) 
             $this->sendCertificationEmail();
-        }
-
+        else
+            $this->sendCertificationNouvelEmail($nouvelEmail);
 
         $this->app->redirect('/');
     }
@@ -61,8 +61,9 @@ class CertifierController extends BaseController
     public function sendCertificationNouvelEmail(string $nouvelEmail){
         // utilisateur connecté garanti par le middleware (à brancher)
         $user = $this->userConnecte();
-
-        $this->sendCertification((int) $user['id'], $nouvelEmail);
+        
+        // le mail part à la nouvelle adresse, et le token la garde pour le clic sur le lien
+        $this->sendCertification((int) $user['id'], $nouvelEmail, $nouvelEmail);
     }
 
     public function sendCertificationEmail()
@@ -79,12 +80,15 @@ class CertifierController extends BaseController
         }
     }
 
-    /** Partie commune : crée un token pour $userId et envoie le lien de certification à $email */
-    private function sendCertification(int $userId, string $email): void
+    /**
+     * Partie commune : crée un token pour $userId et envoie le lien de certification à $email.
+     * $nouvelEmail : null = certifier l'email actuel ; sinon adresse à mettre en place au clic sur le lien
+     */
+    private function sendCertification(int $userId, string $email, ?string $nouvelEmail = null): void
     {
         $token = $this->certifierService->genToken();
         // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
-        $this->certifierService->createToken($userId, $token, self::DUREE_TOKEN_MINUTES);
+        $this->certifierService->createToken($userId, $token, self::DUREE_TOKEN_MINUTES, $nouvelEmail);
         $this->certifierService->envoyerEmailCertification($email, $token);
         $this->flash('succes', 'Un email de certification a été envoyé à ' . $email . '.');
     }
