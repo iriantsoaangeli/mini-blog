@@ -130,11 +130,6 @@ class AuthController extends BaseController
         $this->app->redirect('/');
     }
 
-    public function motDePasseOublie(): void
-    {
-        $this->afficher('forgot', [], "Mot de passe oublié", ['auth']);
-    }
-
     // affichage
     public function afficherLogin(?string $erreur, string $email): void
     {
