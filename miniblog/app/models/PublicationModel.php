@@ -2,6 +2,7 @@
 
 namespace app\models;
 
+use app\utils\Periode;
 use flight\database\SimplePdo;
 
 class PublicationModel
@@ -158,6 +159,40 @@ class PublicationModel
              WHERE status_id = 1 AND date(date_publication, ?) >= date('now', ?, ?)
              GROUP BY jour",
             ["{$decalage} seconds", "{$decalage} seconds", "{$decalage} seconds", '-' . ($jours - 1) . ' days']
+        )->fetchAll(\PDO::FETCH_KEY_PAIR);
+    }
+
+    /** Bornes en UTC (Periode::enUtc) */
+    public function compterEntre(string $debut, string $fin): int
+    {
+        return (int) $this->db->runQuery(
+            'SELECT COUNT(*) FROM publication
+             WHERE status_id = 1 AND date_publication >= ? AND date_publication < ?',
+            [$debut, $fin]
+        )->fetchColumn();
+    }
+
+    /** Clés en heure locale, comme Periode::tranches() */
+    public function compterParTranche(string $debut, string $fin, string $unite, int $decalage): array
+    {
+        return $this->db->runQuery(
+            'SELECT strftime(?, date_publication, ?) AS tranche, COUNT(*) AS nb
+             FROM publication
+             WHERE status_id = 1 AND date_publication >= ? AND date_publication < ?
+             GROUP BY tranche',
+            [Periode::FORMATS_SQL[$unite], "{$decalage} seconds", $debut, $fin]
+        )->fetchAll(\PDO::FETCH_KEY_PAIR);
+    }
+
+    /** [heure locale => nb], heures vides absentes */
+    public function compterParHeure(string $debut, string $fin, int $decalage): array
+    {
+        return $this->db->runQuery(
+            "SELECT CAST(strftime('%H', date_publication, ?) AS INTEGER) AS heure, COUNT(*) AS nb
+             FROM publication
+             WHERE status_id = 1 AND date_publication >= ? AND date_publication < ?
+             GROUP BY heure",
+            ["{$decalage} seconds", $debut, $fin]
         )->fetchAll(\PDO::FETCH_KEY_PAIR);
     }
 
