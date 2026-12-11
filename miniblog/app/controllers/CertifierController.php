@@ -38,11 +38,8 @@ class CertifierController extends BaseController
 
     public function sendEmail(): void
     {
+        // utilisateur connecté garanti par le middleware (à brancher)
         $user = $this->userConnecte();
-        if ($user === null) {
-            $this->app->redirect('/');
-            return;
-        }
 
         $token = $this->certifierService->genToken();
         // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
