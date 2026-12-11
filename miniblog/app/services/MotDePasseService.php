@@ -51,6 +51,21 @@ class MotDePasseService
         $this->envoyerEmailReinitialisation($user['email'], $token);
     }
 
+    /** Pour afficher le formulaire : lève TokenInvalideException si le lien est inconnu, expiré ou déjà utilisé */
+    public function verifierLien(string $token): void
+    {
+        $this->trouverLien($token);
+    }
+
+    private function trouverLien(string $token): array
+    {
+        $lien = $this->tokenModel->trouverReinitialisation($token);
+        if ($lien === null) {
+            throw new TokenInvalideException('Lien de réinitialisation invalide, expiré ou déjà utilisé.');
+        }
+        return $lien;
+    }
+
     private function envoyerEmailReinitialisation(string $email, string $token): void
     {
         $html = $this->mailService->rendre('mails/mail', [
