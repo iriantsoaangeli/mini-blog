@@ -16,8 +16,8 @@ Architecture en couches (FlightPHP) :
 | Publications | `/`, `/publication…` | PublicationController | PublicationService | PublicationModel, StatutPublicationModel, CommentModel |
 | Commentaires | `/publication/ID/commentaire`, `/commentaire/ID/supprimer` | CommentController | CommentService | CommentModel, StatutCommentModel |
 | Utilisateurs | `/user/ID`, `/profil…`, `/user/ID/suspendre`, `/user/ID/reactiver` | UserController | — | UserModel, UserActiviteModel, PublicationModel |
-| Administration | `/admin`, `/admin/corbeille…` | DashboardController | DashboardService, PublicationService | UserModel, PublicationModel, StatutPublicationModel |
-| Transverse | toutes | BaseController | — | — (utilitaires : Format, Upload, ToucheurDeSession) |
+| Administration | `/admin`, `/admin/corbeille…` | DashboardController | DashboardService, PublicationService | UserModel, PublicationModel, StatutPublicationModel, UserActiviteModel |
+| Transverse | toutes | BaseController | — | — (utilitaires : Format, Periode, Upload, ToucheurDeSession) |
 
 Protection des routes (`app/config/routes.php`) :
 
@@ -110,7 +110,9 @@ classDiagram
     class DashboardService {
         +kpi() array
         +alerteTousSuspendus(kpi) bool
-        +publicationsParJour(jours) array
+        +cartes(periode) array
+        +calendrier(periode, semaines) array
+        +heures(periode) array
     }
 
     class UserModel {
@@ -124,7 +126,9 @@ classDiagram
         +majDerniereConnexion(id)
         +compter()
         +compterParActivite(a)
-        +compterConnectesDepuis(h)
+        +compterInscritsAvant(date)
+        +compterInscritsParTranche(debut, fin, unite, decalage)
+        +compterConnectesParTranche(debut, fin, unite, decalage)
         +listerPourAdmin()
     }
     class LoginTentativeModel {
@@ -134,6 +138,8 @@ classDiagram
     }
     class UserActiviteModel {
         +listerParUser(userId)
+        +compterChangementsDepuis(ancien, date)
+        +compterChangementsParTranche(ancien, debut, fin, unite, decalage)
     }
     class PublicationModel {
         +trouverParId(id)
@@ -145,7 +151,9 @@ classDiagram
         +modifierTexte(id, texte)
         +modifierStatut(id, statut)
         +listerPourAdmin(jours)
-        +compterParJour(jours, decalage)
+        +compterEntre(debut, fin)
+        +compterParTranche(debut, fin, unite, decalage)
+        +compterParHeure(debut, fin, decalage)
         +listerSupprimees()
         +supprimerDefinitivement(id)
     }
@@ -182,6 +190,8 @@ classDiagram
     DashboardController --> PublicationService
     DashboardService --> UserModel
     DashboardService --> PublicationModel
+    DashboardService --> UserActiviteModel
+    DashboardController --> Periode
     AuthMiddleware --> UserModel
 ```
 
@@ -203,5 +213,6 @@ classDiagram
 | Classe | Rôle |
 |---|---|
 | Format | `date()` : date SQL (UTC) → « 8 décembre 2026 » à l'heure locale |
+| Periode | période du tableau de bord lue dans l'URL (`?periode=…&mode=…&decalage=…`) ; `enUtc()` : date locale → UTC pour un `WHERE` |
 | Upload | `image()` : vérifie le type réel et la taille, enregistre sous un nom aléatoire |
 | ToucheurDeSession | démarre / détruit la session |
