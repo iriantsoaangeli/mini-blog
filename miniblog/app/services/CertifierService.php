@@ -9,6 +9,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 
 use app\services\exceptions\SessionException;
+use app\services\exceptions\EmailDejaCertifieException;
 use app\services\exceptions\TokenInvalideException;
 use Ramsey\Uuid\Uuid;
 
@@ -55,9 +56,19 @@ class CertifierService
         return $this->tokenModel->getToken($token, $id) !== null;
     }
 
+    /** Lu en base, pas en session : la session peut être périmée */
+    public function verifierPasDejaCertifie(int $id): void
+    {
+        $user = $this->userModel->trouverParId($id);
+        if ($user !== null && (int) $user['email_certifie'] === 1) {
+            throw new EmailDejaCertifieException('Votre adresse email est déjà certifiée.');
+        }
+    }
+
     /** Passe email_certifie à 1 si le token est valide pour cet utilisateur */
     public function certifier(string $token, int $id): void
     {
+        $this->verifierPasDejaCertifie($id);
         if (!$this->verify($token, $id)) {
             throw new TokenInvalideException('Lien de certification invalide ou expiré.');
         }
