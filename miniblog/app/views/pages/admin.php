@@ -120,28 +120,30 @@ $donneesGraphiques = json_encode([
 
 <section class="admin__section" aria-labelledby="titre-users">
     <h2 class="section__titre" id="titre-users">Utilisateurs</h2>
-    <table class="tableau">
-        <thead><tr><th>Username</th><th>Email</th><th>Inscrit le</th><th>Statut</th><th>Publications</th><th></th></tr></thead>
-        <tbody>
-            <?php foreach ($users as $u): ?>
-                <?php $suspendu = (int) $u['activite_id'] === 2 ?>
-                <tr>
-                    <td><a href="/user/<?= (int) $u['id'] ?>"><?php $this->e($u['username']) ?></a></td>
-                    <td><?php $this->e($u['email']) ?></td>
-                    <td><?= Format::date($u['date_creation']) ?></td>
-                    <td><span class="etat<?= $suspendu ? ' etat--danger' : '' ?>"><?php $this->e($u['activite']) ?></span></td>
-                    <td><?= (int) $u['nb_publications'] ?></td>
-                    <td>
-                        <form method="post" action="/user/<?= (int) $u['id'] ?>/<?= $suspendu ? 'reactiver' : 'suspendre' ?>"
-                            <?= $suspendu ? '' : 'data-confirm="Suspendre ce compte ?"' ?>>
-                            <?php $this->render('partials/csrf') ?>
-                            <button class="lien-discret" type="submit"><?= $suspendu ? 'Réactiver' : 'Suspendre' ?></button>
-                        </form>
-                    </td>
-                </tr>
-            <?php endforeach ?>
-        </tbody>
-    </table>
+    <div class="tableau-cadre">
+        <table class="tableau">
+            <thead><tr><th>Username</th><th>Email</th><th>Inscrit le</th><th>Statut</th><th>Publications</th><th></th></tr></thead>
+            <tbody>
+                <?php foreach ($users as $u): ?>
+                    <?php $suspendu = (int) $u['activite_id'] === 2 ?>
+                    <tr>
+                        <td><a href="/user/<?= (int) $u['id'] ?>"><?php $this->e($u['username']) ?></a></td>
+                        <td><?php $this->e($u['email']) ?></td>
+                        <td><?= Format::date($u['date_creation']) ?></td>
+                        <td><span class="etat<?= $suspendu ? ' etat--danger' : '' ?>"><?php $this->e($u['activite']) ?></span></td>
+                        <td><?= (int) $u['nb_publications'] ?></td>
+                        <td>
+                            <form method="post" action="/user/<?= (int) $u['id'] ?>/<?= $suspendu ? 'reactiver' : 'suspendre' ?>"
+                                <?= $suspendu ? '' : 'data-confirm="Suspendre ce compte ?"' ?>>
+                                <?php $this->render('partials/csrf') ?>
+                                <button class="lien-discret" type="submit"><?= $suspendu ? 'Réactiver' : 'Suspendre' ?></button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+    </div>
     <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametresUsers, 'ancre' => 'titre-users']) ?>
 </section>
 
@@ -149,27 +151,29 @@ $donneesGraphiques = json_encode([
     <h2 class="section__titre" id="titre-publications">Publications</h2>
     <?php $this->render('partials/filtres', ['options' => $options, 'filtre' => $filtre, 'tri' => $tri, 'ordreTri' => [], 'caches' => [...$periode->parametres(), ...array_intersect_key($parametresPeriode, ['parPage' => 0, 'parPagePublication' => 0])]]) ?>
     <?php if ($publications): ?>
-        <table class="tableau">
-            <thead><tr><th>Auteur</th><th>Extrait</th><th>Date</th><th>Statut</th><th></th></tr></thead>
-            <tbody>
-                <?php foreach ($publications as $p): ?>
-                    <tr>
-                        <td><?php $this->e($p['username']) ?></td>
-                        <td><a href="/publication/<?= (int) $p['id'] ?>"><?php $this->e(mb_strimwidth($p['texte'], 0, 60, '…')) ?></a></td>
-                        <td><?= Format::date($p['date_publication']) ?></td>
-                        <td><span class="etat<?= (int) $p['status_id'] === 2 ? ' etat--danger' : '' ?>"><?php $this->e($p['statut']) ?></span></td>
-                        <td>
-                            <?php if ((int) $p['status_id'] === 1): ?>
-                                <form method="post" action="/publication/<?= (int) $p['id'] ?>/supprimer" data-confirm="Supprimer cette publication ?">
-                                    <?php $this->render('partials/csrf') ?>
-                                    <button class="lien-supprimer" type="submit">delete?</button>
-                                </form>
-                            <?php endif ?>
-                        </td>
-                    </tr>
-                <?php endforeach ?>
-            </tbody>
-        </table>
+        <div class="tableau-cadre">
+            <table class="tableau">
+                <thead><tr><th>Auteur</th><th>Extrait</th><th>Date</th><th>Statut</th><th></th></tr></thead>
+                <tbody>
+                    <?php foreach ($publications as $p): ?>
+                        <tr>
+                            <td><?php $this->e($p['username']) ?></td>
+                            <td><a href="/publication/<?= (int) $p['id'] ?>"><?php $this->e(mb_strimwidth($p['texte'], 0, 60, '…')) ?></a></td>
+                            <td><?= Format::date($p['date_publication']) ?></td>
+                            <td><span class="etat<?= (int) $p['status_id'] === 2 ? ' etat--danger' : '' ?>"><?php $this->e($p['statut']) ?></span></td>
+                            <td>
+                                <?php if ((int) $p['status_id'] === 1): ?>
+                                    <form method="post" action="/publication/<?= (int) $p['id'] ?>/supprimer" data-confirm="Supprimer cette publication ?">
+                                        <?php $this->render('partials/csrf') ?>
+                                        <button class="lien-supprimer" type="submit">delete?</button>
+                                    </form>
+                                <?php endif ?>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        </div>
     <?php else: ?>
         <p class="vide">Aucune publication sur cette période</p>
     <?php endif ?>
