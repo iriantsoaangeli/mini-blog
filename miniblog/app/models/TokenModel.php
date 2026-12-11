@@ -38,4 +38,23 @@ class TokenModel
 
         return $result ?: null;
     }
+
+    /**
+     * Lien « mot de passe oublié » : cherché par le token seul, le visiteur n'est pas connecté.
+     * Renvoie null si le lien est inconnu, expiré ou déjà utilisé.
+     */
+    public function trouverReinitialisation(string $token): ?array
+    {
+        $hashedToken = hash('sha256', $token);
+        $sql = "SELECT * FROM tokens WHERE token = ? AND type = ? AND expiration > datetime('now') AND date_utilisation IS NULL";
+        $result = $this->db->runQuery($sql, [$hashedToken, self::TYPE_REINITIALISATION])->fetch();
+
+        return $result ?: null;
+    }
+
+    /** Lien à usage unique : on note la date d'usage au lieu de supprimer (traçabilité) */
+    public function marquerUtilise(int $id): void
+    {
+        $this->db->runQuery("UPDATE tokens SET date_utilisation = datetime('now') WHERE id = ?", [$id]);
+    }
 }
