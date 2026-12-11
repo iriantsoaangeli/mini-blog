@@ -21,12 +21,13 @@ use app\utils\Format;
     <dd><?= Format::date($moi['date_creation']) ?></dd>
 </dl>
 
-<section class="profil__bloc" aria-labelledby="titre-email">
-    <h2 class="section__titre" id="titre-email">Certifier mon compte</h2>
-   <a href="/certifier/envoyer"><button class="bouton">CERTIFIER</button></a> 
-    </div>
-</section>
-
+<?php if (!$moi['email_certifie']) { ?>
+    <section class="profil__bloc" aria-labelledby="titre-email">
+        <h2 class="section__titre" id="titre-email">Certifier mon compte</h2>
+        <a href="/certifier/envoyer"><button class="bouton">CERTIFIER</button></a>
+        </div>
+    </section>
+<?php } ?>
 <section class="profil__bloc" aria-labelledby="titre-mdp">
     <h2 class="section__titre" id="titre-mdp">Changer de mot de passe</h2>
     <form class="formulaire" method="post" action="/profil/mot-de-passe">
