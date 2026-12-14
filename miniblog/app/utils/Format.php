@@ -3,12 +3,7 @@ namespace app\utils;
 
 class Format
 {
-    private const MOIS = [
-        1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
-        'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
-    ];
-
-    public static function date(?string $dateSql): string
+    public static function date(?string $dateSql, LangDispenser $lang): string
     {
         if ($dateSql === null || $dateSql === '') {
             return '';
@@ -17,6 +12,11 @@ class Format
         $date = new \DateTimeImmutable($dateSql, new \DateTimeZone('UTC'));
         $date = $date->setTimezone(new \DateTimeZone(date_default_timezone_get()));
 
-        return $date->format('j') . ' ' . self::MOIS[(int) $date->format('n')] . ' ' . $date->format('Y');
+        return $lang->get(
+            'date.complete',
+            $date->format('j'),
+            $lang->liste('date.mois')[(int) $date->format('n') - 1],
+            $date->format('Y')
+        );
     }
 }
