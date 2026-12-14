@@ -35,8 +35,8 @@
         <?php if ($flash): ?>
             <div class="message message--<?= $flash['type'] === 'succes' ? 'succes' : 'erreur' ?>" role="status">
                 <span aria-hidden="true"><?= $flash['type'] === 'succes' ? '✓' : '✕' ?></span>
-                <p class="message__texte"><?php $this->e($flash['texte']) ?></p>
-                <button class="message__fermer" type="button" aria-label="Fermer le message">×</button>
+                <p class="message__texte"><?php $this->e($lang->get($flash['cle'], ...$flash['valeurs'])) ?></p>
+                <button class="message__fermer" type="button" aria-label="<?php $this->e($lang->get('commun.fermer')) ?>">×</button>
             </div>
         <?php endif ?>
         <?= $contenu ?>
