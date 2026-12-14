@@ -1,8 +1,7 @@
 
-- [ ] unifier le CSS ?
-- [ ] Creer la table themes:id,libelle
-  - [ ]  Dark , Light 
-  - [ ]  Wood 
+- [x] unifier le CSS ?
+- [x] Creer la table themes:id,libelle
+  - [x]  Dark , Light  
 - [ ] Changer la table user 
   - [ ] Ajouter la colonne theme
 - [ ] UserService 
