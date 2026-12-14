@@ -69,17 +69,17 @@ class DashboardService
         return $heures;
     }
 
-    private function carteUtilisateurs(Periode $periode): array
+    private function carteUtilisateurs(Periode $periode, LangDispenser $lang): array
     {
         $avant = $this->users->compterInscritsAvant(Periode::enUtc($periode->debut));
         $parTranche = $this->tranches($periode, $this->users->compterInscritsParTranche(...$this->bornes($periode)));
         $nouveaux = array_sum($parTranche);
 
         return [
-            'libelle' => 'Utilisateurs',
+            'libelle' => $lang->get('admin.utilisateurs'),
             'valeur' => $avant + $nouveaux,
             'variation' => $this->signe($nouveaux),
-            'note' => $nouveaux > 1 ? 'inscrits sur la période' : 'inscrit sur la période',
+            'note' => $lang->pluriel($nouveaux, 'admin.inscrits'),
             'tendance' => $nouveaux > 0 ? 'hausse' : 'stable',
             'serie' => $this->cumul($avant, $parTranche),
         ];
