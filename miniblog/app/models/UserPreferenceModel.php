@@ -36,4 +36,12 @@ class UserPreferenceModel
         );
     }
 
+    public function modifierLangue(int $idUser, int $langueId): void
+    {
+        $this->db->runQuery(
+            'INSERT INTO user_preference (user_id, langue_id) VALUES (?, ?)
+             ON CONFLICT (user_id) DO UPDATE SET langue_id = excluded.langue_id',
+            [$idUser, $langueId]
+        );
+    }
 }
