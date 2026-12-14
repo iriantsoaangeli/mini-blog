@@ -58,8 +58,16 @@ function cle(d: Date): string {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function pluriel(n: number, mot: string): string {
-    return `${n} ${mot}${n > 1 ? 's' : ''}`;
+// Remplace les %s et %d du texte, dans l'ordre
+function remplir(texte: string, ...valeurs: (string | number)[]): string {
+    let i = 0;
+    return texte.replace(/%[sd]/g, () => String(valeurs[i++]));
+}
+
+// « 1 publication », « 3 publications » : la règle du pluriel dépend de la langue de la page
+function compter(n: number, textes: Textes): string {
+    const regle = new Intl.PluralRules(document.documentElement.lang);
+    return remplir(regle.select(n) === 'one' ? textes.un : textes.plusieurs, n);
 }
 
 function dessinerCourbes(courbes: number[][]): void {

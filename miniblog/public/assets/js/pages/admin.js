@@ -27,8 +27,15 @@ function lireDate(texte) {
 function cle(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
-function pluriel(n, mot) {
-    return `${n} ${mot}${n > 1 ? 's' : ''}`;
+// Remplace les %s et %d du texte, dans l'ordre
+function remplir(texte, ...valeurs) {
+    let i = 0;
+    return texte.replace(/%[sd]/g, () => String(valeurs[i++]));
+}
+// « 1 publication », « 3 publications » : la règle du pluriel dépend de la langue de la page
+function compter(n, textes) {
+    const regle = new Intl.PluralRules(document.documentElement.lang);
+    return remplir(regle.select(n) === 'one' ? textes.un : textes.plusieurs, n);
 }
 function dessinerCourbes(courbes) {
     document.querySelectorAll('[data-courbe]').forEach((boite) => {
