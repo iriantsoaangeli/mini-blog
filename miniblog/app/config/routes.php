@@ -10,8 +10,10 @@ use app\controllers\UserController;
 use app\middlewares\AdminMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\models\LoginTentativeModel;
+use app\models\UserActiviteModel;
 use app\models\UserModel;
 use app\services\AuthService;
+use app\services\UserService;
 use flight\Engine;
 use flight\net\Router;
 use Tracy\Debugger;
@@ -20,12 +22,16 @@ use Tracy\Debugger;
  * @var Router $router
  * @var Engine $app
  */
+// thème de toutes les pages, erreurs comprises : posé en session au login, clair pour un visiteur
+$app->view()->set('theme', $_SESSION['theme'] ?? UserService::THEME_DEFAUT);
+
 $publication = new PublicationController($app);
 $comment = new CommentController($app);
 $user = new UserController($app);
 $dashboard = new DashboardController($app);
 $users = new UserModel($app->db());
-$auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db())));
+$userService = new UserService($users, new UserActiviteModel($app->db()));
+$auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db()), $userService));
 
 $certifier = new CertifierController($app);
 $motDePasse = new MotDePasseController($app);
