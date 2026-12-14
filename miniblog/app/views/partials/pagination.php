@@ -6,6 +6,7 @@
  * @var array $parametres filtre, tri, q… à garder dans les liens
  * @var ?string $pageVariable
  * @var ?string $parPageVariable
+ * @var \app\utils\LangDispenser $lang
  */
 ['page' => $page, 'pages' => $pages, 'parPage' => $parPage, 'total' => $total] = $pagination;
 if ($total <= min($parPageChoix))
@@ -23,12 +24,12 @@ $numeros = array_unique([
     $pages,
 ]);
 ?>
-<nav class="pagination" aria-label="Pagination">
+<nav class="pagination" aria-label="<?php $this->e($lang->get('pagination.titre')) ?>">
     <?php if ($pages > 1): ?>
     <?php if ($page > 1): ?>
-        <a class="pagination__lien" href="<?php $this->e($lien($page - 1)) ?>" rel="prev">Précédent</a>
+        <a class="pagination__lien" href="<?php $this->e($lien($page - 1)) ?>" rel="prev"><?php $this->e($lang->get('pagination.precedent')) ?></a>
     <?php else: ?>
-        <span class="pagination__lien" aria-disabled="true">Précédent</span>
+        <span class="pagination__lien" aria-disabled="true"><?php $this->e($lang->get('pagination.precedent')) ?></span>
     <?php endif ?>
     <?php $precedent = 0; ?>
     <?php foreach ($numeros as $n): ?>
@@ -48,16 +49,16 @@ $numeros = array_unique([
     <?php endforeach ?>
 
     <?php if ($page < $pages): ?>
-        <a class="pagination__lien" href="<?php $this->e($lien($page + 1)) ?>" rel="next">Suivant</a>
+        <a class="pagination__lien" href="<?php $this->e($lien($page + 1)) ?>" rel="next"><?php $this->e($lang->get('pagination.suivant')) ?></a>
     <?php else: ?>
-        <span class="pagination__lien" aria-disabled="true">Suivant</span>
+        <span class="pagination__lien" aria-disabled="true"><?php $this->e($lang->get('pagination.suivant')) ?></span>
     <?php endif ?>
 
-    <span class="pagination__info capitales">page <?= $page ?> sur <?= $pages ?></span>
+    <span class="pagination__info capitales"><?php $this->e($lang->get('pagination.page', $page, $pages)) ?></span>
     <?php endif ?>
 
     <span class="pagination__lignes">
-        <span class="capitales">Lignes</span>
+        <span class="capitales"><?php $this->e($lang->get('pagination.lignes')) ?></span>
         <?php foreach ($parPageChoix as $choix): ?>
             <?php if ($choix === $parPage): ?>
                 <span class="pagination__numero" aria-current="true"><?= $choix ?></span>
