@@ -103,7 +103,7 @@ class PublicationController extends BaseController
             return;
         }
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
 
@@ -115,7 +115,7 @@ class PublicationController extends BaseController
         // verification server du role
         $estAuteur = (int) $post['user_id'] === (int) $user['id'];
         if (!$this->estAuteurOuAdmin((int) $post['user_id'])) {
-            $this->afficherErreur(403, 'Vous ne pouvez pas supprimer cette publication.');
+            $this->afficherErreur(403, 'erreur.supprimer_publication');
             return;
         }
         // logique suppression
@@ -126,7 +126,7 @@ class PublicationController extends BaseController
         );
         $service->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
 
-        $this->flash('succes', 'Publication supprimée.');
+        $this->flash('succes', 'message.publication_supprimee');
         // retour sur la page du clic (fil, espace, tableau de bord)
         $this->app->redirect($this->app->request()->referrer ?: '/');
     }
