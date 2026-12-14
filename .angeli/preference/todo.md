@@ -6,3 +6,5 @@
   - [x] Ajouter la colonne theme
 - [ ] UserService 
   - [ ] getTheme():string , default claire si il ne trouve pas le nom du fichier specifie 
+    - [ ] UserModel 
+      - [ ] getTheme()
