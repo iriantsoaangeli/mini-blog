@@ -55,6 +55,16 @@ class UserModel
         $this->db->runQuery('UPDATE user SET email = ? WHERE id = ?', [$email, $id]);
     }
 
+    /** Nom du thème choisi (table themes), null si le user n'en a pas */
+    public function getTheme(int $id): ?string
+    {
+        $nom = $this->db->runQuery(
+            'SELECT t.nom FROM user u JOIN themes t ON t.id = u.theme_id WHERE u.id = ?',
+            [$id]
+        )->fetchColumn();
+        return $nom === false ? null : $nom;
+    }
+
     public function marquerEmailCertifie(int $id): void
     {
         $this->db->runQuery('UPDATE user SET email_certifie = 1 WHERE id = ?', [$id]);
