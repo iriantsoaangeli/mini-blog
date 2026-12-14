@@ -117,4 +117,13 @@ return [
     'profil.email_alerte' => 'Certifiez votre adresse email d\'abord.',
     'profil.email_nouveau' => 'Nouvelle adresse',
     'profil.mdp_confirmation' => 'Mot de passe (confirmation)',
+
+    // Mot de passe
+    'mdp.nouveau' => 'Nouveau mot de passe',
+    'mdp.confirmation' => 'Confirmation',
+    'mdp.afficher' => 'Afficher le mot de passe',
+    'mdp.oublie_titre' => 'Mot de passe oublié',
+    'mdp.oublie_aide' => 'Saisissez l\'adresse email de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.',
+    'mdp.envoyer_lien' => 'Envoyer le lien',
+    'mdp.retour_connexion' => 'Retour à la connexion',
 ];

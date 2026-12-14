@@ -117,4 +117,13 @@ return [
     'profil.email_alerte' => 'Bestätigen Sie zuerst Ihre E-Mail-Adresse.',
     'profil.email_nouveau' => 'Neue Adresse',
     'profil.mdp_confirmation' => 'Passwort (Bestätigung)',
+
+    // Mot de passe
+    'mdp.nouveau' => 'Neues Passwort',
+    'mdp.confirmation' => 'Bestätigung',
+    'mdp.afficher' => 'Passwort anzeigen',
+    'mdp.oublie_titre' => 'Passwort vergessen',
+    'mdp.oublie_aide' => 'Geben Sie die E-Mail-Adresse Ihres Kontos ein: Sie erhalten einen Link, um ein neues Passwort zu wählen.',
+    'mdp.envoyer_lien' => 'Link senden',
+    'mdp.retour_connexion' => 'Zurück zur Anmeldung',
 ];

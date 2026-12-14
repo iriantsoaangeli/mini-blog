@@ -117,4 +117,13 @@ return [
     'profil.email_alerte' => 'Verify your email address first.',
     'profil.email_nouveau' => 'New address',
     'profil.mdp_confirmation' => 'Password (confirmation)',
+
+    // Mot de passe
+    'mdp.nouveau' => 'New password',
+    'mdp.confirmation' => 'Confirmation',
+    'mdp.afficher' => 'Show password',
+    'mdp.oublie_titre' => 'Forgot password',
+    'mdp.oublie_aide' => 'Enter your account\'s email address: you will receive a link to choose a new password.',
+    'mdp.envoyer_lien' => 'Send the link',
+    'mdp.retour_connexion' => 'Back to log in',
 ];
