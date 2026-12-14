@@ -131,7 +131,7 @@ class UserController extends BaseController
     public function changerMotDePasse(): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         $data = $this->app->request()->data;
@@ -144,13 +144,13 @@ class UserController extends BaseController
 
         $erreurs = [];
         if (!password_verify($ancien, $moi['password'])) {
-            $erreurs['ancien'] = "L'ancien mot de passe est incorrect.";
+            $erreurs['ancien'] = $this->lang()->get('erreur.ancien_mdp');
         }
         if (mb_strlen($nouveau) < 8) {
-            $erreurs['nouveau'] = 'Le mot de passe doit faire au moins 8 caractères.';
+            $erreurs['nouveau'] = $this->lang()->get('erreur.mdp_court');
         }
         if ($confirmation !== $nouveau) {
-            $erreurs['confirmation'] = 'Les deux mots de passe ne sont pas identiques.';
+            $erreurs['confirmation'] = $this->lang()->get('erreur.mdp_differents');
         }
         if ($erreurs) {
             $this->afficherProfil($erreurs);
@@ -159,7 +159,7 @@ class UserController extends BaseController
 
         $users->modifierMotDePasse((int) $moi['id'], password_hash($nouveau, PASSWORD_BCRYPT));
         session_regenerate_id(true);
-        $this->flash('succes', 'Mot de passe modifié.');
+        $this->flash('succes', 'message.mdp_modifie');
         $this->app->redirect('/profil');
     }
 
