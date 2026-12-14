@@ -68,7 +68,7 @@ class UserController extends BaseController
 
     public function reactiver(string $id): void
     {
-        $this->changerActivite((int) $id, 1, 'Compte réactivé.');
+        $this->changerActivite((int) $id, 1, 'message.compte_reactive');
     }
 
     private function changerActivite(int $id, int $activite, string $message): void
