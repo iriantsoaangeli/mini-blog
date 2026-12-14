@@ -249,3 +249,6 @@ INSERT INTO langues (id, code, nom) VALUES
     (1, 'fr', 'Français'),
     (2, 'en', 'English'),
     (3, 'de', 'Deutsch');
+
+-- Préférences par défaut (clair, français) pour tous les comptes ci-dessus
+INSERT INTO user_preference (user_id) SELECT id FROM user;
