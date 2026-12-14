@@ -93,7 +93,7 @@ class DashboardController extends BaseController
     public function supprimerDefinitivement(string $id): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         $fichier = (new PublicationModel($this->app->db()))->supprimerDefinitivement((int) $id);
@@ -103,7 +103,7 @@ class DashboardController extends BaseController
         }
         // l'historique en base part avec la publication : le journal est écrit dans app/log/corbeille.log
         Debugger::log(sprintf('Publication %d supprimée définitivement par %s', (int) $id, $this->userConnecte()['username']), 'corbeille');
-        $this->flash('succes', 'Publication supprimée définitivement.');
+        $this->flash('succes', 'message.publication_supprimee_def');
         $this->app->redirect('/admin/corbeille');
     }
 }
