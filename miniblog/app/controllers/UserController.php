@@ -109,6 +109,20 @@ class UserController extends BaseController
         $this->app->redirect('/');
     }
 
+    /** POST /changeLangue/@id */
+    public function changeLangue(string $id): void
+    {
+        if (!$this->csrfValide()) {
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
+            return;
+        }
+        if (!$this->userService->changeLangue((int) $this->userConnecte()['id'], (int) $id)) {
+            $this->app->notFound();
+            return;
+        }
+        $this->app->redirect('/');
+    }
+
     public function profil(): void
     {
         $this->afficherProfil();
