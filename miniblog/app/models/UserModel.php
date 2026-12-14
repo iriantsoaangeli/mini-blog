@@ -55,11 +55,6 @@ class UserModel
         $this->db->runQuery('UPDATE user SET email = ? WHERE id = ?', [$email, $id]);
     }
 
-    public function modifierTheme(int $id, int $themeId): void
-    {
-        $this->db->runQuery('UPDATE user SET theme_id = ? WHERE id = ?', [$themeId, $id]);
-    }
-
     public function marquerEmailCertifie(int $id): void
     {
         $this->db->runQuery('UPDATE user SET email_certifie = 1 WHERE id = ?', [$id]);
