@@ -146,16 +146,9 @@ class Periode
     }
 
     /** Texte qui accompagne une variation */
-    public function noteComparaison(): string
+    public function noteComparaison(LangDispenser $lang): string
     {
-        if ($this->mode === 'glissant') {
-            return 'vs période précédente';
-        }
-        return [
-            'jour'    => 'vs veille, même heure',
-            'semaine' => 'vs semaine précédente, même moment',
-            'mois'    => 'vs mois précédent, même date',
-        ][$this->duree];
+        return $lang->get('periode.vs.' . ($this->mode === 'glissant' ? 'glissant' : $this->duree));
     }
 
     /** Découpage des mini-courbes : par heure pour un jour, par jour sinon */
