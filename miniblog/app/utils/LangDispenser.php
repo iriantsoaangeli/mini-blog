@@ -47,6 +47,18 @@ class LangDispenser
         return $this->get($cle . ($singulier ? '.un' : '.plusieurs'), $n);
     }
 
+    /** Tous les textes d'un préfixe, sans ce préfixe : sert à les donner au TypeScript */
+    public function groupe(string $prefixe): array
+    {
+        $groupe = [];
+        foreach ($this->textes as $cle => $texte) {
+            if (str_starts_with($cle, $prefixe)) {
+                $groupe[substr($cle, strlen($prefixe))] = $texte;
+            }
+        }
+        return $groupe;
+    }
+
     private function lire(string $cle): string|array
     {
         return $this->textes[$cle]
