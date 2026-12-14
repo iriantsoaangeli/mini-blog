@@ -186,7 +186,7 @@ class PublicationController extends BaseController
             'post' => $post,
             'erreur' => $erreur,
             'texte' => $texte,
-        ], 'Modifier', ['accueil'], ['accueil']);
+        ], $this->lang()->get('modifier.titre'), ['accueil'], ['accueil']);
     }
 
     private function afficherAccueil(?string $erreur = null, string $ancienTexte = ''): void
