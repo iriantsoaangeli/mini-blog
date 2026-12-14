@@ -4,9 +4,19 @@ namespace app\controllers;
 use app\models\PublicationModel;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
+use app\services\UserService;
+use flight\Engine;
 
 class UserController extends BaseController
 {
+    private UserService $userService;
+
+    public function __construct(Engine $app, UserService $userService)
+    {
+        parent::__construct($app);
+        $this->userService = $userService;
+    }
+
     public function espace(string $id): void
     {
         $user = $this->userConnecte();
@@ -83,6 +93,20 @@ class UserController extends BaseController
         $this->flash('succes', $message);
         // retour sur la page du clic : espace ou tableau de bord
         $this->app->redirect($this->app->request()->referrer ?: '/user/' . $id);
+    }
+
+    /** POST /changeTheme/@id */
+    public function changeTheme(string $id): void
+    {
+        if (!$this->csrfValide()) {
+            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            return;
+        }
+        if (!$this->userService->changeTheme((int) $this->userConnecte()['id'], (int) $id)) {
+            $this->app->notFound();
+            return;
+        }
+        $this->app->redirect('/');
     }
 
     public function profil(): void
