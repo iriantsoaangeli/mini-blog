@@ -1,6 +1,7 @@
 <?php
 /**
  * @var string $titre
+ * @var string $theme   fichier de public/assets/css/theme/, sans .css
  * @var array  $css
  * @var array  $ts
  * @var string $classePage
@@ -19,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
 
-    <link rel="stylesheet" href="/assets/css/theme/clair.css">
+    <link rel="stylesheet" href="/assets/css/theme/<?php $this->e($theme) ?>.css">
     <link rel="stylesheet" href="/assets/css/global.css">
     <?php foreach ($css as $fichier): ?>
         <link rel="stylesheet" href="/assets/css/pages/<?= $fichier ?>.css">
