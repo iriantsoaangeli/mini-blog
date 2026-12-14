@@ -5,6 +5,7 @@ namespace app\services;
 use app\models\PublicationModel;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
+use app\utils\LangDispenser;
 use app\utils\Periode;
 
 class DashboardService
@@ -29,13 +30,13 @@ class DashboardService
         return $kpi['users'] > 0 && $kpi['users'] === $kpi['suspendus'];
     }
 
-    public function cartes(Periode $periode): array
+    public function cartes(Periode $periode, LangDispenser $lang): array
     {
         return [
-            $this->carteUtilisateurs($periode),
-            $this->carteConnectes($periode),
-            $this->cartePublications($periode),
-            $this->carteSuspendus($periode),
+            $this->carteUtilisateurs($periode, $lang),
+            $this->carteConnectes($periode, $lang),
+            $this->cartePublications($periode, $lang),
+            $this->carteSuspendus($periode, $lang),
         ];
     }
 
