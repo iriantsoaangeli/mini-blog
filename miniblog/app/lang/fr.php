@@ -14,4 +14,10 @@ return [
     'header.logout' => 'Déconnexion',
     'header.login' => 'Connexion',
     'header.signup' => 'Inscription',
+
+    // Thèmes : une clé par nom de la table themes
+    'theme.clair' => 'clair',
+    'theme.sombre' => 'sombre',
+    'theme.bleu' => 'bleu',
+    'theme.vert' => 'vert',
 ];
