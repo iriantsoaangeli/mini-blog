@@ -63,7 +63,7 @@ class UserController extends BaseController
 
     public function suspendre(string $id): void
     {
-        $this->changerActivite((int) $id, 2, 'Compte suspendu.');
+        $this->changerActivite((int) $id, 2, 'message.compte_suspendu');
     }
 
     public function reactiver(string $id): void
