@@ -34,7 +34,7 @@ class AuthController extends BaseController
     public function login(): void
     {
         if (!$this->csrfValide()) {
-            $this->app->halt(403, 'Formulaire expiré, rechargez la page.');
+            $this->app->halt(403, $this->lang()->get('erreur.formulaire_expire'));
             return;
         }
 
@@ -53,7 +53,7 @@ class AuthController extends BaseController
         }
 
         session_regenerate_id(true);   // garde le contenu : le flash survit
-        $this->flash('succes', 'Connecté.');
+        $this->flash('succes', 'message.connecte');
         $this->app->redirect('/');
     }
 
