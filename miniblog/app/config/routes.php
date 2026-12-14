@@ -66,6 +66,7 @@ $router->group('', function (Router $router) use ($publication, $user, $comment,
     $router->get('/user/@id:[0-9]+', [$user, 'espace']);
 
     $router->post('/changeTheme/@id:[0-9]+', [$user, 'changeTheme']);
+    $router->post('/changeLangue/@id:[0-9]+', [$user, 'changeLangue']);
 
     $router->get('/profil', [$user, 'profil']);
     $router->post('/profil/mot-de-passe', [$user, 'changerMotDePasse']);
