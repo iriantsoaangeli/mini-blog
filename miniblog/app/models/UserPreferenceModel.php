@@ -27,4 +27,13 @@ class UserPreferenceModel
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
     }
 
+    public function modifierTheme(int $idUser, int $themeId): void
+    {
+        $this->db->runQuery(
+            'INSERT INTO user_preference (user_id, theme_id) VALUES (?, ?)
+             ON CONFLICT (user_id) DO UPDATE SET theme_id = excluded.theme_id',
+            [$idUser, $themeId]
+        );
+    }
+
 }
