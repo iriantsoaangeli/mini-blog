@@ -10,6 +10,7 @@ use app\controllers\UserController;
 use app\middlewares\AdminMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\models\LoginTentativeModel;
+use app\models\ThemeModel;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
 use app\services\AuthService;
@@ -25,12 +26,15 @@ use Tracy\Debugger;
 // thème de toutes les pages, erreurs comprises : posé en session au login, clair pour un visiteur
 $app->view()->set('theme', $_SESSION['theme'] ?? UserService::THEME_DEFAUT);
 
+$users = new UserModel($app->db());
+$userService = new UserService($users, new UserActiviteModel($app->db()), new ThemeModel($app->db()));
+// choix du menu « Thème » (header), réservé aux connectés
+$app->view()->set('themes', isset($_SESSION['user']) ? $userService->getThemesDisponibles() : []);
+
 $publication = new PublicationController($app);
 $comment = new CommentController($app);
-$user = new UserController($app);
+$user = new UserController($app, $userService);
 $dashboard = new DashboardController($app);
-$users = new UserModel($app->db());
-$userService = new UserService($users, new UserActiviteModel($app->db()));
 $auth = new AuthController($app, $users, new AuthService($users, new LoginTentativeModel($app->db()), $userService));
 
 $certifier = new CertifierController($app);
@@ -52,6 +56,8 @@ $router->group('', function (Router $router) use ($publication, $user, $comment,
     $router->post('/commentaire/@id:[0-9]+/supprimer', [$comment, 'supprimer']);
 
     $router->get('/user/@id:[0-9]+', [$user, 'espace']);
+
+    $router->post('/changeTheme/@id:[0-9]+', [$user, 'changeTheme']);
 
     $router->get('/profil', [$user, 'profil']);
     $router->post('/profil/mot-de-passe', [$user, 'changerMotDePasse']);
