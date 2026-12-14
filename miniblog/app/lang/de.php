@@ -192,4 +192,16 @@ return [
     'periode.vs.jour' => 'ggü. Vortag, gleiche Uhrzeit',
     'periode.vs.semaine' => 'ggü. Vorwoche, gleicher Zeitpunkt',
     'periode.vs.mois' => 'ggü. Vormonat, gleiches Datum',
+
+    // Graphiques : lus par public/assets/ts/pages/admin.ts, les %s sont remplis dans l'ordre
+    'graphique.semaines_vides' => 'Keine Beiträge in diesen Wochen.',
+    'graphique.calendrier' => '%s im Zeitraum. Fahren Sie über ein Feld, um den Tag im Detail zu sehen.',
+    'graphique.calendrier_aria' => 'Beitragskalender über %s Wochen: %s im Zeitraum.',
+    'graphique.jour' => '%s, %s. %s: %s',
+    'graphique.heures_vides' => 'Keine Beiträge in diesem Zeitraum.',
+    'graphique.pic' => 'Der Höhepunkt liegt bei %s Uhr (%s). Fahren Sie über einen Balken für Details.',
+    'graphique.heure_detail' => 'Zwischen %s und %s Uhr: %s',
+    'graphique.heure' => '%s Uhr',
+    'graphique.heures_aria' => 'Beiträge pro Stunde, Höhepunkt um %s Uhr',
+    'graphique.heures_aria_vide' => 'Keine Beiträge pro Stunde',
 ];

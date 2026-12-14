@@ -192,4 +192,16 @@ return [
     'periode.vs.jour' => 'vs veille, même heure',
     'periode.vs.semaine' => 'vs semaine précédente, même moment',
     'periode.vs.mois' => 'vs mois précédent, même date',
+
+    // Graphiques : lus par public/assets/ts/pages/admin.ts, les %s sont remplis dans l'ordre
+    'graphique.semaines_vides' => 'Aucune publication sur ces semaines.',
+    'graphique.calendrier' => '%s sur la période. Survolez une case pour le détail du jour.',
+    'graphique.calendrier_aria' => 'Calendrier des publications sur %s semaines : %s sur la période.',
+    'graphique.jour' => '%s %s %s : %s',
+    'graphique.heures_vides' => 'Aucune publication sur cette période.',
+    'graphique.pic' => 'Le pic se situe à %s h (%s). Survolez une barre pour le détail.',
+    'graphique.heure_detail' => 'Entre %s h et %s h : %s',
+    'graphique.heure' => '%s h',
+    'graphique.heures_aria' => 'Publications par heure, pic à %s h',
+    'graphique.heures_aria_vide' => 'Aucune publication par heure',
 ];

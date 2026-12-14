@@ -192,4 +192,16 @@ return [
     'periode.vs.jour' => 'vs day before, same time',
     'periode.vs.semaine' => 'vs previous week, same point',
     'periode.vs.mois' => 'vs previous month, same date',
+
+    // Graphiques : lus par public/assets/ts/pages/admin.ts, les %s sont remplis dans l'ordre
+    'graphique.semaines_vides' => 'No posts in these weeks.',
+    'graphique.calendrier' => '%s in this period. Hover over a square for the day\'s details.',
+    'graphique.calendrier_aria' => 'Post calendar over %s weeks: %s in this period.',
+    'graphique.jour' => '%s %s %s: %s',
+    'graphique.heures_vides' => 'No posts in this period.',
+    'graphique.pic' => 'The peak is at %s:00 (%s). Hover over a bar for details.',
+    'graphique.heure_detail' => 'Between %s:00 and %s:00: %s',
+    'graphique.heure' => '%s:00',
+    'graphique.heures_aria' => 'Posts per hour, peak at %s:00',
+    'graphique.heures_aria_vide' => 'No posts per hour',
 ];
