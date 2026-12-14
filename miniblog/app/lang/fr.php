@@ -82,4 +82,17 @@ return [
     'pagination.suivant' => 'Suivant',
     'pagination.page' => 'page %d sur %d',
     'pagination.lignes' => 'Lignes',
+
+    // Détail d'une publication
+    'detail.titre' => 'Publication de %s',
+    'detail.supprimee' => 'supprimée',
+    'detail.auteur_suspendu' => 'auteur suspendu',
+    'detail.commentaires' => 'Commentaires',
+    'detail.votre_commentaire' => 'Votre commentaire',
+    'detail.ecrire' => 'Écrire un commentaire...',
+    'detail.confirmer' => 'Supprimer ce commentaire ?',
+    'detail.historique' => 'Historique de la publication',
+    'historique.etait' => 'était',
+    'historique.par' => '— changé par %s',
+    'historique.par_auteur' => '— par l\'auteur',
 ];

@@ -82,4 +82,17 @@ return [
     'pagination.suivant' => 'Weiter',
     'pagination.page' => 'Seite %d von %d',
     'pagination.lignes' => 'Zeilen',
+
+    // Détail d'une publication
+    'detail.titre' => 'Beitrag von %s',
+    'detail.supprimee' => 'gelöscht',
+    'detail.auteur_suspendu' => 'Autor gesperrt',
+    'detail.commentaires' => 'Kommentare',
+    'detail.votre_commentaire' => 'Ihr Kommentar',
+    'detail.ecrire' => 'Kommentar schreiben...',
+    'detail.confirmer' => 'Diesen Kommentar löschen?',
+    'detail.historique' => 'Verlauf des Beitrags',
+    'historique.etait' => 'war',
+    'historique.par' => '— geändert von %s',
+    'historique.par_auteur' => '— vom Autor',
 ];

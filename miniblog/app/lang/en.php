@@ -82,4 +82,17 @@ return [
     'pagination.suivant' => 'Next',
     'pagination.page' => 'page %d of %d',
     'pagination.lignes' => 'Rows',
+
+    // Détail d'une publication
+    'detail.titre' => 'Post by %s',
+    'detail.supprimee' => 'deleted',
+    'detail.auteur_suspendu' => 'author suspended',
+    'detail.commentaires' => 'Comments',
+    'detail.votre_commentaire' => 'Your comment',
+    'detail.ecrire' => 'Write a comment...',
+    'detail.confirmer' => 'Delete this comment?',
+    'detail.historique' => 'Post history',
+    'historique.etait' => 'was',
+    'historique.par' => '— changed by %s',
+    'historique.par_auteur' => '— by the author',
 ];
