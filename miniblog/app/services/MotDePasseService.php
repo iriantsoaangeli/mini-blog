@@ -82,7 +82,7 @@ class MotDePasseService
     {
         $lien = $this->tokenModel->trouverReinitialisation($token);
         if ($lien === null) {
-            throw new TokenInvalideException('Lien de réinitialisation invalide, expiré ou déjà utilisé.');
+            throw new TokenInvalideException('erreur.lien_mdp');
         }
         return $lien;
     }
