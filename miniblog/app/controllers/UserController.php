@@ -204,6 +204,6 @@ class UserController extends BaseController
             'moi' => $moi,
             'erreurs' => $erreurs,
             'valeurs' => $valeurs + ['email' => $moi['email']],
-        ], 'Profil', ['auth', 'profil']);
+        ], $this->lang()->get('profil.titre'), ['auth', 'profil']);
     }
 }
