@@ -74,7 +74,7 @@ class DashboardController extends BaseController
         $this->afficher('corbeille', [
             'publications' => $publications->listerSupprimees($pagination['page'], $parPage),
             'pagination' => $pagination,
-        ], 'Corbeille', ['admin']);
+        ], $this->lang()->get('corbeille.titre'), ['admin']);
     }
 
     public function restaurer(string $id): void
