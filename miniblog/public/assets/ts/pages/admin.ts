@@ -29,9 +29,6 @@ interface DonneesTableauDeBord {
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
-const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const MOIS_LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
 function element<K extends keyof HTMLElementTagNameMap>(balise: K, classe = '', texte?: string): HTMLElementTagNameMap[K] {
     const e = document.createElement(balise);
@@ -93,6 +90,7 @@ function dessinerCalendrier(donnees: DonneesTableauDeBord): void {
     const legende = document.querySelector<HTMLElement>('[data-calendrier-legende]');
     if (!grille) return;
 
+    const { textes } = donnees;
     const { semaines, jours: parJour } = donnees.calendrier;
     const aujourdhui = lireDate(donnees.aujourdhui);
     const debut = lireDate(donnees.debut);
@@ -121,8 +119,8 @@ function dessinerCalendrier(donnees: DonneesTableauDeBord): void {
     // Niveaux relatifs au jour le plus actif : un petit blog a aussi des cases foncées
     const niveau = (nb: number): number => (nb === 0 || max === 0 ? 0 : Math.min(4, Math.ceil((nb / max) * 4)));
     const texteParDefaut = max === 0
-        ? 'Aucune publication sur ces semaines.'
-        : `${pluriel(total, 'publication')} sur la période. Survolez une case pour le détail du jour.`;
+        ? textes.semaines_vides
+        : remplir(textes.calendrier, compter(total, textes));
     const dire = (texte: string): void => { if (legende) legende.textContent = texte; };
 
     grille.style.setProperty('--semaines', String(semaines));
@@ -130,19 +128,18 @@ function dessinerCalendrier(donnees: DonneesTableauDeBord): void {
     for (let s = 0; s < semaines; s++) {
         const mois = cases[s * 7].date.getMonth();
         const moisPrecedent = s ? cases[(s - 1) * 7].date.getMonth() : -1;
-        grille.append(element('span', 'calendrier__mois', mois !== moisPrecedent ? MOIS_COURT[mois] : ''));
+        grille.append(element('span', 'calendrier__mois', mois !== moisPrecedent ? textes.moisCourts[mois] : ''));
     }
 
-    const libellesLignes = ['Lun.', '', 'Mer.', '', 'Ven.', '', 'Dim.'];
     for (let ligne = 0; ligne < 7; ligne++) {
-        grille.append(element('span', 'calendrier__jour', libellesLignes[ligne]));
+        grille.append(element('span', 'calendrier__jour', ligne % 2 === 0 ? textes.joursCourts[ligne] : ''));
         for (let s = 0; s < semaines; s++) {
             const c = cases[s * 7 + ligne];
             const div = element('div', 'calendrier__case');
             if (c.nb === null) {
                 div.classList.add('est-futur');
             } else {
-                const texte = `${JOURS[ligne]} ${c.date.getDate()} ${MOIS_LONG[c.date.getMonth()]} : ${pluriel(c.nb, 'publication')}`;
+                const texte = remplir(textes.jour, textes.jours[ligne], c.date.getDate(), textes.mois[c.date.getMonth()], compter(c.nb, textes));
                 div.dataset.niveau = String(niveau(c.nb));
                 div.title = texte;
                 if (!c.dansPeriode) div.classList.add('est-hors');
@@ -154,7 +151,7 @@ function dessinerCalendrier(donnees: DonneesTableauDeBord): void {
 
     grille.addEventListener('mouseleave', () => dire(texteParDefaut));
     grille.setAttribute('role', 'img');
-    grille.setAttribute('aria-label', `Calendrier des publications sur ${semaines} semaines : ${pluriel(total, 'publication')} sur la période.`);
+    grille.setAttribute('aria-label', remplir(textes.calendrier_aria, semaines, compter(total, textes)));
     dire(texteParDefaut);
 
     // Sur petit écran, on montre d'abord la fin (la période choisie)
