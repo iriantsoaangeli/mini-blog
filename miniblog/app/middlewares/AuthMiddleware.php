@@ -19,7 +19,7 @@ class AuthMiddleware
         $user = $id ? (new UserModel($this->app->db()))->trouverParId($id) : null;
 
         if ($user === null || (int) $user['activite_id'] === 2) {
-            unset($_SESSION['user'], $_SESSION['theme']);
+            unset($_SESSION['user'], $_SESSION['preference']);
             $this->app->redirect('/login');
             exit;
         }
