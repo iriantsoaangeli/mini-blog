@@ -40,6 +40,13 @@ class LangDispenser
         return $this->lire($cle);
     }
 
+    /** « 1 publication », « 3 publications » : clés <cle>.un et <cle>.plusieurs. Zéro est au singulier en français seulement. */
+    public function pluriel(int $n, string $cle): string
+    {
+        $singulier = $n === 1 || ($n === 0 && $this->langue === 'fr');
+        return $this->get($cle . ($singulier ? '.un' : '.plusieurs'), $n);
+    }
+
     private function lire(string $cle): string|array
     {
         return $this->textes[$cle]
