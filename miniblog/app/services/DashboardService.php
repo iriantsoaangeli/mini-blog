@@ -85,15 +85,15 @@ class DashboardService
         ];
     }
 
-    private function carteConnectes(Periode $periode): array
+    private function carteConnectes(Periode $periode, LangDispenser $lang): array
     {
         $parTranche = $this->tranches($periode, $this->users->compterConnectesParTranche(...$this->bornes($periode)));
 
         return [
-            'libelle' => 'Connectés',
+            'libelle' => $lang->get('admin.connectes'),
             'valeur' => array_sum($parTranche),
             'variation' => '',
-            'note' => 'dernière connexion sur la période',
+            'note' => $lang->get('admin.derniere_connexion'),
             'tendance' => 'stable',
             'serie' => array_values($parTranche),
         ];
