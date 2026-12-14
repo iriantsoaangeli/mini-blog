@@ -9,7 +9,7 @@ class AdminMiddleware extends AuthMiddleware
     {
         parent::before($params);
         if ((int) $_SESSION['user']['role_id'] !== 1) {
-            $this->app->pageErreur(403, 'Réservé aux administrateurs.');
+            $this->app->pageErreur(403, 'erreur.admin');
         }
     }
 }
