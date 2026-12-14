@@ -45,7 +45,7 @@ class MotDePasseController extends BaseController
     public function envoyerLien(): void
     {
         if (!$this->csrfValide()) {
-            $this->app->halt(403, 'Formulaire expiré, rechargez la page.');
+            $this->app->halt(403, $this->lang()->get('erreur.formulaire_expire'));
             return;
         }
         $email = trim((string) ($this->app->request()->data['email'] ?? ''));
@@ -54,7 +54,7 @@ class MotDePasseController extends BaseController
         $this->motDePasseService->demanderReinitialisation($email, self::DUREE_TOKEN_MINUTES);
 
         // même message que l'email existe ou non : on ne révèle pas quels emails sont inscrits
-        $this->flash('succes', 'Si un compte existe avec cette adresse, un email a été envoyé.');
+        $this->flash('succes', 'message.mdp_lien_envoye');
         $this->app->redirect('/login');
     }
 
