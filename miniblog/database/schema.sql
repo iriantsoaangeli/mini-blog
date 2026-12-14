@@ -172,5 +172,9 @@ CREATE TABLE themes (
     nom TEXT NOT NULL UNIQUE
 );
 
-ALTER TABLE user ADD COLUMN theme_id INTEGER REFERENCES themes(id) DEFAULT 1;
+CREATE TABLE langues (
+    id   INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT NOT NULL UNIQUE,   -- fichier app/lang/<code>.php
+    nom  TEXT NOT NULL           -- nom affiché, dans sa propre langue
+);
 
