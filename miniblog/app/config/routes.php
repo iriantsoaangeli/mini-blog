@@ -9,10 +9,12 @@ use app\controllers\PublicationController;
 use app\controllers\UserController;
 use app\middlewares\AdminMiddleware;
 use app\middlewares\AuthMiddleware;
+use app\models\LangueModel;
 use app\models\LoginTentativeModel;
 use app\models\ThemeModel;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
+use app\models\UserPreferenceModel;
 use app\services\AuthService;
 use app\services\UserService;
 use flight\Engine;
@@ -23,13 +25,19 @@ use Tracy\Debugger;
  * @var Router $router
  * @var Engine $app
  */
-// thème de toutes les pages, erreurs comprises : posé en session au login, clair pour un visiteur
-$app->view()->set('theme', $_SESSION['theme'] ?? UserService::THEME_DEFAUT);
-
 $users = new UserModel($app->db());
-$userService = new UserService($users, new UserActiviteModel($app->db()), new ThemeModel($app->db()));
-// choix du menu « Thème » (header), réservé aux connectés
+$userService = new UserService(
+    $users,
+    new UserActiviteModel($app->db()),
+    new UserPreferenceModel($app->db()),
+    new ThemeModel($app->db()),
+    new LangueModel($app->db())
+);
+// thème et langue de toutes les pages, erreurs comprises : posés en session au login, par défaut pour un visiteur
+$userService->appliquerPreferences($_SESSION['preference'] ?? UserService::PREFERENCE_DEFAUT);
+// choix des menus « Thème » et « Langue » (header), réservés aux connectés
 $app->view()->set('themes', isset($_SESSION['user']) ? $userService->getThemesDisponibles() : []);
+$app->view()->set('langues', isset($_SESSION['user']) ? $userService->getLanguesDisponibles() : []);
 
 $publication = new PublicationController($app);
 $comment = new CommentController($app);
