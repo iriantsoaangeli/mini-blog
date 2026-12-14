@@ -121,12 +121,12 @@ class AuthController extends BaseController
     public function logout(): void
     {
         if (!$this->csrfValide()) {
-            $this->app->halt(403, 'Formulaire expiré, rechargez la page.');
+            $this->app->halt(403, $this->lang()->get('erreur.formulaire_expire'));
             return;
         }
         $this->auth->logout();
         ToucheurDeSession::start();   // logout() a détruit la session : on la rouvre pour le message
-        $this->flash('succes', 'Déconnecté.');
+        $this->flash('succes', 'message.deconnecte');
         $this->app->redirect('/');
     }
 
