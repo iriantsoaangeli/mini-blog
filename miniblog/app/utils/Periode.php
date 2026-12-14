@@ -138,13 +138,11 @@ class Periode
         return $lang->get('periode.intervalle', $debut, $this->jourMois($dernier, $lang) . ' ' . $dernier->format('Y')) . $suite;
     }
 
-    /** Version courte, pour les sous-titres : « 7 jours en cours », « mois sélectionné »… */
-    public function libelleCourt(): string
+    /** Version courte, pour les sous-titres : « 7 jours en cours », « semaine sélectionnée »… */
+    public function libelleCourt(LangDispenser $lang): string
     {
-        $base = $this->mode === 'glissant'
-            ? ['jour' => '24 dernières heures', 'semaine' => '7 jours', 'mois' => '30 jours'][$this->duree]
-            : ['jour' => 'journée', 'semaine' => 'semaine', 'mois' => 'mois'][$this->duree];
-        return $base . ($this->decalage === 0 ? ' en cours' : ' sélectionnée');
+        $base = $lang->get("periode.court.{$this->mode}.{$this->duree}");
+        return $lang->get($this->decalage === 0 ? 'periode.court_en_cours' : 'periode.court_selection', $base);
     }
 
     /** Texte qui accompagne une variation */
