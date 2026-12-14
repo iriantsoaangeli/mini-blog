@@ -25,8 +25,6 @@ class Periode
     public const FORMATS_SQL = ['jour' => '%Y-%m-%d', 'heure' => '%Y-%m-%d %H'];
 
     private const JOURS_GLISSANTS = ['jour' => 1, 'semaine' => 7, 'mois' => 30];
-    private const MOIS_LONG = [1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-    private const JOURS = [1 => 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
     public readonly \DateTimeImmutable $debut;
     public readonly \DateTimeImmutable $fin;             // fin théorique (peut être dans le futur)
@@ -116,27 +114,28 @@ class Periode
     }
 
     /** Ex. « Du 5 déc. au 11 déc. 2026 », « Hier, 10 déc. », « Décembre 2026 (en cours) » */
-    public function libelle(): string
+    public function libelle(LangDispenser $lang): string
     {
-        $dernier = $this->finReelle->modify('-1 second');
+        $debut = $this->jourMois($this->debut, $lang);
 
         if ($this->duree === 'jour' && $this->mode === 'glissant') {
-            return $this->jourMois($this->debut) . ' ' . $this->debut->format('H:i')
-                . ' → ' . $this->jourMois($this->finReelle) . ' ' . $this->finReelle->format('H:i');
+            return $debut . ' ' . $this->debut->format('H:i')
+                . ' → ' . $this->jourMois($this->finReelle, $lang) . ' ' . $this->finReelle->format('H:i');
         }
         if ($this->duree === 'jour') {
             return match ($this->decalage) {
-                0 => "Aujourd'hui, " . $this->jourMois($this->debut),
-                -1 => 'Hier, ' . $this->jourMois($this->debut),
-                default => self::JOURS[(int) $this->debut->format('N')] . ' ' . $this->jourMois($this->debut) . ' ' . $this->debut->format('Y'),
+                0 => $lang->get('periode.aujourdhui', $debut),
+                -1 => $lang->get('periode.hier', $debut),
+                default => $lang->liste('date.jours')[(int) $this->debut->format('N') - 1] . ' ' . $debut . ' ' . $this->debut->format('Y'),
             };
         }
+
+        $suite = $this->enCours && $this->mode === 'calendaire' ? $lang->get('periode.suite_en_cours') : '';
         if ($this->duree === 'mois' && $this->mode === 'calendaire') {
-            return ucfirst(self::MOIS_LONG[(int) $this->debut->format('n')]) . ' ' . $this->debut->format('Y')
-                . ($this->enCours ? ' (en cours)' : '');
+            return ucfirst($lang->liste('date.mois')[(int) $this->debut->format('n') - 1]) . ' ' . $this->debut->format('Y') . $suite;
         }
-        return 'Du ' . $this->jourMois($this->debut) . ' au ' . $this->jourMois($dernier) . ' ' . $dernier->format('Y')
-            . ($this->enCours && $this->mode === 'calendaire' ? ' (en cours)' : '');
+        $dernier = $this->finReelle->modify('-1 second');
+        return $lang->get('periode.intervalle', $debut, $this->jourMois($dernier, $lang) . ' ' . $dernier->format('Y')) . $suite;
     }
 
     /** Version courte, pour les sous-titres : « 7 jours en cours », « mois sélectionné »… */
