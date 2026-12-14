@@ -25,7 +25,6 @@ class Periode
     public const FORMATS_SQL = ['jour' => '%Y-%m-%d', 'heure' => '%Y-%m-%d %H'];
 
     private const JOURS_GLISSANTS = ['jour' => 1, 'semaine' => 7, 'mois' => 30];
-    private const MOIS_COURT = [1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
     private const MOIS_LONG = [1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     private const JOURS = [1 => 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
@@ -195,8 +194,8 @@ class Periode
         return $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
     }
 
-    private function jourMois(\DateTimeImmutable $d): string
+    private function jourMois(\DateTimeImmutable $d, LangDispenser $lang): string
     {
-        return $d->format('j') . ' ' . self::MOIS_COURT[(int) $d->format('n')];
+        return $lang->get('date.jour_mois', $d->format('j'), $lang->liste('date.mois_courts')[(int) $d->format('n') - 1]);
     }
 }
