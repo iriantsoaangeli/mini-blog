@@ -229,6 +229,6 @@ class PublicationController extends BaseController
                 'dans' => $f['q'] !== '' ? $f['dans'] : '',
                 'parPage' => $parPage,
             ]),
-        ], 'Accueil', ['accueil'], ['accueil']);
+        ], $this->lang()->get('header.accueil'), ['accueil'], ['accueil']);
     }
 }
