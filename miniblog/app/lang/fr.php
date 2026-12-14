@@ -42,4 +42,10 @@ return [
     'publication.un' => '%d publication',
     'publication.plusieurs' => '%d publications',
     'publication.aucune' => 'Aucune publication',
+
+    // Statuts : une clé par libellé des tables activite et statut
+    'statut.actif' => 'actif',
+    'statut.suspendu' => 'suspendu',
+    'statut.publié' => 'publiée',
+    'statut.supprimé' => 'supprimée',
 ];
