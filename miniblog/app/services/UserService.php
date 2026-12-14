@@ -4,6 +4,7 @@ namespace app\services;
 
 use Flight;
 use flight\database\SimplePdo;
+use app\models\ThemeModel;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
 
@@ -14,11 +15,13 @@ class UserService
 
     private UserModel $userModel;
     private UserActiviteModel $activiteModel;
+    private ThemeModel $themeModel;
 
-    public function  __construct(UserModel $model, UserActiviteModel $activite)
+    public function  __construct(UserModel $model, UserActiviteModel $activite, ThemeModel $themes)
     {
         $this->userModel = $model;
         $this->activiteModel = $activite;
+        $this->themeModel = $themes;
     }
 
     public function changerActivite(int $user_id, int $nouvelle_activite_id, $admin_id): void
@@ -47,7 +50,7 @@ class UserService
     public function getTheme(int $id): string
     {
         $theme = $this->userModel->getTheme($id);
-        if ($theme === null || !is_file(self::DOSSIER_THEMES . $theme . '.css')) {
+        if ($theme === null || !$this->fichierExiste($theme)) {
             return self::THEME_DEFAUT;
         }
         return $theme;
@@ -58,5 +61,32 @@ class UserService
     {
         $_SESSION['theme'] = $theme;
         Flight::view()->set('theme', $theme);
+    }
+
+    /** Thèmes de la base dont le fichier CSS existe : les seuls qu'on peut choisir */
+    public function getThemesDisponibles(): array
+    {
+        return array_values(array_filter(
+            $this->themeModel->getAll(),
+            fn(array $theme): bool => $this->fichierExiste($theme['nom'])
+        ));
+    }
+
+    /** Enregistre le thème et l'applique tout de suite ; false si ce thème n'est pas disponible */
+    public function changeTheme(int $userId, int $themeId): bool
+    {
+        foreach ($this->getThemesDisponibles() as $theme) {
+            if ((int) $theme['id'] === $themeId) {
+                $this->userModel->modifierTheme($userId, $themeId);
+                $this->setTheme($theme['nom']);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function fichierExiste(string $theme): bool
+    {
+        return is_file(self::DOSSIER_THEMES . $theme . '.css');
     }
 }
