@@ -127,7 +127,7 @@ class DashboardService
     }
 
     /** On part du total actuel et on remonte l'historique : actuel − suspensions depuis + réactivations depuis */
-    private function carteSuspendus(Periode $periode): array
+    private function carteSuspendus(Periode $periode, LangDispenser $lang): array
     {
         $actuel = $this->users->compterParActivite(2);
         $auDebut = $actuel
@@ -140,10 +140,10 @@ class DashboardService
         $ecart = array_sum($net);
 
         return [
-            'libelle' => 'Suspendus',
+            'libelle' => $lang->get('admin.suspendus'),
             'valeur' => $auDebut + $ecart,
             'variation' => $this->signe($ecart),
-            'note' => 'sur la période',
+            'note' => $lang->get('admin.sur_periode'),
             'tendance' => $ecart > 0 ? 'baisse' : ($ecart < 0 ? 'hausse' : 'stable'),   // plus de suspendus = mauvais signe
             'serie' => $this->cumul($auDebut, array_combine(array_keys($suspensions), $net)),
         ];
