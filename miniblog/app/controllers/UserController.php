@@ -166,7 +166,7 @@ class UserController extends BaseController
     public function changerEmail(): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         $data = $this->app->request()->data;
@@ -178,12 +178,12 @@ class UserController extends BaseController
 
         $erreurs = [];
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs['email'] = "L'adresse email n'est pas valide.";
+            $erreurs['email'] = $this->lang()->get('erreur.email_invalide');
         } elseif (($autre = $users->trouverParEmail($email)) !== null && (int) $autre['id'] !== (int) $moi['id']) {
-            $erreurs['email'] = 'Cette adresse email est déjà utilisée.';
+            $erreurs['email'] = $this->lang()->get('erreur.email_utilise');
         }
         if (!password_verify($mdp, $moi['password'])) {
-            $erreurs['password'] = 'Mot de passe incorrect.';
+            $erreurs['password'] = $this->lang()->get('erreur.mdp_incorrect');
         }
         if ($erreurs) {
             $this->afficherProfil($erreurs, ['email' => $email]);
@@ -192,7 +192,7 @@ class UserController extends BaseController
 
         $users->modifierEmail((int) $moi['id'], $email);
         $_SESSION['user']['email'] = $email;
-        $this->flash('succes', 'Adresse email modifiée.');
+        $this->flash('succes', 'message.email_modifie');
         $this->app->redirect('/profil');
     }
 
