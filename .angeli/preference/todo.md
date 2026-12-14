@@ -1,10 +1,13 @@
 
 - [x] unifier le CSS ?
-- [x] Creer la table themes:id,libelle
+- [x] Creer la table `themes:id,libelle`
   - [x]  Dark , Light  
 - [x] Changer la table user 
   - [x] Ajouter la colonne theme
 - [ ] UserService 
-  - [ ] getTheme():string , default claire si il ne trouve pas le nom du fichier specifie 
+  - [ ] `getTheme(int id):string` , default claire si il ne trouve pas le nom du fichier specifie 
+  - [ ] `setTheme(string):void` ; Appelle `Flight::view->set()`
     - [ ] UserModel 
-      - [ ] getTheme()
+      - [ ] `getTheme():string`
+- [ ] Modifier layout.php
+  - [ ] remplacer le path de theme par `/assets/css/theme/ $theme`
