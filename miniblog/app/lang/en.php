@@ -100,4 +100,21 @@ return [
     'espace.titre' => '%s\'s space',
     'espace.confirmer' => 'Suspend this account? Its posts will be hidden.',
     'espace.historique' => 'Account history',
+
+    // Profil
+    'profil.titre' => 'Profile',
+    'profil.username' => 'Username',
+    'profil.role' => 'Role',
+    'profil.role_admin' => 'admin',
+    'profil.role_user' => 'user',
+    'profil.membre' => 'Member since',
+    'profil.certifie' => 'Verified account',
+    'profil.certifier_titre' => 'Verify my account',
+    'profil.certifier' => 'Verify',
+    'profil.mdp_titre' => 'Change password',
+    'profil.mdp_actuel' => 'Current password',
+    'profil.email_titre' => 'Change email address',
+    'profil.email_alerte' => 'Verify your email address first.',
+    'profil.email_nouveau' => 'New address',
+    'profil.mdp_confirmation' => 'Password (confirmation)',
 ];

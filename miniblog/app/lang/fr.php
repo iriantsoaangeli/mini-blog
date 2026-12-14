@@ -100,4 +100,21 @@ return [
     'espace.titre' => 'Espace de %s',
     'espace.confirmer' => 'Suspendre ce compte ? Ses publications seront masquées.',
     'espace.historique' => 'Historique du compte',
+
+    // Profil
+    'profil.titre' => 'Profil',
+    'profil.username' => 'Nom d\'utilisateur',
+    'profil.role' => 'Rôle',
+    'profil.role_admin' => 'admin',
+    'profil.role_user' => 'utilisateur',
+    'profil.membre' => 'Membre depuis',
+    'profil.certifie' => 'Compte certifié',
+    'profil.certifier_titre' => 'Certifier mon compte',
+    'profil.certifier' => 'Certifier',
+    'profil.mdp_titre' => 'Changer de mot de passe',
+    'profil.mdp_actuel' => 'Mot de passe actuel',
+    'profil.email_titre' => 'Changer d\'adresse email',
+    'profil.email_alerte' => 'Certifiez votre adresse email d\'abord.',
+    'profil.email_nouveau' => 'Nouvelle adresse',
+    'profil.mdp_confirmation' => 'Mot de passe (confirmation)',
 ];

@@ -100,4 +100,21 @@ return [
     'espace.titre' => 'Bereich von %s',
     'espace.confirmer' => 'Dieses Konto sperren? Seine Beiträge werden ausgeblendet.',
     'espace.historique' => 'Kontoverlauf',
+
+    // Profil
+    'profil.titre' => 'Profil',
+    'profil.username' => 'Benutzername',
+    'profil.role' => 'Rolle',
+    'profil.role_admin' => 'Admin',
+    'profil.role_user' => 'Benutzer',
+    'profil.membre' => 'Mitglied seit',
+    'profil.certifie' => 'Verifiziertes Konto',
+    'profil.certifier_titre' => 'Mein Konto verifizieren',
+    'profil.certifier' => 'Verifizieren',
+    'profil.mdp_titre' => 'Passwort ändern',
+    'profil.mdp_actuel' => 'Aktuelles Passwort',
+    'profil.email_titre' => 'E-Mail-Adresse ändern',
+    'profil.email_alerte' => 'Bestätigen Sie zuerst Ihre E-Mail-Adresse.',
+    'profil.email_nouveau' => 'Neue Adresse',
+    'profil.mdp_confirmation' => 'Passwort (Bestätigung)',
 ];
