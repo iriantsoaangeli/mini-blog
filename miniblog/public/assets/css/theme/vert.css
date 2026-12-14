@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Thème vert : fond clair teinté
+   Mêmes variables que clair.css, qui sert de modèle.
+   ========================================================================== */
+:root {
+    --couleur-fond: #F4F7F1;          /* blanc verdâtre */
+    --couleur-texte: #17281D;         /* vert nuit */
+    --couleur-secondaire: #5D6E60;    /* gris vert : dates, libellés */
+    --couleur-accent: #3B7A4F;        /* vert : liens, focus, filets */
+    --couleur-danger: #A4433A;        /* rouge sourd : suppression, erreurs */
+    --couleur-succes: #3F7046;        /* vert sourd : messages de succès */
+    --couleur-filet: rgba(23, 40, 29, .12);
+    --couleur-ombre: rgba(23, 40, 29, .06);
+    --couleur-surface: #fff;          /* carte de connexion, post survolé */
+    --couleur-ombre-carte: rgba(23, 40, 29, .25);
+    --couleur-volet-discret: rgba(244, 247, 241, .68);   /* texte secondaire sur le volet de connexion */
+
+    /* Flèche des <select> : une image ne lit pas les variables,
+       sa couleur (stroke) est celle de --couleur-secondaire */
+    --image-fleche-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235D6E60' stroke-width='1.2'/%3E%3C/svg%3E");
+}

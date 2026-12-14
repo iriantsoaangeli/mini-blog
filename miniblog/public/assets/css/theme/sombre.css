@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Thème sombre
+   Mêmes variables que clair.css, qui sert de modèle.
+   ========================================================================== */
+:root {
+    color-scheme: dark;               /* listes déroulantes et barres de défilement natives */
+
+    --couleur-fond: #161514;          /* noir chaud */
+    --couleur-texte: #EFEAE2;         /* ivoire */
+    --couleur-secondaire: #A39A8F;    /* gris taupe clair : dates, libellés */
+    --couleur-accent: #C9AD70;        /* or champagne : liens, focus, filets */
+    --couleur-danger: #E07A6C;        /* rouge sourd : suppression, erreurs */
+    --couleur-succes: #93B587;        /* vert sourd : messages de succès */
+    --couleur-filet: rgba(239, 234, 226, .16);
+    --couleur-ombre: rgba(0, 0, 0, .4);
+    --couleur-surface: #211F1D;       /* carte de connexion, post survolé */
+    --couleur-ombre-carte: rgba(0, 0, 0, .6);
+    --couleur-volet-discret: rgba(22, 21, 20, .68);   /* texte secondaire sur le volet de connexion */
+
+    /* Flèche des <select> : une image ne lit pas les variables,
+       sa couleur (stroke) est celle de --couleur-secondaire */
+    --image-fleche-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A39A8F' stroke-width='1.2'/%3E%3C/svg%3E");
+}
