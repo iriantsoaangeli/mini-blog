@@ -99,7 +99,7 @@ class UserController extends BaseController
     public function changeTheme(string $id): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         if (!$this->userService->changeTheme((int) $this->userConnecte()['id'], (int) $id)) {
