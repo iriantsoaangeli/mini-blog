@@ -142,7 +142,7 @@ class PublicationController extends BaseController
     public function modifier(string $id): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         $post = $this->publicationModifiable((int) $id);
@@ -153,7 +153,7 @@ class PublicationController extends BaseController
         $texte = trim((string) ($this->app->request()->data['texte'] ?? ''));
         $longueur = mb_strlen($texte);
         if ($longueur === 0 || $longueur > 1000) {
-            $this->afficherModifier($post, 'Le texte doit contenir entre 1 et 1000 caractères.', $texte);
+            $this->afficherModifier($post, $this->lang()->get('erreur.texte_longueur'), $texte);
             return;
         }
 
