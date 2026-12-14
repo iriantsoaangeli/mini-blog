@@ -130,8 +130,9 @@ a:hover {
 
 .entete__nav {
     display: flex;
+    flex-wrap: wrap;    /* les liens vont à la ligne au lieu de sortir de l'écran */
     align-items: baseline;
-    gap: var(--espace-l);
+    gap: var(--espace-s) var(--espace-l);
 }
 
 /* Lien du menu : pas de soulignement, filet doré animé au survol */
@@ -168,7 +169,7 @@ a:hover {
 
 .entete__lien:hover::after,
 .entete__lien:focus-visible::after,
-.entete__lien[aria-current="page"]::after {   /* page courante : filet toujours visible */
+.entete__lien[aria-current]::after {   /* page ou thème en cours : filet toujours visible */
     transform: scaleX(1);
 }
 
@@ -176,6 +177,34 @@ a:hover {
 .entete__form {
     display: inline;
     margin: 0;
+}
+
+/* Choix du thème : <details> natif, le menu s'ouvre sous « Thème » */
+.entete__theme {
+    position: relative;
+}
+
+.entete__theme > summary {
+    list-style: none;   /* pas de triangle */
+}
+
+.entete__theme > summary::-webkit-details-marker {
+    display: none;
+}
+
+.entete__theme-menu {
+    position: absolute;
+    z-index: 2;         /* au-dessus des liens des posts (1) */
+    top: calc(100% + var(--espace-s));
+    right: 0;
+    display: grid;
+    justify-items: start;
+    gap: var(--espace-s);
+    padding: var(--espace-s) var(--espace-m);
+    border: 1px solid var(--couleur-filet);
+    border-radius: var(--rayon);
+    background: var(--couleur-surface);
+    box-shadow: 0 10px 30px -12px var(--couleur-ombre);
 }
 
 /* --------------------------------------------------------------------------
@@ -831,17 +860,26 @@ a.post__auteur--moi:focus-visible {
    -------------------------------------------------------------------------- */
 @media (max-width: 600px) {
     .entete {
+        position: relative;            /* repère du menu des thèmes */
         flex-wrap: wrap;               /* le menu passe sous le logo */
         padding: var(--espace-s) var(--espace-m);
     }
 
     .entete__nav {
-        flex-wrap: wrap;               /* les liens vont à la ligne au lieu de sortir de l'écran */
         gap: var(--espace-xs) var(--espace-m);
     }
 
     .entete__lien {
         padding-block: var(--espace-xs);   /* cible plus haute au doigt */
+    }
+
+    .entete__theme {
+        position: static;              /* « Thème » peut être en début de ligne : le menu se cale sur l'en-tête */
+    }
+
+    .entete__theme-menu {
+        top: 100%;
+        right: var(--espace-m);
     }
 
     .entete__lien::after {
