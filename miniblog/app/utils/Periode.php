@@ -17,7 +17,7 @@ namespace app\utils;
  */
 class Periode
 {
-    public const DUREES = ['jour' => 'Jour', 'semaine' => 'Semaine', 'mois' => 'Mois'];
+    public const DUREES = ['jour', 'semaine', 'mois'];   // libellés : periode.<durée> dans app/lang/
     public const MODES = ['glissant', 'calendaire'];
     private const MAX_RECUL = 520;   // garde-fou : 520 périodes en arrière au plus
 
@@ -79,7 +79,7 @@ class Periode
     /** Lit et valide ?periode=…&mode=…&decalage=… : valeur inconnue → valeur par défaut */
     public static function depuisRequete(array $query, ?\DateTimeImmutable $maintenant = null): self
     {
-        $duree = isset(self::DUREES[$query['periode'] ?? '']) ? $query['periode'] : 'semaine';
+        $duree = in_array($query['periode'] ?? '', self::DUREES, true) ? $query['periode'] : 'semaine';
         $mode = in_array($query['mode'] ?? '', self::MODES, true) ? $query['mode'] : 'glissant';
         $decalage = max(-self::MAX_RECUL, min(0, (int) ($query['decalage'] ?? 0)));
 
