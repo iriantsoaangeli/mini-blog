@@ -11,3 +11,4 @@
   - [ ] Mettre LangDispenser dans les requets
 - [ ] Dans les views 
   - [ ] Remplacer chaque nomenclature par son get respectif 
+- [ ] Modifier *header.php* ajouter choix de langue qui marchera comme le theme 
