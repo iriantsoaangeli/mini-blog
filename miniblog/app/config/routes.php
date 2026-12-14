@@ -114,13 +114,13 @@ $app->map('pageErreur', function (int $code, string $cle) use ($app): void {
     ]));
 });
 
-$app->map('notFound', fn() => $app->pageErreur(404, "Cette page n'existe pas."));
+$app->map('notFound', fn() => $app->pageErreur(404, 'erreur.introuvable'));
 $app->map('methodNotFound', function ($route) use ($app): void {
     $app->response()->setHeader('Allow', implode(', ', $route->methods));
-    $app->pageErreur(405, "Cette action n'est pas possible depuis cette adresse.");
+    $app->pageErreur(405, 'erreur.methode');
 });
 // si production
 $app->map('error', function (Throwable $e) use ($app): void {
     Debugger::log($e, Debugger::EXCEPTION);
-    $app->pageErreur(500, 'Une erreur est survenue. Réessaie plus tard.');
+    $app->pageErreur(500, 'erreur.serveur');
 });
