@@ -19,6 +19,11 @@ class LangDispenser
         $this->textes = require self::DOSSIER . $langue . '.php';
     }
 
+    public static function existe(string $langue): bool
+    {
+        return is_file(self::DOSSIER . $langue . '.php');
+    }
+
     /**
      * $valeurs remplacent les %s / %d du texte, dans l'ordre.
      * Une clé oubliée lève une exception : mieux vaut le voir que d'afficher un texte vide.
