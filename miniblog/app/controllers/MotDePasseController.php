@@ -102,6 +102,6 @@ class MotDePasseController extends BaseController
 
     private function afficherReinitialisation(string $token, ?string $erreur): void
     {
-        $this->afficher('reset', ['token' => $token, 'erreur' => $erreur], 'Nouveau mot de passe', ['auth']);
+        $this->afficher('reset', ['token' => $token, 'erreur' => $erreur], $this->lang()->get('mdp.nouveau'), ['auth']);
     }
 }
