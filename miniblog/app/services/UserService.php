@@ -79,6 +79,13 @@ class UserService
         return $preference;
     }
 
+    /** Donne $preference et $lang aux vues de la page en cours */
+    public function appliquerPreferences(array $preference): void
+    {
+        Flight::view()->set('preference', $preference);
+        Flight::view()->set('lang', new LangDispenser($preference['langue']));
+    }
+
     /** Thèmes de la base dont le fichier CSS existe : les seuls qu'on peut choisir */
     public function getThemesDisponibles(): array
     {
