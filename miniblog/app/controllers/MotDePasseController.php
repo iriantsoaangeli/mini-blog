@@ -75,7 +75,7 @@ class MotDePasseController extends BaseController
     public function reinitialiser(string $token): void
     {
         if (!$this->csrfValide()) {
-            $this->app->halt(403, 'Formulaire expiré, rechargez la page.');
+            $this->app->halt(403, $this->lang()->get('erreur.formulaire_expire'));
             return;
         }
         $data = $this->app->request()->data;
@@ -88,7 +88,7 @@ class MotDePasseController extends BaseController
             );
         } catch (MotDePasseInvalideException $e) {
             // le lien reste valable : on réaffiche le formulaire avec l'erreur
-            $this->afficherReinitialisation($token, $e->getMessage());
+            $this->afficherReinitialisation($token, $this->lang()->get($e->getMessage()));
             return;
         } catch (TokenInvalideException $e) {
             $this->flash('erreur', $e->getMessage());
@@ -96,7 +96,7 @@ class MotDePasseController extends BaseController
             return;
         }
 
-        $this->flash('succes', 'Mot de passe modifié, connectez-vous.');
+        $this->flash('succes', 'message.mdp_modifie_connexion');
         $this->app->redirect('/login');
     }
 
