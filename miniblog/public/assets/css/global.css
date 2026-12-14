@@ -179,20 +179,20 @@ a:hover {
     margin: 0;
 }
 
-/* Choix du thème : <details> natif, le menu s'ouvre sous « Thème » */
-.entete__theme {
+/* Choix du thème et de la langue : <details> natif, la liste s'ouvre sous le lien */
+.entete__menu {
     position: relative;
 }
 
-.entete__theme > summary {
+.entete__menu > summary {
     list-style: none;   /* pas de triangle */
 }
 
-.entete__theme > summary::-webkit-details-marker {
+.entete__menu > summary::-webkit-details-marker {
     display: none;
 }
 
-.entete__theme-menu {
+.entete__menu-liste {
     position: absolute;
     z-index: 2;         /* au-dessus des liens des posts (1) */
     top: calc(100% + var(--espace-s));
@@ -860,7 +860,7 @@ a.post__auteur--moi:focus-visible {
    -------------------------------------------------------------------------- */
 @media (max-width: 600px) {
     .entete {
-        position: relative;            /* repère du menu des thèmes */
+        position: relative;            /* repère des menus thème et langue */
         flex-wrap: wrap;               /* le menu passe sous le logo */
         padding: var(--espace-s) var(--espace-m);
     }
@@ -873,11 +873,11 @@ a.post__auteur--moi:focus-visible {
         padding-block: var(--espace-xs);   /* cible plus haute au doigt */
     }
 
-    .entete__theme {
-        position: static;              /* « Thème » peut être en début de ligne : le menu se cale sur l'en-tête */
+    .entete__menu {
+        position: static;              /* le lien peut être en début de ligne : la liste se cale sur l'en-tête */
     }
 
-    .entete__theme-menu {
+    .entete__menu-liste {
         top: 100%;
         right: var(--espace-m);
     }
