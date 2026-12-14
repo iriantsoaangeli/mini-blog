@@ -80,13 +80,13 @@ class DashboardController extends BaseController
     public function restaurer(string $id): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         $db = $this->app->db();
         (new PublicationService(new PublicationModel($db), new StatutPublicationModel($db), $db))
             ->changerStatut((int) $id, 1, (int) $this->userConnecte()['id']);
-        $this->flash('succes', 'Publication restaurée.');
+        $this->flash('succes', 'message.publication_restauree');
         $this->app->redirect('/admin/corbeille');
     }
 
