@@ -1,0 +1,37 @@
+<?php
+
+namespace app\utils;
+
+/**
+ * Textes de l'interface dans une langue : $lang->get('header.profil')
+ * Un fichier app/lang/<code>.php par langue, tous avec les mêmes clés.
+ */
+class LangDispenser
+{
+    private const DOSSIER = __DIR__ . '/../lang/';
+
+    private string $langue;
+    private array $textes;
+
+    public function __construct(string $langue)
+    {
+        $this->langue = $langue;
+        $this->textes = require self::DOSSIER . $langue . '.php';
+    }
+
+    /**
+     * $valeurs remplacent les %s / %d du texte, dans l'ordre.
+     * Une clé oubliée lève une exception : mieux vaut le voir que d'afficher un texte vide.
+     */
+    public function get(string $cle, string|int ...$valeurs): string
+    {
+        $texte = $this->lire($cle);
+        return $valeurs ? sprintf($texte, ...$valeurs) : $texte;
+    }
+
+    private function lire(string $cle): string|array
+    {
+        return $this->textes[$cle]
+            ?? throw new \InvalidArgumentException("Texte « {$cle} » absent de app/lang/{$this->langue}.php");
+    }
+}
