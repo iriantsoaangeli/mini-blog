@@ -2,12 +2,16 @@
 
 namespace app\services;
 
+use Flight;
 use flight\database\SimplePdo;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
 
 class UserService
 {
+    public const THEME_DEFAUT = 'clair';
+    private const DOSSIER_THEMES = __DIR__ . '/../../public/assets/css/theme/';
+
     private UserModel $userModel;
     private UserActiviteModel $activiteModel;
 
@@ -37,5 +41,22 @@ class UserService
    public function historiqueActivite(int $userId): array
     {
         return $this->activiteModel->listerParUser($userId);
+    }
+
+    /** Thème du user ; THEME_DEFAUT s'il n'en a pas ou si le fichier <nom>.css n'existe pas */
+    public function getTheme(int $id): string
+    {
+        $theme = $this->userModel->getTheme($id);
+        if ($theme === null || !is_file(self::DOSSIER_THEMES . $theme . '.css')) {
+            return self::THEME_DEFAUT;
+        }
+        return $theme;
+    }
+
+    /** La session garde le thème pour les pages suivantes, la vue l'applique à la page en cours */
+    public function setTheme(string $theme): void
+    {
+        $_SESSION['theme'] = $theme;
+        Flight::view()->set('theme', $theme);
     }
 }
