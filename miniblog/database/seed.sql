@@ -237,3 +237,10 @@ WHERE p.status_id = 1
   AND p.texte LIKE '[dash]%'
   AND p.date_publication >= datetime('now', '-60 days')
   AND datetime(p.date_publication, '+' || (20 + (p.id * 37 + c.c * 90) % 280) || ' minutes') <= datetime('now');
+
+
+INSERT INTO themes (id, nom) VALUES
+    (1, 'clair'),
+    (2, 'sombre') ,
+    (3, 'bleu'),
+    (4,'vert');

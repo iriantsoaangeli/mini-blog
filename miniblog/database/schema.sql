@@ -165,3 +165,12 @@ CREATE TABLE historique_mail (
     nouvel_email     TEXT NOT NULL
 );
 CREATE INDEX idx_historique_mail_user ON historique_mail(user_id);
+
+
+CREATE TABLE themes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL UNIQUE
+);
+
+ALTER TABLE user ADD COLUMN theme_id INTEGER REFERENCES themes(id) DEFAULT 1;
+
