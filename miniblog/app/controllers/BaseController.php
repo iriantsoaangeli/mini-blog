@@ -38,11 +38,12 @@ abstract class BaseController
         return hash_equals($_SESSION['csrf'] ?? '', $recu);
     }
 
+    /** Valeur dans l'URL => clé du libellé dans app/lang/ */
     protected const PERIODES = [
-        'periode-1' => '24 h',
-        'periode-7' => '7 jours',
-        'periode-30' => '30 jours',
-        'periode-365' => '12 mois',
+        'periode-1' => 'filtre.24h',
+        'periode-7' => 'filtre.7j',
+        'periode-30' => 'filtre.30j',
+        'periode-365' => 'filtre.12m',
     ];
 
     protected const PAR_PAGE_CHOIX = [3, 5, 10];
