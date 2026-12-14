@@ -15,15 +15,15 @@
   - [x] Modifier la fonction `login` pour appeler `setTheme`
 
 ## Sprint 2 
-- [ ] Creer la classe *ThemeModel*
-  - [ ] Fonction `getAll`
-- [ ] Modifier *UserService*
-  - [ ] Fonction `ChangeTheme(int)`
-- [ ] Modifier *UserController*
-  - [ ] Fonction `ChangeTheme(int)` qui redirige vers l'indexe 
-- [ ] Modifier *routes.php*
-  - [ ] Appel de `UserService.getTheme` sur chaque theme de `ThemeModel.getAll` , retirer si on a default
-  - [ ] Mette la liste de theme dans `$themes`
-  - [ ]  Creer la route `changeTheme/:id`
-- [ ] Modifier le **header**
-  - [ ] Ajouter `selection:theme`: qui utilise la liste de theme 
+- [x] Creer la classe *ThemeModel*
+  - [x] Fonction `getAll`
+- [x] Modifier *UserService*
+  - [x] Fonction `ChangeTheme(int)`
+- [x] Modifier *UserController*
+  - [x] Fonction `ChangeTheme(int)` qui redirige vers l'indexe 
+- [x] Modifier *routes.php*
+  - [x] Appel de `UserService.getTheme` sur chaque theme de `ThemeModel.getAll` , retirer si on a default
+  - [x] Mette la liste de theme dans `$themes`
+  - [x]  Creer la route `changeTheme/:id`
+- [x] Modifier le **header**
+  - [x] Ajouter `selection:theme`: qui utilise la liste de theme 
