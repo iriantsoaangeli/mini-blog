@@ -75,12 +75,12 @@ class UserController extends BaseController
     {
         // AdminMiddleware a déjà filtré : ce test est une double sécurité
         if (!$this->csrfValide() || !$this->estAdmin()) {
-            $this->afficherErreur(403, 'Action refusée.');
+            $this->afficherErreur(403, 'erreur.action_refusee');
             return;
         }
         $admin = $this->userConnecte();
         if ($id === (int) $admin['id']) {
-            $this->afficherErreur(403, 'Tu ne peux pas suspendre ton propre compte.');
+            $this->afficherErreur(403, 'erreur.auto_suspension');
             return;
         }
         $users = new UserModel($this->app->db());
