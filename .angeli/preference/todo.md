@@ -4,10 +4,12 @@
   - [x]  Dark , Light  
 - [x] Changer la table user 
   - [x] Ajouter la colonne theme
-- [ ] UserService 
+- [ ] *UserService* 
   - [ ] `getTheme(int id):string` , default claire si il ne trouve pas le nom du fichier specifie 
   - [ ] `setTheme(string):void` ; Appelle `Flight::view->set()`
-    - [ ] UserModel 
-      - [ ] `getTheme():string`
-- [ ] Modifier layout.php
+- [ ] *UserModel* 
+    - [ ] `getTheme():string`
+- [ ] Modifier *layout.php*
   - [ ] remplacer le path de theme par `/assets/css/theme/ $theme`
+- [ ] Modifier *AuthService.php*
+  - [ ] Modifier la fonction `login` pour appeler `setTheme`
