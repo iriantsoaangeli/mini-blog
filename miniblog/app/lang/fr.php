@@ -64,4 +64,22 @@ return [
     'post.voir_publications' => 'Voir les publications de %s',
     'modifier.titre' => 'Modifier',
     'modifier.texte' => 'Texte',
+
+    // Filtre et pagination
+    'filtre.titre' => 'Filtrer et trier',
+    'filtre.tout' => 'Tout',
+    'filtre.24h' => '24 h',
+    'filtre.7j' => '7 jours',
+    'filtre.30j' => '30 jours',
+    'filtre.12m' => '12 mois',
+    'filtre.toutes_dates' => 'Toutes les dates',
+    'filtre.retirer_auteur' => 'Retirer le filtre auteur',
+    'filtre.inverser' => 'Inverser l\'ordre',
+    'filtre.anciennes' => '↑ Anciennes',
+    'filtre.recentes' => '↓ Récentes',
+    'pagination.titre' => 'Pagination',
+    'pagination.precedent' => 'Précédent',
+    'pagination.suivant' => 'Suivant',
+    'pagination.page' => 'page %d sur %d',
+    'pagination.lignes' => 'Lignes',
 ];
