@@ -47,7 +47,7 @@ class CommentController extends BaseController
             return;
         }
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         $commentaire = (new CommentModel($this->app->db()))->trouverParId((int) $id);
@@ -58,7 +58,7 @@ class CommentController extends BaseController
 
         $estAuteur = (int) $commentaire['user_id'] === (int) $user['id'];
         if (!$this->estAuteurOuAdmin((int) $commentaire['user_id'])) {
-            $this->afficherErreur(403, 'Vous ne pouvez pas supprimer ce commentaire.');
+            $this->afficherErreur(403, 'erreur.supprimer_commentaire');
             return;
         }
 
