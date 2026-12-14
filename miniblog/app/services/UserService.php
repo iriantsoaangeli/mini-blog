@@ -98,7 +98,7 @@ class UserService
         return false;
     }
 
-    private function fichierExiste(string $theme): bool
+    private function themeExiste(string $theme): bool
     {
         return is_file(self::DOSSIER_THEMES . $theme . '.css');
     }
