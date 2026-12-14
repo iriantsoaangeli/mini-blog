@@ -126,4 +126,12 @@ return [
     'mdp.oublie_aide' => 'Geben Sie die E-Mail-Adresse Ihres Kontos ein: Sie erhalten einen Link, um ein neues Passwort zu wählen.',
     'mdp.envoyer_lien' => 'Link senden',
     'mdp.retour_connexion' => 'Zurück zur Anmeldung',
+
+    // Corbeille
+    'corbeille.titre' => 'Papierkorb',
+    'corbeille.supprimee_le' => 'Gelöscht am',
+    'corbeille.restaurer' => 'Wiederherstellen',
+    'corbeille.supprimer' => 'Endgültig löschen',
+    'corbeille.confirmer' => 'Endgültig löschen? Dies kann nicht rückgängig gemacht werden.',
+    'corbeille.vide' => 'Der Papierkorb ist leer',
 ];

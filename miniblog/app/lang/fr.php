@@ -126,4 +126,12 @@ return [
     'mdp.oublie_aide' => 'Saisissez l\'adresse email de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.',
     'mdp.envoyer_lien' => 'Envoyer le lien',
     'mdp.retour_connexion' => 'Retour à la connexion',
+
+    // Corbeille
+    'corbeille.titre' => 'Corbeille',
+    'corbeille.supprimee_le' => 'Supprimée le',
+    'corbeille.restaurer' => 'Restaurer',
+    'corbeille.supprimer' => 'Supprimer définitivement',
+    'corbeille.confirmer' => 'Supprimer définitivement ? Cette action est irréversible.',
+    'corbeille.vide' => 'La corbeille est vide',
 ];

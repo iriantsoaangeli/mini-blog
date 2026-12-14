@@ -126,4 +126,12 @@ return [
     'mdp.oublie_aide' => 'Enter your account\'s email address: you will receive a link to choose a new password.',
     'mdp.envoyer_lien' => 'Send the link',
     'mdp.retour_connexion' => 'Back to log in',
+
+    // Corbeille
+    'corbeille.titre' => 'Trash',
+    'corbeille.supprimee_le' => 'Deleted on',
+    'corbeille.restaurer' => 'Restore',
+    'corbeille.supprimer' => 'Delete permanently',
+    'corbeille.confirmer' => 'Delete permanently? This cannot be undone.',
+    'corbeille.vide' => 'The trash is empty',
 ];
