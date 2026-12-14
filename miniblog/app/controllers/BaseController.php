@@ -101,10 +101,11 @@ abstract class BaseController
         $this->rendre('pages/' . $vue, $donnees, $titre, $css, $ts, $vue);
     }
 
-    protected function afficherErreur(int $code, string $message): void
+    /** $cle : texte de l'erreur dans app/lang/ */
+    protected function afficherErreur(int $code, string $cle): void
     {
         $this->app->response()->status($code);
-        $this->rendre('errors/erreur', ['code' => $code, 'message' => $message], (string) $code, [], [], 'erreur');
+        $this->rendre('errors/erreur', ['code' => $code, 'message' => $this->lang()->get($cle)], (string) $code, [], [], 'erreur');
     }
 
     private function rendre(string $fichier, array $donnees, string $titre, array $css, array $ts, string $classePage): void
