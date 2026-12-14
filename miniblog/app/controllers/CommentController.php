@@ -18,7 +18,7 @@ class CommentController extends BaseController
             return;
         }
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
 
@@ -31,7 +31,7 @@ class CommentController extends BaseController
         $contenu = trim((string) ($this->app->request()->data['contenu'] ?? ''));
         $longueur = mb_strlen($contenu);
         if ($longueur === 0 || $longueur > 500) {
-            (new PublicationController($this->app))->afficherDetail($post, 'Le commentaire doit contenir entre 1 et 500 caractères.', $contenu);
+            (new PublicationController($this->app))->afficherDetail($post, $this->lang()->get('erreur.commentaire_longueur'), $contenu);
             return;
         }
 
