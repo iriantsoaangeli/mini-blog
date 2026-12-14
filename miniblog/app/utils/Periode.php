@@ -107,13 +107,13 @@ class Periode
     }
 
     /** Libellés du choix glissant / calendaire, selon la durée */
-    public function libellesModes(): array
+    public function libellesModes(LangDispenser $lang): array
     {
-        return [
-            'jour'    => ['glissant' => '24 dernières heures', 'calendaire' => 'Depuis minuit'],
-            'semaine' => ['glissant' => '7 derniers jours', 'calendaire' => 'Depuis lundi'],
-            'mois'    => ['glissant' => '30 derniers jours', 'calendaire' => 'Depuis le 1er'],
-        ][$this->duree];
+        $libelles = [];
+        foreach (self::MODES as $mode) {
+            $libelles[$mode] = $lang->get("periode.{$mode}.{$this->duree}");
+        }
+        return $libelles;
     }
 
     /** Ex. « Du 5 déc. au 11 déc. 2026 », « Hier, 10 déc. », « Décembre 2026 (en cours) » */
