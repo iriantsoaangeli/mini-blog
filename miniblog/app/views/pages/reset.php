@@ -4,15 +4,16 @@
  *
  * @var string  $token   uuid du lien, renvoyé dans l'URL du formulaire
  * @var ?string $erreur  mot de passe refusé (trop court, confirmation différente)
+ * @var \app\utils\LangDispenser $lang
  */
 ?>
-<h1 class="page__titre">Nouveau mot de passe</h1>
+<h1 class="page__titre"><?php $this->e($lang->get('mdp.nouveau')) ?></h1>
 
 <?php if ($erreur): ?>
     <div class="message message--erreur" role="alert">
         <span aria-hidden="true">✕</span>
         <p class="message__texte"><?php $this->e($erreur) ?></p>
-        <button class="message__fermer" type="button" aria-label="Fermer">×</button>
+        <button class="message__fermer" type="button" aria-label="<?php $this->e($lang->get('commun.fermer')) ?>">×</button>
     </div>
 <?php endif ?>
 
@@ -21,7 +22,7 @@
     <?php $this->render('partials/champ', ['champ' => [
         'id' => 'nouveau',
         'nom' => 'nouveau',
-        'libelle' => 'Nouveau mot de passe',
+        'libelle' => $lang->get('mdp.nouveau'),
         'type' => 'password',
         'min' => 8,
         'voir' => true,
@@ -30,7 +31,7 @@
     <?php $this->render('partials/champ', ['champ' => [
         'id' => 'confirmation',
         'nom' => 'confirmation',
-        'libelle' => 'Confirmation',
+        'libelle' => $lang->get('mdp.confirmation'),
         'type' => 'password',
         'min' => 8,
         'voir' => true,
@@ -38,6 +39,6 @@
     ]]) ?>
 
     <div class="formulaire__actions">
-        <button class="bouton" type="submit">Enregistrer</button>
+        <button class="bouton" type="submit"><?php $this->e($lang->get('commun.enregistrer')) ?></button>
     </div>
 </form>
