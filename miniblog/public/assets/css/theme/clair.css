@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Thème clair : toutes les couleurs du site, et rien d'autre.
+   Le placement est dans global.css et pages/*.css, qui lisent ces variables.
+   Nouveau thème = copier ce fichier et changer les valeurs, pas les noms.
+   ========================================================================== */
+:root {
+    --couleur-fond: #FAF7F2;          /* ivoire */
+    --couleur-texte: #1A1A1A;         /* noir encre */
+    --couleur-secondaire: #8A8178;    /* gris taupe : dates, libellés */
+    --couleur-accent: #B89B5E;        /* or champagne : liens, focus, filets */
+    --couleur-danger: #A4473B;        /* rouge sourd : suppression, erreurs */
+    --couleur-succes: #5E7A55;        /* vert sourd : messages de succès */
+    --couleur-filet: rgba(26, 26, 26, .12);
+    --couleur-ombre: rgba(26, 26, 26, .06);
+    --couleur-surface: #fff;          /* carte de connexion, post survolé */
+    --couleur-ombre-carte: rgba(26, 26, 26, .25);
+    --couleur-volet-discret: rgba(250, 247, 242, .68);   /* texte secondaire sur le volet foncé */
+
+    /* Flèche des <select> : une image ne lit pas les variables,
+       sa couleur (stroke) est celle de --couleur-secondaire */
+    --image-fleche-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A8178' stroke-width='1.2'/%3E%3C/svg%3E");
+}

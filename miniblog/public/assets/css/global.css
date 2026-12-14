@@ -1,23 +1,13 @@
 /* ==========================================================================
    miniblog — style global « éditorial de luxe »
    Chargé sur toutes les pages. Les styles propres à une page sont dans
-   assets/css/pages/<page>.css
+   assets/css/pages/<page>.css, les couleurs dans assets/css/theme/<theme>.css
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Variables
    -------------------------------------------------------------------------- */
 :root {
-    /* Couleurs */
-    --couleur-fond: #FAF7F2;          /* ivoire */
-    --couleur-texte: #1A1A1A;         /* noir encre */
-    --couleur-secondaire: #8A8178;    /* gris taupe : dates, libellés */
-    --couleur-accent: #B89B5E;        /* or champagne : liens, focus, filets */
-    --couleur-danger: #A4473B;        /* rouge sourd : suppression, erreurs */
-    --couleur-succes: #5E7A55;        /* vert sourd : messages de succès */
-    --couleur-filet: rgba(26, 26, 26, .12);
-    --couleur-ombre: rgba(26, 26, 26, .06);
-
     /* Typographies */
     --police-titre: "Playfair Display", "Cormorant Garamond", Georgia, serif;
     --police-texte: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -479,7 +469,7 @@ textarea.champ {
     padding: .35rem 2.2rem .35rem 1rem;
     border: 1px solid var(--couleur-filet);
     border-radius: 999px;
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A8178' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    background: transparent var(--image-fleche-select) no-repeat right 1rem center;
     color: var(--couleur-texte);
     font: inherit;
     font-size: .875rem;
@@ -598,7 +588,7 @@ textarea.champ {
 .post:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 30px -12px var(--couleur-ombre);
-    background: #fff;
+    background: var(--couleur-surface);
 }
 
 /* Apparition en cascade légère des premiers posts */

@@ -12,6 +12,9 @@
    RÉGLAGES (les variables --auth-* sont décrites dans lightqi-auth.css)
    ========================================================================== */
 .landing .auth {
+    --auth-fond:           var(--couleur-surface);
+    --auth-ombre:          0 24px 60px -30px var(--couleur-ombre-carte);
+    --auth-volet-discret:  var(--couleur-volet-discret);
     --auth-largeur:      none;                           /* none = toute la largeur, alignée sur le hero */
     --auth-hauteur:      30rem;                          /* hauteur mini de la carte */
     --auth-largeur-form: 22rem;                          /* largeur max des formulaires */

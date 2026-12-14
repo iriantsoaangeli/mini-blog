@@ -11,7 +11,7 @@
  *
  * Styles en ligne et mise en page en tableaux : les clients mail (Gmail, Outlook)
  * ignorent les feuilles CSS externes et une partie des <style>.
- * Couleurs reprises de public/assets/css/global.css.
+ * Couleurs reprises de public/assets/css/theme/clair.css.
  * Tout ce qui est affiché passe par e().
  *
  * @var string  $titre
