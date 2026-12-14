@@ -115,6 +115,17 @@ class UserService
         return true;
     }
 
+    /** Enregistre la langue et l'applique tout de suite ; false si cette langue n'est pas disponible */
+    public function changeLangue(int $idUser, int $langueId): bool
+    {
+        if (!in_array($langueId, array_column($this->getLanguesDisponibles(), 'id'))) {
+            return false;
+        }
+        $this->preferenceModel->modifierLangue($idUser, $langueId);
+        $this->setPreferences($this->getPreferences($idUser));
+        return true;
+    }
+
     private function themeExiste(string $theme): bool
     {
         return is_file(self::DOSSIER_THEMES . $theme . '.css');
