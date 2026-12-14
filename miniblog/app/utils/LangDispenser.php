@@ -34,6 +34,12 @@ class LangDispenser
         return $valeurs ? sprintf($texte, ...$valeurs) : $texte;
     }
 
+    /** Textes qui vont ensemble, ex. liste('date.mois') : 12 noms, index 0 = janvier */
+    public function liste(string $cle): array
+    {
+        return $this->lire($cle);
+    }
+
     private function lire(string $cle): string|array
     {
         return $this->textes[$cle]
