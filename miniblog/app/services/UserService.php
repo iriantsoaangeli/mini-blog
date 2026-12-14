@@ -59,13 +59,6 @@ class UserService
         return $this->activiteModel->listerParUser($userId);
     }
 
-    /** La session garde le thème pour les pages suivantes, la vue l'applique à la page en cours */
-    public function setTheme(string $theme): void
-    {
-        $_SESSION['theme'] = $theme;
-        Flight::view()->set('theme', $theme);
-    }
-
     /** Préférences du user ; valeur par défaut pour ce qu'il n'a pas choisi ou dont le fichier n'existe pas */
     public function getPreferences(int $idUser): array
     {
@@ -77,6 +70,13 @@ class UserService
             $preference['langue'] = self::PREFERENCE_DEFAUT['langue'];
         }
         return $preference;
+    }
+
+    /** La session garde les préférences pour les pages suivantes */
+    public function setPreferences(array $preference): void
+    {
+        $_SESSION['preference'] = $preference;
+        $this->appliquerPreferences($preference);
     }
 
     /** Donne $preference et $lang aux vues de la page en cours */
