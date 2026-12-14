@@ -212,4 +212,22 @@ return [
     'date.mois_courts' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     'date.jours' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     'date.jours_courts' => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+
+    // Messages de succès
+    'message.connecte' => 'Logged in.',
+    'message.deconnecte' => 'Logged out.',
+    'message.compte_cree' => 'Account created. Welcome!',
+    'message.publication_envoyee' => 'Post published.',
+    'message.publication_supprimee' => 'Post deleted.',
+    'message.publication_restauree' => 'Post restored.',
+    'message.publication_supprimee_def' => 'Post permanently deleted.',
+    'message.compte_suspendu' => 'Account suspended.',
+    'message.compte_reactive' => 'Account reactivated.',
+    'message.mdp_modifie' => 'Password changed.',
+    'message.mdp_modifie_connexion' => 'Password changed, please log in.',
+    'message.mdp_lien_envoye' => 'If an account exists with this address, an email has been sent.',
+    'message.email_modifie' => 'Email address changed.',
+    'message.email_modifie_reconnexion' => 'Email address changed. Log in again with %s.',
+    'message.email_certifie' => 'Email address verified.',
+    'message.certification_envoyee' => 'A verification email has been sent to %s.',
 ];

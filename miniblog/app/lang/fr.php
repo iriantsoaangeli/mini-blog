@@ -212,4 +212,22 @@ return [
     'date.mois_courts' => ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
     'date.jours' => ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
     'date.jours_courts' => ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'],
+
+    // Messages de succès
+    'message.connecte' => 'Connecté.',
+    'message.deconnecte' => 'Déconnecté.',
+    'message.compte_cree' => 'Compte créé. Bienvenue !',
+    'message.publication_envoyee' => 'Publication envoyée.',
+    'message.publication_supprimee' => 'Publication supprimée.',
+    'message.publication_restauree' => 'Publication restaurée.',
+    'message.publication_supprimee_def' => 'Publication supprimée définitivement.',
+    'message.compte_suspendu' => 'Compte suspendu.',
+    'message.compte_reactive' => 'Compte réactivé.',
+    'message.mdp_modifie' => 'Mot de passe modifié.',
+    'message.mdp_modifie_connexion' => 'Mot de passe modifié, connectez-vous.',
+    'message.mdp_lien_envoye' => 'Si un compte existe avec cette adresse, un email a été envoyé.',
+    'message.email_modifie' => 'Adresse email modifiée.',
+    'message.email_modifie_reconnexion' => 'Adresse email modifiée. Reconnectez-vous avec %s.',
+    'message.email_certifie' => 'Adresse email certifiée.',
+    'message.certification_envoyee' => 'Un email de certification a été envoyé à %s.',
 ];

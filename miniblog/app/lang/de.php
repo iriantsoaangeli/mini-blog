@@ -212,4 +212,22 @@ return [
     'date.mois_courts' => ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
     'date.jours' => ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
     'date.jours_courts' => ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.'],
+
+    // Messages de succès
+    'message.connecte' => 'Angemeldet.',
+    'message.deconnecte' => 'Abgemeldet.',
+    'message.compte_cree' => 'Konto erstellt. Willkommen!',
+    'message.publication_envoyee' => 'Beitrag veröffentlicht.',
+    'message.publication_supprimee' => 'Beitrag gelöscht.',
+    'message.publication_restauree' => 'Beitrag wiederhergestellt.',
+    'message.publication_supprimee_def' => 'Beitrag endgültig gelöscht.',
+    'message.compte_suspendu' => 'Konto gesperrt.',
+    'message.compte_reactive' => 'Konto entsperrt.',
+    'message.mdp_modifie' => 'Passwort geändert.',
+    'message.mdp_modifie_connexion' => 'Passwort geändert, bitte melden Sie sich an.',
+    'message.mdp_lien_envoye' => 'Falls ein Konto mit dieser Adresse existiert, wurde eine E-Mail gesendet.',
+    'message.email_modifie' => 'E-Mail-Adresse geändert.',
+    'message.email_modifie_reconnexion' => 'E-Mail-Adresse geändert. Melden Sie sich mit %s erneut an.',
+    'message.email_certifie' => 'E-Mail-Adresse bestätigt.',
+    'message.certification_envoyee' => 'Eine Bestätigungs-E-Mail wurde an %s gesendet.',
 ];
