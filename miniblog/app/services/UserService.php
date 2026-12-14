@@ -105,16 +105,14 @@ class UserService
     }
 
     /** Enregistre le thème et l'applique tout de suite ; false si ce thème n'est pas disponible */
-    public function changeTheme(int $userId, int $themeId): bool
+    public function changeTheme(int $idUser, int $themeId): bool
     {
-        foreach ($this->getThemesDisponibles() as $theme) {
-            if ((int) $theme['id'] === $themeId) {
-                $this->userModel->modifierTheme($userId, $themeId);
-                $this->setTheme($theme['nom']);
-                return true;
-            }
+        if (!in_array($themeId, array_column($this->getThemesDisponibles(), 'id'))) {
+            return false;
         }
-        return false;
+        $this->preferenceModel->modifierTheme($idUser, $themeId);
+        $this->setPreferences($this->getPreferences($idUser));
+        return true;
     }
 
     private function themeExiste(string $theme): bool
