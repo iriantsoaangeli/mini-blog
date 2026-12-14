@@ -166,7 +166,7 @@ function cheminBarre(x: number, largeur: number, haut: number, base: number, r =
         + `L${x + largeur - rr} ${haut} Q${x + largeur} ${haut} ${x + largeur} ${haut + rr} L${x + largeur} ${base} Z`;
 }
 
-function dessinerHeures(heures: number[]): void {
+function dessinerHeures(heures: number[], textes: Textes): void {
     const boite = document.querySelector<SVGSVGElement>('[data-heures]');
     const legende = document.querySelector<HTMLElement>('[data-heures-legende]');
     if (!boite) return;
@@ -183,8 +183,8 @@ function dessinerHeures(heures: number[]): void {
     const largeur = colonne - 4;
 
     const texteParDefaut = pic === 0
-        ? 'Aucune publication sur cette période.'
-        : `Le pic se situe à ${heurePic} h (${pluriel(pic, 'publication')}). Survolez une barre pour le détail.`;
+        ? textes.heures_vides
+        : remplir(textes.pic, heurePic, compter(pic, textes));
     const dire = (texte: string): void => { if (legende) legende.textContent = texte; };
 
     boite.replaceChildren();
@@ -204,7 +204,7 @@ function dessinerHeures(heures: number[]): void {
         const zone = svg('rect', { x: GAUCHE + h * colonne, y: HAUT, width: colonne, height: BASE - HAUT + 24, fill: 'transparent' });
         zone.addEventListener('mouseenter', () => {
             barre.classList.add('est-active');
-            dire(`Entre ${h} h et ${h + 1} h : ${pluriel(v, 'publication')}`);
+            dire(remplir(textes.heure_detail, h, h + 1, compter(v, textes)));
         });
         zone.addEventListener('mouseleave', () => {
             barre.classList.remove('est-active');
@@ -213,13 +213,13 @@ function dessinerHeures(heures: number[]): void {
         boite.append(barre);
         if (h % 3 === 0) {
             const libelle = svg('text', { x: x + largeur / 2, y: BASE + 20, 'text-anchor': 'middle' });
-            libelle.textContent = `${h} h`;
+            libelle.textContent = remplir(textes.heure, h);
             boite.append(libelle);
         }
         boite.append(zone);
     });
 
-    boite.setAttribute('aria-label', pic === 0 ? 'Aucune publication par heure' : `Publications par heure, pic à ${heurePic} h`);
+    boite.setAttribute('aria-label', pic === 0 ? textes.heures_aria_vide : remplir(textes.heures_aria, heurePic));
     dire(texteParDefaut);
 }
 
@@ -228,5 +228,5 @@ if (brut) {
     const donnees = JSON.parse(brut) as DonneesTableauDeBord;
     dessinerCourbes(donnees.courbes);
     dessinerCalendrier(donnees);
-    dessinerHeures(donnees.heures);
+    dessinerHeures(donnees.heures, donnees.textes);
 }
