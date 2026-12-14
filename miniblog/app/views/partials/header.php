@@ -9,6 +9,7 @@
 $ici = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 // si page renvoie aria-current sinon rien
 $actif = fn(string $chemin): string => $ici === $chemin ? ' aria-current="page"' : '';
+// les deux <details> ont le même name : ouvrir un menu ferme l'autre
 ?>
 <header class="entete">
     <a class="entete__logo" href="/">miniblog</a>
@@ -22,13 +23,24 @@ $actif = fn(string $chemin): string => $ici === $chemin ? ' aria-current="page"'
                 <a class="entete__lien" href="/admin" <?= $actif('/admin') ?>><?php $this->e($lang->get('header.tableau')) ?></a>
                 <a class="entete__lien" href="/admin/corbeille" <?= $actif('/admin/corbeille') ?>><?php $this->e($lang->get('header.corbeille')) ?></a>
             <?php endif ?>
-            <details class="entete__theme">
-                <summary class="entete__lien">Thème</summary>
-                <form class="entete__theme-menu" method="post">
+            <details class="entete__menu" name="entete-menu">
+                <summary class="entete__lien"><?php $this->e($lang->get('header.theme')) ?></summary>
+                <form class="entete__menu-liste" method="post">
                     <?php $this->render('partials/csrf') ?>
                     <?php foreach ($themes as $choix): ?>
                         <button class="entete__lien" type="submit" formaction="/changeTheme/<?= (int) $choix['id'] ?>"
-                            <?= $choix['nom'] === $theme ? 'aria-current="true"' : '' ?>><?php $this->e($choix['nom']) ?></button>
+                            <?= $choix['nom'] === $preference['theme'] ? 'aria-current="true"' : '' ?>><?php $this->e($lang->get('theme.' . $choix['nom'])) ?></button>
+                    <?php endforeach ?>
+                </form>
+            </details>
+            <details class="entete__menu" name="entete-menu">
+                <summary class="entete__lien"><?php $this->e($lang->get('header.langue')) ?></summary>
+                <form class="entete__menu-liste" method="post">
+                    <?php $this->render('partials/csrf') ?>
+                    <?php foreach ($langues as $choix): ?>
+                        <button class="entete__lien" type="submit" formaction="/changeLangue/<?= (int) $choix['id'] ?>"
+                            lang="<?php $this->e($choix['code']) ?>"
+                            <?= $choix['code'] === $preference['langue'] ? 'aria-current="true"' : '' ?>><?php $this->e($choix['nom']) ?></button>
                     <?php endforeach ?>
                 </form>
             </details>
