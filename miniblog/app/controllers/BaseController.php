@@ -1,6 +1,7 @@
 <?php
 namespace app\controllers;
 
+use app\utils\LangDispenser;
 use flight\Engine;
 
 abstract class BaseController
@@ -17,6 +18,12 @@ abstract class BaseController
     protected function estAdmin(): bool
     {
         return (int) ($this->userConnecte()['role_id'] ?? 0) === 1;
+    }
+
+    /** Textes dans la langue de la page en cours */
+    protected function lang(): LangDispenser
+    {
+        return $this->app->view()->get('lang');
     }
 
     protected function flash(string $type, string $texte): void
