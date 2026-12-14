@@ -100,11 +100,11 @@ $router->get('/password/reset/@token:[0-9a-f-]{36}', [$motDePasse, 'formReinitia
 $router->post('/password/reset/@token:[0-9a-f-]{36}', [$motDePasse, 'reinitialiser']);
 
 // Pages d'erreur : même layout que le site ; halt() envoie la page et arrête le script
-$app->map('pageErreur', function (int $code, string $message) use ($app): void {
+$app->map('pageErreur', function (int $code, string $cle) use ($app): void {
     $vue = $app->view();
     $vue->set('userConnecte', $_SESSION['user'] ?? null);
     $vue->set('csrf', $_SESSION['csrf'] ?? '');
-    $contenu = $vue->fetch('errors/erreur', ['code' => $code, 'message' => $message]);
+    $contenu = $vue->fetch('errors/erreur', ['code' => $code, 'message' => $vue->get('lang')->get($cle)]);
     $app->halt($code, $vue->fetch('common/layout', [
         'titre' => (string) $code,
         'css' => [],
