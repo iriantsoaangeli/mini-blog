@@ -1,3 +1,23 @@
+// Textes dans la langue du user : app/lang/<code>.php, clés « graphique.* », « publication.* » et « date.* »
+interface Textes {
+    semaines_vides: string;
+    calendrier: string;
+    calendrier_aria: string;
+    jour: string;
+    heures_vides: string;
+    pic: string;
+    heure_detail: string;
+    heure: string;
+    heures_aria: string;
+    heures_aria_vide: string;
+    un: string;
+    plusieurs: string;
+    mois: string[];
+    moisCourts: string[];
+    jours: string[];
+    joursCourts: string[];
+}
+
 interface DonneesTableauDeBord {
     aujourdhui: string;
     debut: string;
@@ -5,6 +25,7 @@ interface DonneesTableauDeBord {
     courbes: number[][];
     calendrier: { fin: string; semaines: number; jours: Record<string, number> };
     heures: number[];
+    textes: Textes;
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
