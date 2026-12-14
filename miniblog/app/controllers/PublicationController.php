@@ -28,7 +28,7 @@ class PublicationController extends BaseController
             return;
         }
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
         // recup le texte du formulaire
@@ -37,7 +37,7 @@ class PublicationController extends BaseController
         $longueur = mb_strlen($texte);
         if ($longueur === 0 || $longueur > 1000) {
             // saisie conservée après l'erreur
-            $this->afficherAccueil('Le texte doit contenir entre 1 et 1000 caractères.', $texte);
+            $this->afficherAccueil($this->lang()->get('erreur.texte_longueur'), $texte);
             return;
         }
 
@@ -48,12 +48,12 @@ class PublicationController extends BaseController
                 dirname(__DIR__, 2) . '/public/uploads'
             );
         } catch (\RuntimeException $e) {
-            $this->afficherAccueil($e->getMessage(), $texte);
+            $this->afficherAccueil($this->lang()->get($e->getMessage()), $texte);
             return;
         }
 
         (new PublicationModel($this->app->db()))->creer((int) $user['id'], $texte, $fichier);
-        $this->flash('succes', 'Publication envoyée.');
+        $this->flash('succes', 'message.publication_envoyee');
         $this->app->redirect('/');
     }
 
