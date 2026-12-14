@@ -4,24 +4,37 @@ namespace app\services;
 
 use Flight;
 use flight\database\SimplePdo;
+use app\models\LangueModel;
 use app\models\ThemeModel;
 use app\models\UserActiviteModel;
 use app\models\UserModel;
+use app\models\UserPreferenceModel;
+use app\utils\LangDispenser;
 
 class UserService
 {
-    public const THEME_DEFAUT = 'clair';
+    public const PREFERENCE_DEFAUT = ['theme' => 'clair', 'langue' => 'fr'];
     private const DOSSIER_THEMES = __DIR__ . '/../../public/assets/css/theme/';
 
     private UserModel $userModel;
     private UserActiviteModel $activiteModel;
+    private UserPreferenceModel $preferenceModel;
     private ThemeModel $themeModel;
+    private LangueModel $langueModel;
 
-    public function  __construct(UserModel $model, UserActiviteModel $activite, ThemeModel $themes)
+    public function  __construct(
+        UserModel $model,
+        UserActiviteModel $activite,
+        UserPreferenceModel $preferences,
+        ThemeModel $themes,
+        LangueModel $langues
+    )
     {
         $this->userModel = $model;
         $this->activiteModel = $activite;
+        $this->preferenceModel = $preferences;
         $this->themeModel = $themes;
+        $this->langueModel = $langues;
     }
 
     public function changerActivite(int $user_id, int $nouvelle_activite_id, $admin_id): void
