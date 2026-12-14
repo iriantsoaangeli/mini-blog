@@ -59,21 +59,24 @@ class UserService
         return $this->activiteModel->listerParUser($userId);
     }
 
-    /** Thème du user ; THEME_DEFAUT s'il n'en a pas ou si le fichier <nom>.css n'existe pas */
-    public function getTheme(int $id): string
-    {
-        $theme = $this->userModel->getTheme($id);
-        if ($theme === null || !$this->fichierExiste($theme)) {
-            return self::THEME_DEFAUT;
-        }
-        return $theme;
-    }
-
     /** La session garde le thème pour les pages suivantes, la vue l'applique à la page en cours */
     public function setTheme(string $theme): void
     {
         $_SESSION['theme'] = $theme;
         Flight::view()->set('theme', $theme);
+    }
+
+    /** Préférences du user ; valeur par défaut pour ce qu'il n'a pas choisi ou dont le fichier n'existe pas */
+    public function getPreferences(int $idUser): array
+    {
+        $preference = $this->preferenceModel->getPreferences($idUser) ?? self::PREFERENCE_DEFAUT;
+        if (!$this->themeExiste($preference['theme'])) {
+            $preference['theme'] = self::PREFERENCE_DEFAUT['theme'];
+        }
+        if (!LangDispenser::existe($preference['langue'])) {
+            $preference['langue'] = self::PREFERENCE_DEFAUT['langue'];
+        }
+        return $preference;
     }
 
     /** Thèmes de la base dont le fichier CSS existe : les seuls qu'on peut choisir */
