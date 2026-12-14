@@ -174,7 +174,7 @@ class PublicationController extends BaseController
             return null;
         }
         if ((int) $post['user_id'] !== (int) $user['id']) {
-            $this->afficherErreur(403, 'Vous ne pouvez modifier que vos publications.');
+            $this->afficherErreur(403, 'erreur.modifier_publication');
             return null;
         }
         return $post;
