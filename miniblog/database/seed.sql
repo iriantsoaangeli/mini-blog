@@ -244,3 +244,8 @@ INSERT INTO themes (id, nom) VALUES
     (2, 'sombre') ,
     (3, 'bleu'),
     (4,'vert');
+
+INSERT INTO langues (id, code, nom) VALUES
+    (1, 'fr', 'Français'),
+    (2, 'en', 'English'),
+    (3, 'de', 'Deutsch');
