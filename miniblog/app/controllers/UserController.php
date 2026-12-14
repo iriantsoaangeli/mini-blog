@@ -32,7 +32,7 @@ class UserController extends BaseController
         }
         // Accès : le propriétaire ou l'admin (changer l'id dans l'URL ne suffit pas)
         if ((int) $user['id'] !== (int) $proprietaire['id'] && !$this->estAdmin()) {
-            $this->afficherErreur(403, "Vous n'avez pas acces a cet espace.");
+            $this->afficherErreur(403, 'erreur.acces_espace');
             return;
         }
 
@@ -58,7 +58,7 @@ class UserController extends BaseController
                 : [],
             'pagination' => $pagination,
             'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri'], 'parPage' => $parPage]),
-        ], "Espace de {$proprietaire['username']}", ['espace']); // pas de script propre
+        ], $this->lang()->get('espace.titre', $proprietaire['username']), ['espace']); // pas de script propre
     }
 
     public function suspendre(string $id): void
