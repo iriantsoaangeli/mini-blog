@@ -178,3 +178,10 @@ CREATE TABLE langues (
     nom  TEXT NOT NULL           -- nom affiché, dans sa propre langue
 );
 
+-- Une ligne par user, créée à son premier choix ; pas de ligne = valeurs par défaut
+CREATE TABLE user_preference (
+    user_id   INTEGER PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE,
+    theme_id  INTEGER NOT NULL DEFAULT 1 REFERENCES themes(id),
+    langue_id INTEGER NOT NULL DEFAULT 1 REFERENCES langues(id)
+);
+
