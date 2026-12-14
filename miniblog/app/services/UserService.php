@@ -91,7 +91,7 @@ class UserService
     {
         return array_values(array_filter(
             $this->themeModel->getAll(),
-            fn(array $theme): bool => $this->fichierExiste($theme['nom'])
+            fn(array $theme): bool => $this->themeExiste($theme['nom'])
         ));
     }
 
