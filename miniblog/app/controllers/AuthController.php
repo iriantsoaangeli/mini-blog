@@ -69,7 +69,7 @@ class AuthController extends BaseController
     public function inscrire(): void
     {
         if (!$this->csrfValide()) {
-            $this->afficherErreur(403, 'Formulaire expiré, rechargez la page.');
+            $this->afficherErreur(403, 'erreur.formulaire_expire');
             return;
         }
 
@@ -108,12 +108,12 @@ class AuthController extends BaseController
             $this->afficherInscription(['username' => 'Ce username est déjà pris.'], $valeurs);
             return;
         } catch (CredentialsException) {
-            $this->afficherErreur(500, "Le compte n'a pas pu être créé. Veuillez vérifier vos informations.");
+            $this->afficherErreur(500, 'erreur.compte_non_cree');
             return;
         }
 
         session_regenerate_id(true);
-        $this->flash('succes', 'Compte créé. Bienvenue !');
+        $this->flash('succes', 'message.compte_cree');
         $this->app->redirect('/');
     }
 
