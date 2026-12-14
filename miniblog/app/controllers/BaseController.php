@@ -26,9 +26,10 @@ abstract class BaseController
         return $this->app->view()->get('lang');
     }
 
-    protected function flash(string $type, string $texte): void
+    /** On garde la clé, pas le texte : la page suivante peut être dans une autre langue (login, logout) */
+    protected function flash(string $type, string $cle, string ...$valeurs): void
     {
-        $_SESSION['flash'] = ['type' => $type, 'texte' => $texte];
+        $_SESSION['flash'] = ['type' => $type, 'cle' => $cle, 'valeurs' => $valeurs];
     }
 
     protected function csrfValide(): bool
