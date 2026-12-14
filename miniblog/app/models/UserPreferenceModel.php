@@ -1,0 +1,30 @@
+<?php
+
+namespace app\models;
+
+use flight\database\SimplePdo;
+
+class UserPreferenceModel
+{
+    protected SimplePdo $db;
+
+    public function __construct(SimplePdo $db)
+    {
+        $this->db = $db;
+    }
+
+    /** ['theme' => 'clair', 'langue' => 'fr'], ou null si le user n'a encore rien choisi */
+    public function getPreferences(int $idUser): ?array
+    {
+        $stmt = $this->db->runQuery(
+            'SELECT t.nom AS theme, l.code AS langue
+             FROM user_preference p
+             JOIN themes t ON t.id = p.theme_id
+             JOIN langues l ON l.id = p.langue_id
+             WHERE p.user_id = ?',
+            [$idUser]
+        );
+        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+    }
+
+}
