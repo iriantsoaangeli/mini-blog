@@ -43,12 +43,12 @@ class CertifierController extends BaseController
             if ($nouvelEmail !== null) {
                 ToucheurDeSession::destroy();
                 ToucheurDeSession::start();   // session détruite : on la rouvre pour le message
-                $this->flash('succes', 'Adresse email modifiée. Reconnectez-vous avec ' . $nouvelEmail . '.');
+                $this->flash('succes', 'message.email_modifie_reconnexion', $nouvelEmail);
                 $this->app->redirect('/');
                 return;
             }
             $_SESSION['user']['email_certifie'] = 1;
-            $this->flash('succes', 'Adresse email certifiée.');
+            $this->flash('succes', 'message.email_certifie');
         } catch (TokenInvalideException | EmailDejaCertifieException | EmailDejaUtiliseException $e) {
             $this->flash('erreur', $e->getMessage());
         }
