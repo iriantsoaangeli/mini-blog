@@ -30,7 +30,8 @@
 <body>
     <?php $this->render('partials/header') ?>
 
-    <main class="page <?= $classePage ?>">
+    <?php // data-fil-* : textes du fil d'Ariane (modules/fil-ariane.ts) ?>
+    <main class="page <?= $classePage ?>" data-fil-titre="<?php $this->e($lang->get('header.fil')) ?>" data-fil-accueil="<?php $this->e($lang->get('header.accueil')) ?>" data-fil-publication="<?php $this->e($lang->get('detail.titre')) ?>">
         <?php $flash ??= null ?>
         <?php if ($flash): ?>
             <div class="message message--<?= $flash['type'] === 'succes' ? 'succes' : 'erreur' ?>" role="status">
