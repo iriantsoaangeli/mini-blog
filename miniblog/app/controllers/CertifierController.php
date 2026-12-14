@@ -99,6 +99,6 @@ class CertifierController extends BaseController
         // une erreur (base ou SMTP) remonte au handler 'error' qui la journalise
         $this->certifierService->createToken($userId, $token, self::DUREE_TOKEN_MINUTES, $nouvelEmail);
         $this->certifierService->envoyerEmailCertification($email, $token);
-        $this->flash('succes', 'Un email de certification a été envoyé à ' . $email . '.');
+        $this->flash('succes', 'message.certification_envoyee', $email);
     }
 }
