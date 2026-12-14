@@ -92,7 +92,7 @@ class PublicationController extends BaseController
             'historique' => $this->estAdmin()
                 ? (new StatutPublicationModel($this->app->db()))->listerParPublication((int) $post['id'])
                 : [],
-        ], $post['username'] ?? 'Publication', ['detail']);
+        ], $this->lang()->get('detail.titre', $post['username']), ['detail']);
     }
 
     public function supprimer(string $id): void
