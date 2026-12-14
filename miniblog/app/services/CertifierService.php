@@ -78,7 +78,7 @@ class CertifierService
         // getToken ne renvoie que les tokens non expirés (filtre SQL)
         $ligne = $this->tokenModel->getToken($token, $id);
         if ($ligne === null) {
-            throw new TokenInvalideException('Lien de certification invalide ou expiré.');
+            throw new TokenInvalideException('erreur.lien_certification');
         }
 
         if ($ligne['nouvel_email'] === null) {
@@ -92,7 +92,7 @@ class CertifierService
                 if ($e->getCode() !== '23000') {
                     throw $e;   // erreur dans la base 
                 }
-                throw new EmailDejaUtiliseException('Cette adresse email est déjà utilisée.');
+                throw new EmailDejaUtiliseException('erreur.email_utilise');
             }
         }
 
