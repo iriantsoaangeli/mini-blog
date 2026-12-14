@@ -12,17 +12,18 @@
  * @var string  $dans
  * @var array   $pagination
  * @var array   $parametres
+ * @var \app\utils\LangDispenser $lang
  */
 ?>
-<h1 class="page__titre">Share your thoughts</h1>
+<h1 class="page__titre"><?php $this->e($lang->get('accueil.titre')) ?></h1>
 
 <?php if ($userConnecte): ?>
     <form class="partage" method="post" action="/publication" enctype="multipart/form-data">
         <?php $this->render('partials/csrf') ?>
 
-        <label class="visuellement-cache" for="texte">Votre publication</label>
+        <label class="visuellement-cache" for="texte"><?php $this->e($lang->get('accueil.votre_publication')) ?></label>
         <textarea class="champ<?= $erreur ? ' champ--erreur' : '' ?>" id="texte" name="texte"
-                  placeholder="Write here..." required maxlength="1000"><?php $this->e($ancienTexte) ?></textarea>
+                  placeholder="<?php $this->e($lang->get('accueil.ecrire')) ?>" required maxlength="1000"><?php $this->e($ancienTexte) ?></textarea>
 
         <?php if ($erreur): ?>
             <p class="partage__erreur"><?php $this->e($erreur) ?></p>
@@ -32,12 +33,13 @@
             <div class="partage__joindre-groupe">
                 <label class="lien-discret partage__joindre partage__joindre--actif">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>
-                    Joindre une image
+                    <?php $this->e($lang->get('accueil.joindre')) ?>
+
                     <input class="partage__fichier" type="file" name="fichier" accept="image/png,image/jpeg,image/webp">
                 </label>
                 <span class="partage__fichier-nom" data-fichier-nom aria-live="polite"></span>
             </div>
-            <button class="bouton" type="submit">send</button>
+            <button class="bouton" type="submit"><?php $this->e($lang->get('commun.envoyer')) ?></button>
         </div>
     </form>
 <?php endif ?>
@@ -46,15 +48,15 @@
     <?php if ($filtre !== ''): ?><input type="hidden" name="filtre" value="<?php $this->e($filtre) ?>"><?php endif ?>
     <input type="hidden" name="tri" value="<?php $this->e($tri) ?>">
     <input type="hidden" name="parPage" value="<?= $parametres['parPage'] ?>">
-    <label class="visuellement-cache" for="q">Rechercher</label>
+    <label class="visuellement-cache" for="q"><?php $this->e($lang->get('accueil.rechercher')) ?></label>
     <input class="champ recherche__champ" type="search" id="q" name="q" value="<?php $this->e($q) ?>"
-        maxlength="100" placeholder="Rechercher…">
-    <label class="visuellement-cache" for="dans">Chercher dans</label>
+        maxlength="100" placeholder="<?php $this->e($lang->get('accueil.rechercher_champ')) ?>">
+    <label class="visuellement-cache" for="dans"><?php $this->e($lang->get('accueil.chercher_dans')) ?></label>
     <select class="pilule-select" id="dans" name="dans">
-        <option value="contenu" <?= $dans === 'contenu' ? 'selected' : '' ?>>contenu</option>
-        <option value="user" <?= $dans === 'user' ? 'selected' : '' ?>>utilisateur</option>
+        <option value="contenu" <?= $dans === 'contenu' ? 'selected' : '' ?>><?php $this->e($lang->get('accueil.contenu')) ?></option>
+        <option value="user" <?= $dans === 'user' ? 'selected' : '' ?>><?php $this->e($lang->get('accueil.utilisateur')) ?></option>
     </select>
-    <button class="bouton" type="submit">Rechercher</button>
+    <button class="bouton" type="submit"><?php $this->e($lang->get('accueil.rechercher')) ?></button>
 </form>
 
 <?php $this->render('partials/filtre-pilules', [
@@ -74,5 +76,5 @@
     </ul>
     <?php $this->render('partials/pagination', ['pagination' => $pagination, 'parametres' => $parametres, 'ancre' => 'fil']) ?>
 <?php else: ?>
-    <p class="vide">Aucune publication</p>
+    <p class="vide"><?php $this->e($lang->get('publication.aucune')) ?></p>
 <?php endif ?>
