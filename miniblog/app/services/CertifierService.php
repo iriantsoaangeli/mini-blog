@@ -64,7 +64,7 @@ class CertifierService
     {
         $user = $this->userModel->trouverParId($id);
         if ($user !== null && (int) $user['email_certifie'] === 1) {
-            throw new EmailDejaCertifieException('Votre adresse email est déjà certifiée.');
+            throw new EmailDejaCertifieException('erreur.email_deja_certifie');
         }
     }
 
