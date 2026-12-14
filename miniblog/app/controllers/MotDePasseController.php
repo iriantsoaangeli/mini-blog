@@ -38,7 +38,7 @@ class MotDePasseController extends BaseController
     /** GET /password/forgot */
     public function formOubli(): void
     {
-        $this->afficher('forgot', [], 'Mot de passe oublié', ['auth']);
+        $this->afficher('forgot', [], $this->lang()->get('mdp.oublie_titre'), ['auth']);
     }
 
     /** POST /password/forgot */
