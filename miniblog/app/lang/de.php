@@ -48,4 +48,20 @@ return [
     'statut.suspendu' => 'gesperrt',
     'statut.publié' => 'veröffentlicht',
     'statut.supprimé' => 'gelöscht',
+
+    // Fil et publications
+    'accueil.titre' => 'Teilen Sie Ihre Gedanken',
+    'accueil.votre_publication' => 'Ihr Beitrag',
+    'accueil.ecrire' => 'Hier schreiben...',
+    'accueil.joindre' => 'Bild anhängen',
+    'accueil.rechercher' => 'Suchen',
+    'accueil.rechercher_champ' => 'Suchen…',
+    'accueil.chercher_dans' => 'Suchen in',
+    'accueil.contenu' => 'Inhalt',
+    'accueil.utilisateur' => 'Benutzer',
+    'post.moi' => 'DAS BIST DU !!!',
+    'post.voir_espace' => 'Bereich von %s ansehen',
+    'post.voir_publications' => 'Beiträge von %s ansehen',
+    'modifier.titre' => 'Bearbeiten',
+    'modifier.texte' => 'Text',
 ];

@@ -48,4 +48,20 @@ return [
     'statut.suspendu' => 'suspendu',
     'statut.publié' => 'publiée',
     'statut.supprimé' => 'supprimée',
+
+    // Fil et publications
+    'accueil.titre' => 'Partagez vos pensées',
+    'accueil.votre_publication' => 'Votre publication',
+    'accueil.ecrire' => 'Écrivez ici...',
+    'accueil.joindre' => 'Joindre une image',
+    'accueil.rechercher' => 'Rechercher',
+    'accueil.rechercher_champ' => 'Rechercher…',
+    'accueil.chercher_dans' => 'Chercher dans',
+    'accueil.contenu' => 'contenu',
+    'accueil.utilisateur' => 'utilisateur',
+    'post.moi' => 'C\'EST TOI !!!',
+    'post.voir_espace' => 'Voir l\'espace de %s',
+    'post.voir_publications' => 'Voir les publications de %s',
+    'modifier.titre' => 'Modifier',
+    'modifier.texte' => 'Texte',
 ];

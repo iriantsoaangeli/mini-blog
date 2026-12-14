@@ -48,4 +48,20 @@ return [
     'statut.suspendu' => 'suspended',
     'statut.publié' => 'published',
     'statut.supprimé' => 'deleted',
+
+    // Fil et publications
+    'accueil.titre' => 'Share your thoughts',
+    'accueil.votre_publication' => 'Your post',
+    'accueil.ecrire' => 'Write here...',
+    'accueil.joindre' => 'Attach an image',
+    'accueil.rechercher' => 'Search',
+    'accueil.rechercher_champ' => 'Search…',
+    'accueil.chercher_dans' => 'Search in',
+    'accueil.contenu' => 'content',
+    'accueil.utilisateur' => 'user',
+    'post.moi' => 'IT\'S YOU !!!',
+    'post.voir_espace' => 'View %s\'s space',
+    'post.voir_publications' => 'View posts by %s',
+    'modifier.titre' => 'Edit',
+    'modifier.texte' => 'Text',
 ];
