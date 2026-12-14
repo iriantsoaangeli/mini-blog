@@ -17,11 +17,13 @@ class AuthService
 {
     protected UserModel $userModel;
     private LoginTentativeModel $tentatives;
+    private UserService $userService;
 
-    public function __construct(UserModel $model, LoginTentativeModel $tentatives)
+    public function __construct(UserModel $model, LoginTentativeModel $tentatives, UserService $userService)
     {
         $this->userModel = $model;
         $this->tentatives = $tentatives;
+        $this->userService = $userService;
     }
 
     public function login(string $email, string $password, string $ip): void
@@ -44,6 +46,7 @@ class AuthService
         unset($user['password']);
         ToucheurDeSession::start();
         $_SESSION['user'] = $user;
+        $this->userService->setTheme($this->userService->getTheme((int) $user['id']));
     }
 
     public function logout(): void
