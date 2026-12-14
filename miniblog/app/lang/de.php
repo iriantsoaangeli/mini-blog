@@ -95,4 +95,9 @@ return [
     'historique.etait' => 'war',
     'historique.par' => '— geändert von %s',
     'historique.par_auteur' => '— vom Autor',
+
+    // Espace d'un user
+    'espace.titre' => 'Bereich von %s',
+    'espace.confirmer' => 'Dieses Konto sperren? Seine Beiträge werden ausgeblendet.',
+    'espace.historique' => 'Kontoverlauf',
 ];

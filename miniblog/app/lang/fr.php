@@ -95,4 +95,9 @@ return [
     'historique.etait' => 'était',
     'historique.par' => '— changé par %s',
     'historique.par_auteur' => '— par l\'auteur',
+
+    // Espace d'un user
+    'espace.titre' => 'Espace de %s',
+    'espace.confirmer' => 'Suspendre ce compte ? Ses publications seront masquées.',
+    'espace.historique' => 'Historique du compte',
 ];
