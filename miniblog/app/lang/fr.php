@@ -204,4 +204,12 @@ return [
     'graphique.heure' => '%s h',
     'graphique.heures_aria' => 'Publications par heure, pic à %s h',
     'graphique.heures_aria_vide' => 'Aucune publication par heure',
+
+    // Dates
+    'date.complete' => '%1$s %2$s %3$s',
+    'date.jour_mois' => '%1$s %2$s',
+    'date.mois' => ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    'date.mois_courts' => ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+    'date.jours' => ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
+    'date.jours_courts' => ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'],
 ];
