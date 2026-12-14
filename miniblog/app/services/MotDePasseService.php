@@ -66,10 +66,10 @@ class MotDePasseService
         $lien = $this->trouverLien($token);
 
         if (mb_strlen($nouveau) < self::LONGUEUR_MIN) {
-            throw new MotDePasseInvalideException('Le mot de passe doit faire au moins ' . self::LONGUEUR_MIN . ' caractères.');
+            throw new MotDePasseInvalideException('erreur.mdp_court');
         }
         if ($confirmation !== $nouveau) {
-            throw new MotDePasseInvalideException('Les deux mots de passe ne sont pas identiques.');
+            throw new MotDePasseInvalideException('erreur.mdp_differents');
         }
 
         $this->db->transaction(function () use ($lien, $nouveau) {
