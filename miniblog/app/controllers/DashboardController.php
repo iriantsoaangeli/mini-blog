@@ -39,7 +39,7 @@ class DashboardController extends BaseController
             'kpi' => $kpi,
             'alerte' => $dashboard->alerteTousSuspendus($kpi),
             'periode' => $periode,
-            'cartes' => $dashboard->cartes($periode),
+            'cartes' => $dashboard->cartes($periode, $this->lang()),
             'calendrier' => $dashboard->calendrier($periode),
             'heures' => $dashboard->heures($periode),
             'users' => $users->listerPourAdmin($paginationUsers['page'], $parPageUsers),
@@ -60,7 +60,7 @@ class DashboardController extends BaseController
                 'parPage' => $parPageUsers !== self::PAR_PAGE_DEFAUT ? $parPageUsers : 0,
                 'parPagePublication' => $parPagePublication !== self::PAR_PAGE_DEFAUT ? $parPagePublication : 0,
             ]),
-        ], 'Tableau de bord', ['admin'], ['admin']);
+        ], $this->lang()->get('admin.titre'), ['admin'], ['admin']);
     }
 
     public function corbeille(): void
