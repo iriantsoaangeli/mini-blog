@@ -46,7 +46,7 @@ class AuthService
         unset($user['password']);
         ToucheurDeSession::start();
         $_SESSION['user'] = $user;
-        $this->userService->setTheme($this->userService->getTheme((int) $user['id']));
+        $this->userService->setPreferences($this->userService->getPreferences((int) $user['id']));
     }
 
     public function logout(): void
