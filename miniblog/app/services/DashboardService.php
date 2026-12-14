@@ -99,7 +99,7 @@ class DashboardService
         ];
     }
 
-    private function cartePublications(Periode $periode): array
+    private function cartePublications(Periode $periode, LangDispenser $lang): array
     {
         $parTranche = $this->tranches($periode, $this->publications->compterParTranche(...$this->bornes($periode)));
         $actuel = array_sum($parTranche);
@@ -112,15 +112,15 @@ class DashboardService
             $variation = $this->signe($pourcent) . ' %';
             $tendance = $pourcent > 0 ? 'hausse' : ($pourcent < 0 ? 'baisse' : 'stable');
         } else {
-            $variation = $actuel > 0 ? 'nouveau' : '—';
+            $variation = $actuel > 0 ? $lang->get('admin.nouveau') : '—';
             $tendance = 'stable';
         }
 
         return [
-            'libelle' => 'Publications',
+            'libelle' => $lang->get('admin.publications'),
             'valeur' => $actuel,
             'variation' => $variation,
-            'note' => $periode->noteComparaison(),
+            'note' => $periode->noteComparaison($lang),
             'tendance' => $tendance,
             'serie' => array_values($parTranche),
         ];
