@@ -95,6 +95,15 @@ class UserService
         ));
     }
 
+    /** Langues de la base dont le fichier de textes existe : les seules qu'on peut choisir */
+    public function getLanguesDisponibles(): array
+    {
+        return array_values(array_filter(
+            $this->langueModel->getAll(),
+            fn(array $langue): bool => LangDispenser::existe($langue['code'])
+        ));
+    }
+
     /** Enregistre le thème et l'applique tout de suite ; false si ce thème n'est pas disponible */
     public function changeTheme(int $userId, int $themeId): bool
     {
