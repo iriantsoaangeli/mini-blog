@@ -5,6 +5,8 @@
     - [x] creer la classe HttpException
   - [x] utiliser HttpException dans Reponse
     - [x] depuisException: son code sinon 500
+  - [ ] ajouter estApi (reconnaissant route api) dans Reponse
+  - [ ] correction local
 - [ ] Creer la page d'erreur `404` mba atao bogoss
 
 # Implementation de l'api 
