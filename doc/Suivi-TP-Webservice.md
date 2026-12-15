@@ -13,10 +13,10 @@
 
 | Partie | Intitulé                         | Statut  | Temps passé (min) | Commit (hash court) |
 | ------ | -------------------------------- | ------- | ----------------- | ------------------- |
-| 0      | Préparation                      | À faire | 1h                | a283dd3             |
+| 0      | Préparation                      | Fait    | 1h                | a283dd3             |
 | 1      | Isoler le modèle                 | À faire |                   |                     |
 | 2      | Première route API v1            | À faire |                   |                     |
-| 3      | Codes HTTP et erreurs JSON       | À faire |                   |                     |
+| 3      | Codes HTTP et erreurs JSON       | Fait    |                   | af022ee             |
 | 4      | POST, PUT, DELETE                | À faire |                   |                     |
 | 5      | Validation et format d'erreur v1 | À faire |                   |                     |
 | 6      | Pourquoi versionner (exercice)   | À faire |                   |                     |
@@ -40,8 +40,14 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 ### Partie 3 — 404 JSON
 
 ```
-(commande + réponse)
+$ curl -i localhost:8099/api/v1/commandes
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"erreur":{"code":404,"message":"Ressource introuvable"}}
 ```
+
+Le site garde sa page HTML : `curl -i localhost:8099/nimportequoi` → `404`, `Content-type: text/html`, page « 404 · miniblog ».
 
 ### Partie 4 — POST / PUT / DELETE
 
@@ -119,7 +125,8 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 | Partie | Difficulté | Solution trouvée (ou question restée ouverte) |
 | ------ | ---------- | --------------------------------------------- |
-|        |            |                                               |
+| 3      | Flight n'a qu'un seul gestionnaire `notFound` / `methodNotFound` / `error` pour tout le site : impossible d'en avoir un pour l'API et un pour les pages HTML | Un seul gestionnaire qui regarde l'URL : `Reponse::estApi()` (`/api/…` → JSON, sinon page HTML) |
+| 3      | En local, `flight.handle_errors` est désactivé (Tracy affiche sa page rouge) : `map('error')` n'est jamais appelé, une `HttpException` de l'API sortait en HTML | Pour `/api/` en local, un `set_exception_handler` placé devant Tracy : `HttpException` → JSON, les autres exceptions restent à Tracy |
 |        |            |                                               |
 |        |            |                                               |
 
@@ -131,7 +138,7 @@ L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
 | ------ | ------------- | ------------------------- | --------------------------------------------------- | ---------------------------------------- |
-|        |               |                           |                                                     |                                          |
+| 3      | Claude Code   | Guide puis code d'une classe `Reponse` (réponses JSON) et d'une `HttpException`, erreurs en JSON sous `/api/` | Adaptée : test `estApi()` déplacé de `routes.php` vers `Reponse`, correctif du mode local ajouté | `php -l`, script appelant chaque méthode, `curl` en mode local et production |
 |        |               |                           |                                                     |                                          |
 |        |               |                           |                                                     |                                          |
 
