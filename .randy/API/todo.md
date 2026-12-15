@@ -1,6 +1,22 @@
+
+## Ajouter les crud aux controller 
+
+- [ ] *UserController*
+  - [ ] UserModel
+  - [ ] UserPreference
+  - [ ] UserActiviteModel : PAS DE CREER NI DE DELETE 
+- [ ] *PublicationController*
+  - [ ] PublicationModel  
+  - [ ] StatutPublicationModel
+- [ ] *CommentController*
+  - [ ] CommentModel
+  - [ ] StatutCommentModel
+
+
 ## Gestion d'erreur 
 - [ ] Creer la classe *Reponse*
 - [ ] Creer la page d'erreur `404` mba atao bogoss
+
 
 
 
@@ -14,3 +30,4 @@
 - [ ] Setup de l'API 
   - [ ] Creer le fichier api/routes 
   - [ ] Ajouter ce fichier a public/index.php
+- 
