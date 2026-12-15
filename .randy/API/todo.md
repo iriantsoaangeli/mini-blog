@@ -1,5 +1,7 @@
 ## Gestion d'erreur 
-- [ ] Creer la classe *Reponse*
+- [x] Creer la classe *Reponse*
+  - [x] format standard v1 (data et success)
+  - [ ] passage a HttpException (une exception + code http)
 - [ ] Creer la page d'erreur `404` mba atao bogoss
 
 # Implementation de l'api 
