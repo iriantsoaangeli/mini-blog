@@ -2,7 +2,9 @@
 
 namespace app\utils;
 
+use app\services\exceptions\HttpException;
 use flight\Engine;
+use Throwable;
 
 /** Toutes les réponses JSON de l'API (format v1) */
 class Reponse
@@ -50,5 +52,25 @@ class Reponse
     public function validation(array $details): void
     {
         $this->erreur(400, 'Données invalides', $details);
+    }
+
+    /** HttpException → son code ; toute autre exception → 500 sans détail */
+    public function depuisException(Throwable $e): void
+    {
+        $code = $e->getCode();
+        if ($e instanceof HttpException && $code >= 400 && $code <= 599) {
+            $this->erreur($code, $e->getMessage() ?: null, $e->getDetails());
+            return;
+        }
+        $this->erreur(500);
+    }
+
+    /** Partie 8 du TP : en-têtes qui annoncent la fin de la v1 */
+    public function deprecier(string $dateFin, string $remplacement): void
+    {
+        $this->app->response()
+            ->setHeader('Deprecation', 'true')
+            ->setHeader('Sunset', $dateFin)
+            ->setHeader('Link', '<' . $remplacement . '>; rel="successor-version"');
     }
 }
