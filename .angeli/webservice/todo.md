@@ -2,7 +2,9 @@
 
 - [ ] Verifier que les crud des models suivant marchent 
   - [ ] *UserModel*
-  - [ ] *UserActiviteModel*
+    - [ ] Creer , lister , findById ,changer activite *PAS DE DELETE*
+  - [ ] *UserActiviteModel*:  ***PAS D"UPDATE***
+    - [ ] listerParUser (id) Rien d'autre 
   - [ ] *StatutCommentModel*
   - [ ] *StatutPublicationModel*
   - [ ] *PublicationModel*
