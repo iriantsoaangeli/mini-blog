@@ -29,3 +29,11 @@
 ## Gestion d'erreur 
 - [ ] Creer la classe *Reponse*
 - [ ] Creer la page d'erreur `404` mba atao bogoss
+
+
+## Implemntation de l'api
+- [ ] Ecrire API.md
+  - [ ] Ecrire chaque route pour chaque table dans la mesure de ce que les regles metier permettent 
+  - [ ] Precier le veersionnement 
+  - [ ] Donner type de retour typique en json 
+  - [ ] Liste d'erreur et de causes possibles 
