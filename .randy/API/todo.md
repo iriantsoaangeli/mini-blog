@@ -3,6 +3,8 @@
   - [x] format standard v1 (data et success)
   - [x] passage a HttpException (une exception + code http)
     - [x] creer la classe HttpException
+  - [x] utiliser HttpException dans Reponse
+    - [x] depuisException: son code sinon 500
 - [ ] Creer la page d'erreur `404` mba atao bogoss
 
 # Implementation de l'api 
