@@ -231,4 +231,30 @@ class PublicationController extends BaseController
             ]),
         ], $this->lang()->get('header.accueil'), ['accueil'], ['accueil']);
     }
+
+    /** Fil filtré et paginé selon l'URL (?filtre, ?tri, ?q, ?dans, ?page, ?parPage) : page d'accueil et JSON */
+    private function lireFil(): array
+    {
+        $f = $this->lireFiltres();
+        $auteur = null;
+        if ($f['userId'] !== null) {
+            $trouve = (new UserModel($this->app->db()))->trouverParId($f['userId']);
+            if ($trouve !== null) {
+                $auteur = ['valeur' => 'user-' . $trouve['id'], 'libelle' => $trouve['username']];
+            } else {
+                // pas d'user pas de filtre
+                $f['filtre'] = '';
+                $f['userId'] = null;
+            }
+        }
+
+        $publications = new PublicationModel($this->app->db());
+        $total = $publications->compter($f['jours'], $f['userId'], $f['q'], $f['dans']);
+        $parPage = $this->lireParPage();
+        $pagination = $this->paginer($total, $f['page'], $parPage);
+        $posts = $publications->lister($f['jours'], $f['userId'], $f['tri'], $f['q'], $f['dans'], $pagination['page'], $parPage);
+
+        return ['f' => $f, 'auteur' => $auteur, 'total' => $total, 'parPage' => $parPage,
+                'pagination' => $pagination, 'posts' => $posts];
+    }
 }
