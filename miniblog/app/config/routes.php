@@ -16,7 +16,9 @@ use app\models\UserActiviteModel;
 use app\models\UserModel;
 use app\models\UserPreferenceModel;
 use app\services\AuthService;
+use app\services\exceptions\HttpException;
 use app\services\UserService;
+use app\utils\Reponse;
 use flight\Engine;
 use flight\net\Router;
 use Tracy\Debugger;
@@ -114,13 +116,39 @@ $app->map('pageErreur', function (int $code, string $cle) use ($app): void {
     ]));
 });
 
-$app->map('notFound', fn() => $app->pageErreur(404, 'erreur.introuvable'));
-$app->map('methodNotFound', function ($route) use ($app): void {
+// API (/api/…) : erreurs en JSON via Reponse, qui arrête le script ; sinon page HTML
+$reponse = new Reponse($app);
+
+$app->map('notFound', function () use ($app, $reponse): void {
+    if ($reponse->estApi()) {
+        $reponse->erreur(404);
+    }
+    $app->pageErreur(404, 'erreur.introuvable');
+});
+$app->map('methodNotFound', function ($route) use ($app, $reponse): void {
     $app->response()->setHeader('Allow', implode(', ', $route->methods));
+    if ($reponse->estApi()) {
+        $reponse->erreur(405);
+    }
     $app->pageErreur(405, 'erreur.methode');
 });
 // si production
-$app->map('error', function (Throwable $e) use ($app): void {
-    Debugger::log($e, Debugger::EXCEPTION);
+$app->map('error', function (Throwable $e) use ($app, $reponse): void {
+    // une HttpException est voulue : pas de log
+    if (!$e instanceof HttpException) {
+        Debugger::log($e, Debugger::EXCEPTION);
+    }
+    if ($reponse->estApi()) {
+        $reponse->depuisException($e);
+    }
     $app->pageErreur(500, 'erreur.serveur');
 });
+// local : map('error') n'est pas appelé (Tracy), on intercepte les HttpException de l'API
+if (!$app->get('flight.handle_errors') && $reponse->estApi()) {
+    $tracy = set_exception_handler(function (Throwable $e) use (&$tracy, $reponse): void {
+        if ($e instanceof HttpException || $tracy === null) {
+            $reponse->depuisException($e);
+        }
+        $tracy($e);
+    });
+}
