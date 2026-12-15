@@ -6,17 +6,24 @@
   - [ ] *StatutCommentModel*
   - [ ] *StatutPublicationModel*
   - [ ] *PublicationModel*
-  - [ ] *CommentModell*
+  - [ ] *CommentModel*
   - [ ] *UserPreferenceModel*  
-  - [ ] *TokemModel*  ajouter et creer seulement 
+  - [ ] *TokenModel*  ajouter et creer seulement 
 ***Ne pas toucher : `LangueModel`,`ThemeModel`***
 
 
 ## Ajouter les crud aux controller 
 
 - [ ] *UserController*
+  - [ ] UserModel
+  - [ ] UserPreference
+  - [ ] UserActiviteModel : PAS DE CREER NI DE DELETE 
 - [ ] *PublicationController*
+  - [ ] PublicationModel  
+  - [ ] StatutPublicationModel
 - [ ] *CommentController*
+  - [ ] CommentModel
+  - [ ] StatutCommentModel
 
 
 ## Gestion d'erreur 
