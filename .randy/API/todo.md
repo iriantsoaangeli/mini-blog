@@ -1,4 +1,3 @@
-
 ## Ajouter les crud aux controller 
 
 - [ ] *UserController*
@@ -12,13 +11,9 @@
   - [ ] CommentModel
   - [ ] StatutCommentModel
 
-
 ## Gestion d'erreur 
 - [ ] Creer la classe *Reponse*
 - [ ] Creer la page d'erreur `404` mba atao bogoss
-
-
-
 
 # Implementation de l'api 
 - [ ] Ecrire API.md

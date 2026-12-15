@@ -272,6 +272,6 @@ Noms de tables et colonnes alignés sur `schema.sql`, toutes les méthodes exist
     - [x] tableau des tables en modele conceptuelle
 
 ## Verification par mail :
-- [ ] Verifier mail 
-- [ ] Mot de passe oublie
-- [ ] Changement de mail 
+- [x] Verifier mail 
+- [x] Mot de passe oublie
+- [x] Changement de mail 
