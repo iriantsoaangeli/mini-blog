@@ -35,7 +35,7 @@ class CommentController extends BaseController
             return;
         }
 
-        $this->service()->commenter((int) $id, (int) $user, $contenu);
+        $this->service()->commenter((int) $id, (int) $user['id'], $contenu);
         $this->app->redirect('/publication/' . (int) $id . '#commentaires');
     }
 
