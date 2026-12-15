@@ -1,0 +1,54 @@
+<?php
+
+namespace app\utils;
+
+use flight\Engine;
+
+/** Toutes les réponses JSON de l'API (format v1) */
+class Reponse
+{
+    public const MESSAGES = [
+        400 => 'Requête invalide',
+        401 => 'Authentification requise',
+        403 => 'Accès refusé',
+        404 => 'Ressource introuvable',
+        405 => 'Méthode non autorisée',
+        409 => 'Conflit',
+        500 => 'Erreur interne du serveur',
+    ];
+
+    public function __construct(private Engine $app) {}
+
+    /** Succès v1 : les données seules, sans enveloppe */
+    public function ok(mixed $donnees, int $code = 200): void
+    {
+        $this->app->jsonHalt($donnees, $code, true, 'utf-8', JSON_UNESCAPED_UNICODE);
+    }
+
+    public function cree(array $donnees, string $location): void
+    {
+        $this->app->response()->setHeader('Location', $location);
+        $this->ok($donnees, 201);
+    }
+
+    public function vide(): void
+    {
+        $this->app->halt(204);
+    }
+
+    /** Erreur v1 : {"erreur": {"code", "message", "details"?}} */
+    public function erreur(int $code, ?string $message = null, array $details = []): void
+    {
+        $erreur = ['code' => $code, 'message' => $message ?? self::MESSAGES[$code] ?? 'Erreur'];
+        if ($details) {
+            $erreur['details'] = $details;
+        }
+        $this->ok(['erreur' => $erreur], $code);
+    }
+
+    /** $details : ['champ' => 'message'] */
+    public function validation(array $details): void
+    {
+        $this->erreur(400, 'Données invalides', $details);
+    }
+}
