@@ -1,5 +1,3 @@
-
-
 ## Gestion d'erreur 
 - [ ] Creer la classe *Reponse*
 - [ ] Creer la page d'erreur `404` mba atao bogoss
