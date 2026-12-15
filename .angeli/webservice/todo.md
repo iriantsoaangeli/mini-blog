@@ -36,4 +36,4 @@
   - [ ] Ecrire chaque route pour chaque table dans la mesure de ce que les regles metier permettent 
   - [ ] Precier le veersionnement 
   - [ ] Donner type de retour typique en json 
-  - [ ] Liste d'erreur et de causes possibles 
+  - [ ] Liste de code d'erreur et de causes possibles 
