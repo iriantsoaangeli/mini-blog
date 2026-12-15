@@ -140,6 +140,23 @@ abstract class BaseController
         ], $donnees), 'miniblog', ['landing'], ['landing']);
     }
 
+    /** $isJson : l'action renvoie ses données en JSON au lieu d'afficher la page ; 204 = statut seul, sans corps */
+    protected function json(mixed $data, int $code = 200): void
+    {
+        if ($code === 204) {
+            $this->app->response()->status(204);
+            return;
+        }
+        $this->app->json($data, $code);
+    }
+
+    /** Un user ne sort jamais en JSON avec son hash de mot de passe */
+    protected function sansSecrets(array $user): array
+    {
+        unset($user['password']);
+        return $user;
+    }
+
     protected function estAuteurOuAdmin(int $auteurId): bool
     {
         $user = $this->userConnecte();

@@ -48,12 +48,6 @@ class UserService
         $this->userModel->creer($username, $email, $hash);
     }
 
-    public function getUsers(): array
-    {
-        return $this->userModel->getAllUsers();
-    }
-
-
    public function historiqueActivite(int $userId): array
     {
         return $this->activiteModel->listerParUser($userId);

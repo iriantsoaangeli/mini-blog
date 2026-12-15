@@ -17,7 +17,7 @@ class UserController extends BaseController
         $this->userService = $userService;
     }
 
-    public function espace(string $id): void
+    public function espace(string $id, bool $isJson = false): void
     {
         $user = $this->userConnecte();
         if ($user === null) {
@@ -45,6 +45,19 @@ class UserController extends BaseController
         $parPage = $this->lireParPage();
         $pagination = $this->paginer($total, $f['page'], $parPage);
         $posts = $publications->listerParUser((int) $proprietaire['id'], $f['jours'], $f['tri'], $pagination['page'], $parPage);
+        $historique = $this->estAdmin()
+            ? (new UserActiviteModel($this->app->db()))->listerParUser((int) $proprietaire['id'])
+            : [];
+
+        if ($isJson) {
+            $this->json([
+                'user' => $this->sansSecrets($proprietaire),
+                'publications' => $posts,
+                'pagination' => $pagination,
+                'historique' => $historique,
+            ]);
+            return;
+        }
 
         $this->afficher('espace', [
             'proprietaire' => $proprietaire,
@@ -53,25 +66,23 @@ class UserController extends BaseController
             'filtre' => $f['filtre'],
             'tri' => $f['tri'],
             'estAdmin' => $this->estAdmin(),
-            'historique' => $this->estAdmin()
-                ? (new UserActiviteModel($this->app->db()))->listerParUser((int) $proprietaire['id'])
-                : [],
+            'historique' => $historique,
             'pagination' => $pagination,
             'parametres' => array_filter(['filtre' => $f['filtre'], 'tri' => $f['tri'], 'parPage' => $parPage]),
         ], $this->lang()->get('espace.titre', $proprietaire['username']), ['espace']); // pas de script propre
     }
 
-    public function suspendre(string $id): void
+    public function suspendre(string $id, bool $isJson = false): void
     {
-        $this->changerActivite((int) $id, 2, 'message.compte_suspendu');
+        $this->changerActivite((int) $id, 2, 'message.compte_suspendu', $isJson);
     }
 
-    public function reactiver(string $id): void
+    public function reactiver(string $id, bool $isJson = false): void
     {
-        $this->changerActivite((int) $id, 1, 'message.compte_reactive');
+        $this->changerActivite((int) $id, 1, 'message.compte_reactive', $isJson);
     }
 
-    private function changerActivite(int $id, int $activite, string $message): void
+    private function changerActivite(int $id, int $activite, string $message, bool $isJson = false): void
     {
         // AdminMiddleware a déjà filtré : ce test est une double sécurité
         if (!$this->csrfValide() || !$this->estAdmin()) {
@@ -90,13 +101,17 @@ class UserController extends BaseController
         }
 
         $users->modifierActivite($id, $activite, (int) $admin['id']);
+        if ($isJson) {
+            $this->json($this->sansSecrets($users->trouverParId($id)));
+            return;
+        }
         $this->flash('succes', $message);
         // retour sur la page du clic : espace ou tableau de bord
         $this->app->redirect($this->app->request()->referrer ?: '/user/' . $id);
     }
 
     /** POST /changeTheme/@id */
-    public function changeTheme(string $id): void
+    public function changeTheme(string $id, bool $isJson = false): void
     {
         if (!$this->csrfValide()) {
             $this->afficherErreur(403, 'erreur.formulaire_expire');
@@ -106,11 +121,15 @@ class UserController extends BaseController
             $this->app->notFound();
             return;
         }
+        if ($isJson) {
+            $this->json($this->userService->getPreferences((int) $this->userConnecte()['id']));
+            return;
+        }
         $this->app->redirect('/');
     }
 
     /** POST /changeLangue/@id */
-    public function changeLangue(string $id): void
+    public function changeLangue(string $id, bool $isJson = false): void
     {
         if (!$this->csrfValide()) {
             $this->afficherErreur(403, 'erreur.formulaire_expire');
@@ -118,6 +137,10 @@ class UserController extends BaseController
         }
         if (!$this->userService->changeLangue((int) $this->userConnecte()['id'], (int) $id)) {
             $this->app->notFound();
+            return;
+        }
+        if ($isJson) {
+            $this->json($this->userService->getPreferences((int) $this->userConnecte()['id']));
             return;
         }
         $this->app->redirect('/');

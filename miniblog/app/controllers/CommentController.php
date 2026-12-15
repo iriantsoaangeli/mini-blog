@@ -10,7 +10,7 @@ use app\services\CommentService;
 
 class CommentController extends BaseController
 {
-    public function commenter(string $id): void
+    public function commenter(string $id, bool $isJson = false): void
     {
         $user = $this->userConnecte();
         if ($user === null) {
@@ -35,11 +35,15 @@ class CommentController extends BaseController
             return;
         }
 
-        $this->service()->commenter((int) $id, (int) $user['id'], $contenu);
+        $commentaire = $this->service()->commenter((int) $id, (int) $user['id'], $contenu);
+        if ($isJson) {
+            $this->json($commentaire, 201);
+            return;
+        }
         $this->app->redirect('/publication/' . (int) $id . '#commentaires');
     }
 
-    public function supprimer(string $id): void
+    public function supprimer(string $id, bool $isJson = false): void
     {
         $user = $this->userConnecte();
         if ($user === null) {
@@ -63,6 +67,10 @@ class CommentController extends BaseController
         }
 
         $this->service()->changerStatut((int) $id, 2, $estAuteur ? null : (int) $user['id']);
+        if ($isJson) {
+            $this->json(null, 204);
+            return;
+        }
         $this->app->redirect('/publication/' . (int) $commentaire['publication_id'] . '#commentaires');
     }
 
