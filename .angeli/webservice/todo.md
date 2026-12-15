@@ -1,4 +1,4 @@
-## Choses a verifeir 
+## Choses a verifier 
 
 - [ ] Verifier que les crud des models suivant marchent 
   - [ ] *UserModel*
