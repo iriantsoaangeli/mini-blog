@@ -6,13 +6,16 @@
   - [ ] *UserActiviteModel*:  ***PAS D"UPDATE***
     - [ ] listerParUser (id) Rien d'autre 
   - [ ] *StatutCommentModel*
+    - [ ] lister , listerParUser
   - [ ] *StatutPublicationModel*
+    - [ ] Lister , listerParuser 
   - [ ] *PublicationModel*
+    - [ ] Modifier ,creer , supprimer , lister , lister par user 
   - [ ] *CommentModel*
+    - [ ] Modifier ,creer , supprimer , lister , lister par user 
   - [ ] *UserPreferenceModel*  
-  - [ ] *TokenModel*  ajouter et creer seulement 
+    - [ ] getByUser , setPreference(int user )
 ***Ne pas toucher : `LangueModel`,`ThemeModel`***
-
 
 
 ## Ajouter les crud aux controller 
