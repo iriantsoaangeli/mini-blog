@@ -11,19 +11,19 @@
 
 ## 1. Avancement
 
-| Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
-|--------|----------|--------|-------------------|---------------------|
-| 0 | Préparation | À faire | | |
-| 1 | Isoler le modèle | À faire | | |
-| 2 | Première route API v1 | À faire | | |
-| 3 | Codes HTTP et erreurs JSON | À faire | | |
-| 4 | POST, PUT, DELETE | À faire | | |
-| 5 | Validation et format d'erreur v1 | À faire | | |
-| 6 | Pourquoi versionner (exercice) | À faire | | |
-| 7 | Version 2 | À faire | | |
-| 8 | Dépréciation de la v1 | À faire | | |
-| 9 | Documentation | À faire | | |
-| 10 | Facultatif | À faire | | |
+| Partie | Intitulé                         | Statut  | Temps passé (min) | Commit (hash court) |
+| ------ | -------------------------------- | ------- | ----------------- | ------------------- |
+| 0      | Préparation                      | À faire | 1h                | a283dd3             |
+| 1      | Isoler le modèle                 | À faire |                   |                     |
+| 2      | Première route API v1            | À faire |                   |                     |
+| 3      | Codes HTTP et erreurs JSON       | À faire |                   |                     |
+| 4      | POST, PUT, DELETE                | À faire |                   |                     |
+| 5      | Validation et format d'erreur v1 | À faire |                   |                     |
+| 6      | Pourquoi versionner (exercice)   | À faire |                   |                     |
+| 7      | Version 2                        | À faire |                   |                     |
+| 8      | Dépréciation de la v1            | À faire |                   |                     |
+| 9      | Documentation                    | À faire |                   |                     |
+| 10     | Facultatif                       | À faire |                   |                     |
 
 ---
 
@@ -71,14 +71,14 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 ## 3. Exercice de la partie 6 : classement des changements
 
-| # | Changement | Compatible ou cassant | Justification (1 phrase) |
-|---|------------|-----------------------|--------------------------|
-| 1 | Ajouter le champ `email` | | |
-| 2 | Renommer `date_cmd` en `date_commande` | | |
-| 3 | Passer `montant` à un objet `{valeur, devise}` | | |
-| 4 | Ajouter le paramètre facultatif `?statut=` | | |
-| 5 | Entourer la liste d'un objet `{ "data": [...] }` | | |
-| 6 | Renvoyer 404 au lieu d'une liste vide | | |
+| #   | Changement                                       | Compatible ou cassant | Justification (1 phrase) |
+| --- | ------------------------------------------------ | --------------------- | ------------------------ |
+| 1   | Ajouter le champ `email`                         |                       |                          |
+| 2   | Renommer `date_cmd` en `date_commande`           |                       |                          |
+| 3   | Passer `montant` à un objet `{valeur, devise}`   |                       |                          |
+| 4   | Ajouter le paramètre facultatif `?statut=`       |                       |                          |
+| 5   | Entourer la liste d'un objet `{ "data": [...] }` |                       |                          |
+| 6   | Renvoyer 404 au lieu d'une liste vide            |                       |                          |
 
 ---
 
@@ -104,24 +104,24 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 ## 5. Test de non-régression de la v1
 
-| Appel testé | Réponse identique avant/après la v2 ? (oui/non) | Si non, correction apportée |
-|-------------|-----------------------------------------------|-----------------------------|
-| Liste | | |
-| Un élément | | |
-| Élément inexistant (404) | | |
-| Création | | |
-| Validation (400) | | |
-| Suppression | | |
+| Appel testé              | Réponse identique avant/après la v2 ? (oui/non) | Si non, correction apportée |
+| ------------------------ | ----------------------------------------------- | --------------------------- |
+| Liste                    |                                                 |                             |
+| Un élément               |                                                 |                             |
+| Élément inexistant (404) |                                                 |                             |
+| Création                 |                                                 |                             |
+| Validation (400)         |                                                 |                             |
+| Suppression              |                                                 |                             |
 
 ---
 
 ## 6. Difficultés rencontrées
 
 | Partie | Difficulté | Solution trouvée (ou question restée ouverte) |
-|--------|------------|-----------------------------------------------|
-| | | |
-| | | |
-| | | |
+| ------ | ---------- | --------------------------------------------- |
+|        |            |                                               |
+|        |            |                                               |
+|        |            |                                               |
 
 ---
 
@@ -130,10 +130,10 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
-|--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
-| | | | | |
-| | | | | |
-| | | | | |
+| ------ | ------------- | ------------------------- | --------------------------------------------------- | ---------------------------------------- |
+|        |               |                           |                                                     |                                          |
+|        |               |                           |                                                     |                                          |
+|        |               |                           |                                                     |                                          |
 
 Question : citez une proposition de l'IA que vous avez dû corriger, et expliquez l'erreur.
 
@@ -144,9 +144,9 @@ Question : citez une proposition de l'IA que vous avez dû corriger, et explique
 ## 8. Répartition du travail dans le binôme
 
 | Membre | Parties principalement réalisées | Parties relues ou testées pour l'autre |
-|--------|----------------------------------|----------------------------------------|
-| | | |
-| | | |
+| ------ | -------------------------------- | -------------------------------------- |
+|        |                                  |                                        |
+|        |                                  |                                        |
 
 ---
 
