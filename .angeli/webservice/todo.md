@@ -26,10 +26,6 @@
   - [ ] StatutCommentModel
 
 
-## Gestion d'erreur 
-- [ ] Creer la classe *Reponse*
-- [ ] Creer la page d'erreur `404` mba atao bogoss
-
 
 ## Implemntation de l'api
 - [ ] Ecrire API.md
@@ -38,6 +34,8 @@
   - [ ] Donner type de retour typique en json 
   - [ ] Type de json attendus 
   - [ ] Liste de code d'erreur et de causes possibles 
+
+
 - [ ] Securite de l'api 
   - [ ] Login par api qui attend un json 
   - [ ] Creer nouveau group middlewear : API 
