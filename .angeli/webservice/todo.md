@@ -20,6 +20,7 @@
 
 ## Ajouter les crud aux controller 
 
+grossomodo , pour chaque crud dans le model , il y a des fonctions correspondantes dans le controller 
 - [ ] *UserController*
   - [ ] UserModel
   - [ ] UserPreference
