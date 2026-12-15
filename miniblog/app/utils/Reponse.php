@@ -21,6 +21,12 @@ class Reponse
 
     public function __construct(private Engine $app) {}
 
+    /** Vrai pour toute URL de l'API : on répond alors en JSON */
+    public function estApi(): bool
+    {
+        return str_starts_with($this->app->request()->url, '/api/');
+    }
+
     /** Succès v1 : les données seules, sans enveloppe */
     public function ok(mixed $donnees, int $code = 200): void
     {
