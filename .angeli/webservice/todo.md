@@ -32,6 +32,12 @@
 
 
 ## Implemntation de l'api
+- [ ] Securite de l'api 
+  - [ ] Login par api qui attend un json 
+  - [ ] Creer nouveau group middlewear : API 
+    - [ ] Verifier token csrf a chaque entree sauf login 
+    - [ ] Distribution de token csrf apres login reussi 
+    - [ ] Degager le token apres logout 
 - [ ] Ecrire API.md
   - [ ] Ecrire chaque route pour chaque table dans la mesure de ce que les regles metier permettent 
   - [ ] Precier le veersionnement 
