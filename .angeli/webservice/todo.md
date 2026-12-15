@@ -13,7 +13,18 @@
 
 
 
+## Ajouter les crud aux controller 
 
+- [ ] *UserController*
+  - [ ] UserModel
+  - [ ] UserPreference
+  - [ ] UserActiviteModel : PAS DE CREER NI DE DELETE 
+- [ ] *PublicationController*
+  - [ ] PublicationModel  
+  - [ ] StatutPublicationModel
+- [ ] *CommentController*
+  - [ ] CommentModel
+  - [ ] StatutCommentModel
 
 ## Implemntation de l'api
 - [ ] Ecrire API.md
