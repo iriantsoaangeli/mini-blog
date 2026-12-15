@@ -36,6 +36,7 @@
   - [ ] Ecrire chaque route pour chaque table dans la mesure de ce que les regles metier permettent 
   - [ ] Precier le veersionnement 
   - [ ] Donner type de retour typique en json 
+  - [ ] Type de json attendus 
   - [ ] Liste de code d'erreur et de causes possibles 
 - [ ] Securite de l'api 
   - [ ] Login par api qui attend un json 
