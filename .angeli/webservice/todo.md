@@ -8,5 +8,12 @@
   - [ ] *PublicationModel*
   - [ ] *CommentModell*
   - [ ] *UserPreferenceModel*  
-  - [ ] *`TokemModel`*  
+  - [ ] *TokemModel*  ajouter et creer seulement 
 ***Ne pas toucher : `LangueModel`,`ThemeModel`***
+
+
+## Ajouter les crud aux controller 
+
+- [ ] *UserController*
+- [ ] *PublicationController*
+- [ ] *CommentController*
